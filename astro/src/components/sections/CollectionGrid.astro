@@ -1,26 +1,18 @@
 ---
-import type { CollectionItem } from '@safari-systems-studio/template-engine';
-import type { Section } from '@safari-systems-studio/template-engine';
+import type { CollectionItem, SectionProps } from '@safari-systems-studio/template-engine';
 import { GRID_CONFIG } from '../../data/site.ts';
 import SectionHeader from '../shared/SectionHeader.astro';
 
-type Props = {
-  pageId: string;
-  section: Section;
+type Props = SectionProps & {
   items: CollectionItem[];
   collectionId: string;
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  emptyState: string;
-  link?: { href: string; label: string };
-  ctaLabel?: string;
 };
-const {
-  pageId, section, items, collectionId, eyebrow, title, subtitle, emptyState, link, ctaLabel,
-} = Astro.props as Props;
+const { pageId, id, eyebrow, title, subtitle, links, items, collectionId } = Astro.props as Props;
+const link = links[0];
+const CTA_LABEL = 'View Details';
+const EMPTY_STATE = 'No items found.';
 
-// 按实际 collectionId 选配置；未知集合用通用 card 配置兜底，不崩溃
+// 按实际 collectionId 选配置；未知集合用通用 card 配置兜底
 const config = GRID_CONFIG[collectionId] ?? {
   hrefPrefix: '', imageField: '', titleField: 'name', layout: 'card' as const,
 };
@@ -33,12 +25,12 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
       label={eyebrow}
       title={title}
       description={subtitle}
-      eyebrowField={`${pageId}.${section.id}.eyebrow`}
-      titleField={`${pageId}.${section.id}.title`}
-      descriptionField={`${pageId}.${section.id}.subtitle`}
-      linkHref={link?.href}
-      linkLabel={link?.label}
-      linkField={`${pageId}.${section.id}.${link?.id}.label`}
+      eyebrowField={`${pageId}.${id}.eyebrow`}
+      titleField={`${pageId}.${id}.title`}
+      descriptionField={`${pageId}.${id}.subtitle`}
+      linkHref={link.href}
+      linkLabel={link.label}
+      linkField={`${pageId}.${id}.${link.id}.label`}
     />
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
@@ -83,11 +75,9 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
             <div class="p-4">
               <h3 class="font-serif text-lg text-brand-dark mb-1 group-hover:text-brand-gold transition-colors">{text(item, config.titleField)}</h3>
               {config.subtitleField && <p class="text-brand-gold/80 text-sm font-serif italic mb-2">{text(item, config.subtitleField)}</p>}
-              {ctaLabel && (
-                <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
-                  <span class="text-xs tracking-wide uppercase" data-field={`${pageId}.${section.id}.ctaLabel`}>{ctaLabel}</span><span>&rarr;</span>
-                </div>
-              )}
+              <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
+                <span class="text-xs tracking-wide uppercase">{CTA_LABEL}</span><span>&rarr;</span>
+              </div>
             </div>
           )}
         </a>
@@ -95,7 +85,7 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
     </div>
 
     {items.length === 0 && (
-      <div class="text-center py-12"><p class="text-brand-gray/60">{emptyState}</p></div>
+      <div class="text-center py-12"><p class="text-brand-gray/60">{EMPTY_STATE}</p></div>
     )}
   </div>
 </section>

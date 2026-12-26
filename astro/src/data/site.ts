@@ -1,5 +1,5 @@
 import renderData from 'virtual:sf-render-data';
-import type { Collection, CollectionItem, RenderData, Section } from '@safari-systems-studio/template-engine';
+import type { Collection, CollectionItem, RenderData } from '@safari-systems-studio/template-engine';
 
 /**
  * 模板渲染真源：宿主已把 locale map 与 {{globals.x}} 解析为纯文本，
@@ -55,10 +55,3 @@ export const GRID_CONFIG: Record<string, GridItemConfig> = {
     subtitleField: 'excerpt', layout: 'card',
   },
 };
-
-/** 所有 section 组件共用的唯一 Props 形状；组件用具体 section 类型参数化。 */
-export interface SectionProps<T extends Section = Section> {
-  pageId: string;
-  section: T;
-  item?: CollectionItem;
-}

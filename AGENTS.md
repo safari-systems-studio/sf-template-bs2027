@@ -4,9 +4,9 @@
 
 ## 契约（唯一事实源）
 
-`template.manifest.json`：`contractVersion: 1.5` / `protocolVersion: edit-bridge@1` / `input: RenderData@1` / `previewEndpoint: http://localhost:8789`。版本漂移即拒绝调用；改契约字段须主程序同步。
+`template.manifest.json`：`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: RenderData@2` / `previewEndpoint: http://localhost:8789`。版本漂移即拒绝调用；改契约字段须主程序同步。
 
-依赖 `@safari-systems-studio/template-engine@^1.13.3`（GitHub Packages 私有包，编译产物）。
+依赖 `@safari-systems-studio/template-engine@^4.0.0`（GitHub Packages 私有包，编译产物）。
 
 ## 数据
 

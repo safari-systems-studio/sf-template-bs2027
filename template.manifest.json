@@ -3,9 +3,9 @@
   "name": "Balbina Safari 2027 (Astro)",
   "version": "0.2.0",
   "contract": {
-    "contractVersion": "1.5",
+    "contractVersion": "2.0",
     "protocolVersion": "edit-bridge@1",
-    "input": "RenderData@1",
+    "input": "RenderData@2",
     "output": {
       "dist": "static",
       "fieldAttribute": "data-field"

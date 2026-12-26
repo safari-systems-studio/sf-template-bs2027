@@ -3,7 +3,7 @@ import path from 'node:path';
 import { collectionFromItems } from '@safari-systems-studio/template-engine';
 
 /** 模板契约与兜底 fragments 的唯一读取实现（astro.config / scripts / test 共用） */
-export const CONTRACT_VERSION = '1.5';
+export const CONTRACT_VERSION = '2.0';
 const FRAGMENTS = ['globals', 'layout', 'tokens', 'pages'];
 
 export function readJson(file) {

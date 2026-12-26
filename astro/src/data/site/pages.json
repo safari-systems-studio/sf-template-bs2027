@@ -6,12 +6,14 @@
     "image": "/images/photos/hero.jpg",
     "sections": [
       {
-        "type": "heroMedia",
+        "code": "heroMedia",
         "eyebrow": "Balbina Safari",
         "title": "The Safari of Your Dreams",
         "body": "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.",
-        "video": "/images/photos/hero.mp4",
-        "poster": "/images/photos/hero.jpg",
+        "video": {
+          "src": "/images/photos/hero.mp4",
+          "poster": "/images/photos/hero.jpg"
+        },
         "links": [
           {
             "label": "Explore Packages",
@@ -26,32 +28,32 @@
       },
       {
         "id": "sec_b290c041e3",
-        "type": "ratingStats",
-        "value": "4.9 / 5",
-        "label": "Trusted by travellers worldwide",
+        "code": "ratingStats",
+        "title": "4.9 / 5",
+        "body": "Trusted by travellers worldwide",
         "stars": 5
       },
       {
-        "type": "valueProps",
+        "code": "valueProps",
         "eyebrow": "Why Choose Us",
         "title": "The Balbina Difference",
         "cards": [
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Local Knowledge, Global Standards",
             "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
             "image": "compass",
             "id": "sec_5191c8a074.card-local-knowledge-global-standards"
           },
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Tailor-Made, Not Off-the-Shelf",
             "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
             "image": "map",
             "id": "sec_5191c8a074.card-tailor-made-not-off-the-shelf"
           },
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Responsible Travel",
             "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
             "image": "heart",
@@ -61,7 +63,7 @@
         "id": "sec_5191c8a074"
       },
       {
-        "type": "destinationGrid",
+        "code": "destinationGrid",
         "eyebrow": "Where We Go",
         "title": "Our Destinations",
         "subtitle": "Four iconic parks on Tanzania's legendary Northern Circuit",
@@ -71,11 +73,10 @@
             "label": "View All Destinations",
             "href": "/destinations"
           }
-        ],
-        "emptyState": "No destinations found."
+        ]
       },
       {
-        "type": "packageGrid",
+        "code": "packageGrid",
         "eyebrow": "Our Packages",
         "title": "Signature Packages",
         "id": "sec_7d7c1b8a33",
@@ -85,12 +86,10 @@
             "href": "/packages"
           }
         ],
-        "emptyState": "No packages found.",
-        "ctaLabel": "View Details",
         "subtitle": "Each itinerary is a starting point"
       },
       {
-        "type": "testimonialStats",
+        "code": "testimonialStats",
         "eyebrow": "Why Balbina",
         "title": "Trusted by travellers worldwide",
         "stats": [
@@ -120,11 +119,13 @@
         ]
       },
       {
-        "type": "cta",
+        "code": "cta",
         "eyebrow": "Your Adventure Awaits",
         "title": "The safari you have been dreaming of is one conversation away",
         "body": "Tell us what you are looking for. We will design a package around you.",
-        "backgroundImage": "/images/photos/hero.jpg",
+        "background": {
+          "src": "/images/photos/hero.jpg"
+        },
         "links": [
           {
             "label": "Plan Your Safari",
@@ -144,10 +145,12 @@
     "title": "About Balbina Safari",
     "sections": [
       {
-        "type": "heroText",
+        "code": "heroText",
         "title": "About Balbina Safari",
         "eyebrow": "Our Story",
-        "backgroundImage": "/images/photos/about-team.jpg",
+        "background": {
+          "src": "/images/photos/about-team.jpg"
+        },
         "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
         "id": "sec_c9ee6fd495",
         "links": [
@@ -162,32 +165,31 @@
         ]
       },
       {
-        "type": "richText",
+        "code": "richText",
         "title": "Who We Are",
         "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
-        "format": "plain",
         "id": "sec_b3cdefb5ee"
       },
       {
-        "type": "valueProps",
+        "code": "valueProps",
         "title": "Our Values",
         "cards": [
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Local Knowledge, Global Standards",
             "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
             "image": "compass",
             "id": "sec_21bdfeb851.card-local-knowledge-global-standards"
           },
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Tailor-Made, Not Off-the-Shelf",
             "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
             "image": "map",
             "id": "sec_21bdfeb851.card-tailor-made-not-off-the-shelf"
           },
           {
-            "type": "richText",
+            "code": "richText",
             "title": "Responsible Travel",
             "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
             "image": "heart",
@@ -198,7 +200,7 @@
         "eyebrow": "Why Choose Us"
       },
       {
-        "type": "testimonialStats",
+        "code": "testimonialStats",
         "eyebrow": "Why Balbina",
         "title": "Trusted by travellers worldwide",
         "stats": [
@@ -228,7 +230,7 @@
         ]
       },
       {
-        "type": "cta",
+        "code": "cta",
         "title": "Come meet us in Tanzania",
         "links": [
           {
@@ -245,10 +247,12 @@
     "title": "Contact Balbina Safari",
     "sections": [
       {
-        "type": "heroText",
+        "code": "heroText",
         "title": "Plan Your Safari",
         "eyebrow": "Get in Touch",
-        "backgroundImage": "/images/photos/contact-bg.jpg",
+        "background": {
+          "src": "/images/photos/contact-bg.jpg"
+        },
         "body": "Call or WhatsApp us at +255 653 486 509",
         "id": "sec_45cfa990d1",
         "links": [
@@ -263,10 +267,9 @@
         ]
       },
       {
-        "type": "richText",
+        "code": "richText",
         "title": "Contact Details",
         "body": "+255 653 486 509\ninfo@balbinasafari.com\nArusha, Tanzania",
-        "format": "plain",
         "links": [
           {
             "label": "WhatsApp",
@@ -288,7 +291,7 @@
     "title": "Our Destinations",
     "sections": [
       {
-        "type": "heroText",
+        "code": "heroText",
         "eyebrow": "Where We Go",
         "title": "Destinations",
         "body": "Tanzania's Northern Circuit",
@@ -305,7 +308,7 @@
         ]
       },
       {
-        "type": "destinationGrid",
+        "code": "destinationGrid",
         "id": "sec_bca39f0bd0",
         "links": [
           {
@@ -313,13 +316,12 @@
             "href": "/destinations"
           }
         ],
-        "emptyState": "No destinations found.",
         "eyebrow": "Where We Go",
         "title": "Explore Destinations",
         "subtitle": "Tanzania's Northern Circuit"
       },
       {
-        "type": "cta",
+        "code": "cta",
         "title": "Not sure where to start?",
         "links": [
           {
@@ -336,7 +338,7 @@
     "title": "Safari Packages",
     "sections": [
       {
-        "type": "heroText",
+        "code": "heroText",
         "eyebrow": "Experiences",
         "title": "Safari Packages",
         "body": "Tailor-made packages across Tanzania",
@@ -353,7 +355,7 @@
         ]
       },
       {
-        "type": "packageGrid",
+        "code": "packageGrid",
         "id": "sec_ba9701ecca",
         "links": [
           {
@@ -361,14 +363,12 @@
             "href": "/packages"
           }
         ],
-        "emptyState": "No packages found.",
-        "ctaLabel": "View Details",
         "eyebrow": "Our Packages",
         "title": "Safari Itineraries",
         "subtitle": "Tailor-made packages across Tanzania"
       },
       {
-        "type": "cta",
+        "code": "cta",
         "title": "Design your own package",
         "links": [
           {
@@ -385,18 +385,15 @@
     "title": "Destination Detail",
     "sections": [
       {
-        "type": "destinationDetail",
+        "code": "destinationDetail",
         "ref": {
           "collectionId": "destinations",
           "itemId": "lake-manyara"
         },
-        "fallback": "Destination not found",
-        "id": "sec_948c9d6bf0",
-        "highlightsTitle": "Highlights",
-        "bestSeasonLabel": "Best season"
+        "id": "sec_948c9d6bf0"
       },
       {
-        "type": "cta",
+        "code": "cta",
         "title": "Visit this destination",
         "links": [
           {
@@ -413,25 +410,15 @@
     "title": "Package Detail",
     "sections": [
       {
-        "type": "packageDetail",
+        "code": "packageDetail",
         "ref": {
           "collectionId": "packages",
           "itemId": "family-discovery"
         },
-        "fallback": "Package not found",
-        "id": "sec_f92808df19",
-        "highlightsTitle": "Highlights",
-        "itineraryTitle": "Itinerary",
-        "includesTitle": "What’s Included",
-        "excludesTitle": "What’s Not Included",
-        "accommodationTitle": "Accommodation",
-        "suitableForTitle": "Who It’s For",
-        "destinationsTitle": "Destinations Visited",
-        "durationLabel": "Duration",
-        "priceLabel": "Price"
+        "id": "sec_f92808df19"
       },
       {
-        "type": "cta",
+        "code": "cta",
         "title": "Book this package",
         "links": [
           {

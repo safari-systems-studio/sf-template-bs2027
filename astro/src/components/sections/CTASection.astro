@@ -1,28 +1,21 @@
 ---
-import type { CTASection as CTASectionType } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
-import ButtonGroup from "../shared/ButtonGroup.astro";
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import ButtonGroup from '../shared/ButtonGroup.astro';
 
-const { pageId, section } = Astro.props as SectionProps<CTASectionType>;
-
-const { eyebrow, title, body, links, backgroundImage } = section;
-const style = backgroundImage ? `background-image: url('${backgroundImage}');` : undefined;
+const { pageId, id, eyebrow, title, body, links, background } = Astro.props as SectionProps;
+const style = background ? `background-image: url('${background.src}');` : undefined;
 ---
 
 <section class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed" style={style}>
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
-    {eyebrow && (
-      <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>{eyebrow}</p>
-    )}
-    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" data-field={`${pageId}.${section.id}.title`}>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${id}.eyebrow`}>{eyebrow}</p>
+    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" data-field={`${pageId}.${id}.title`}>
       {title}
     </h2>
-    {body && (
-      <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" data-field={`${pageId}.${section.id}.body`}>
-        {body}
-      </p>
-    )}
-    <ButtonGroup links={links} size="lg" align="center" tone="light" fieldBase={`${pageId}.${section.id}.links`} />
+    <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" data-field={`${pageId}.${id}.body`}>
+      {body}
+    </p>
+    <ButtonGroup links={links} size="lg" align="center" tone="light" fieldBase={`${pageId}.${id}.links`} />
   </div>
 </section>

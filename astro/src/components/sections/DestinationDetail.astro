@@ -1,45 +1,37 @@
 ---
-import type { DestinationDetailSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
+import type { DestinationDetailProps } from '@safari-systems-studio/template-engine';
 
-const { section, item } = Astro.props as SectionProps<DestinationDetailSection>;
-const data = item?.data;
-
-const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
-const { highlightsTitle, bestSeasonLabel } = section;
-const eyebrow = text('location');
-const title = text('name');
-const subtitle = text('tagline');
-const body = (data.description ?? '');
-const image = (data.heroImage ?? '') || (data.cardImage ?? '');
-const bestSeason = text('bestSeason');
-const highlights = (data.highlights ?? []);
+const { item } = Astro.props as DestinationDetailProps;
+const data = item.data;
+const eyebrow = data.location;
+const title = data.name;
+const subtitle = data.tagline;
+const body = data.description;
+const image = data.heroImage || data.cardImage;
+const bestSeason = data.bestSeason;
+const highlights = data.highlights;
 ---
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.destinations.location">{eyebrow}</p>}
-    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.destinations.name">{title}</h1>}
-    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.destinations.tagline">{subtitle}</p>}
+    <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.destinations.location">{eyebrow}</p>
+    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.destinations.name">{title}</h1>
+    <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.destinations.tagline">{subtitle}</p>
 
-    {bestSeason && (
-      <dl class="mb-8 pt-5 border-t border-brand-lightGray text-sm">
-        <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{bestSeasonLabel}</dt>
-        <dd class="text-brand-dark mt-0.5" data-field="item.destinations.bestSeason">{bestSeason}</dd>
-      </dl>
-    )}
+    <dl class="mb-8 pt-5 border-t border-brand-lightGray text-sm">
+      <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Best Season</dt>
+      <dd class="text-brand-dark mt-0.5" data-field="item.destinations.bestSeason">{bestSeason}</dd>
+    </dl>
 
-    {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    <img src={image} alt={data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.destinations.description">{body}</div>}
+    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.destinations.description">{body}</div>
 
-    {highlights.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">
-          {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
-        </ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Highlights</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">
+        {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+      </ul>
+    </section>
   </div>
 </article>

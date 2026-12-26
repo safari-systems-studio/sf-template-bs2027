@@ -1,17 +1,12 @@
 ---
-import type { PackageGridSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
-import { items, resolveCollectionItems } from "../../data/site.ts";
-import CollectionGrid from "./CollectionGrid.astro";
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import { items, resolveCollectionItems } from '../../data/site.ts';
+import CollectionGrid from './CollectionGrid.astro';
 
-const { pageId, section } = Astro.props as SectionProps<PackageGridSection>;
-const { eyebrow, title, subtitle, links, emptyState, ctaLabel, collectionId, itemIds } = section;
-const actualCollectionId = collectionId ?? 'packages';
-const shown = resolveCollectionItems(collectionId, itemIds, items(actualCollectionId));
+const props = Astro.props as SectionProps;
+const { source } = props;
+const collectionId = source?.collectionId ?? 'packages';
+const shown = resolveCollectionItems(source?.collectionId, source?.itemIds, items(collectionId));
 ---
 
-<CollectionGrid
-  pageId={pageId} section={section} items={shown} collectionId={actualCollectionId}
-  eyebrow={eyebrow} title={title} subtitle={subtitle} emptyState={emptyState}
-  link={links?.[0]} ctaLabel={ctaLabel}
-/>
+<CollectionGrid {...props} items={shown} collectionId={collectionId} />

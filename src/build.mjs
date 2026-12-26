@@ -42,13 +42,13 @@ function collectFiles(dir, base = dir) {
 }
 
 /**
- * 模板唯一入参：RenderData@1（SiteData + collections）。
+ * 模板唯一入参：RenderData@2（SiteData + collections）。
  * 入参写到临时文件，经 SF_RENDER_DATA_FILE 注入 virtual module；不污染模板工作树。
  */
 export function build(renderData, out) {
   // 宿主入口已校验并投影；模板只检查入参形状，不做重复 Zod 校验
-  if (renderData?.contractVersion !== '1.5' || !renderData.site || !Array.isArray(renderData.collections)) {
-    throw new Error('template build expects projected RenderData@1');
+  if (renderData?.contractVersion !== '2.0' || !renderData.site || !Array.isArray(renderData.collections)) {
+    throw new Error('template build expects projected RenderData@2');
   }
   mkdirSync(out, { recursive: true });
 

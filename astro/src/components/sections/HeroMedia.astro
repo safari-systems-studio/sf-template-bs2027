@@ -1,0 +1,27 @@
+---
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import Hero from './Hero.astro';
+
+const { pageId, id, video } = Astro.props as SectionProps;
+---
+
+<section class="bg-brand-bg">
+  <div class="section-pad py-20 lg:py-28">
+    <div class="grid gap-12 items-center lg:grid-cols-[5fr_4fr]">
+      <div class="overflow-hidden rounded-card">
+        <video
+          data-field={`${pageId}.${id}.video.src`}
+          src={video.src}
+          poster={video.poster}
+          autoplay={video.autoplay}
+          loop={video.loop}
+          muted={video.muted}
+          playsinline={video.playsinline}
+          preload={video.preload}
+          class="w-full h-auto hover:scale-105 transition-transform duration-card"
+        ></video>
+      </div>
+      <Hero {...Astro.props} />
+    </div>
+  </div>
+</section>

@@ -2,7 +2,8 @@
 import { isDetailSection } from '@safari-systems-studio/template-engine';
 import type { CollectionItem, Page, Section } from '@safari-systems-studio/template-engine';
 import Layout from "../components/layout/Layout.astro";
-import Hero from "../components/sections/Hero.astro";
+import HeroText from "../components/sections/HeroText.astro";
+import HeroMedia from "../components/sections/HeroMedia.astro";
 import RatingStats from "../components/sections/RatingStats.astro";
 import ValueProps from "../components/sections/ValueProps.astro";
 import DestinationGrid from "../components/sections/DestinationGrid.astro";
@@ -51,8 +52,8 @@ export function getStaticPaths() {
 }
 
 const sectionComponents = {
-  heroMedia: Hero,
-  heroText: Hero,
+  heroMedia: HeroMedia,
+  heroText: HeroText,
   ratingStats: RatingStats,
   valueProps: ValueProps,
   destinationGrid: DestinationGrid,
@@ -64,7 +65,7 @@ const sectionComponents = {
   packageDetail: PackageDetail,
   destinationDetail: DestinationDetail,
   blogDetail: BlogDetail,
-} satisfies Record<Section['type'], unknown>;
+} satisfies Record<Section['code'], unknown>;
 
 const { pageId, item } = Astro.props as Props;
 // getStaticPaths 在 dev 下只跑一次、props 里的 page 是启动快照。
@@ -78,7 +79,7 @@ const resolvedTitle = item
 
 <Layout title={resolvedTitle} description={description} image={image}>
   {sections.map((section) => {
-    const Component = sectionComponents[section.type];
-    return <Component pageId={pageId} section={section} item={item} />;
+    const Component = sectionComponents[section.code];
+    return <Component {...section} pageId={pageId} item={item} />;
   })}
 </Layout>

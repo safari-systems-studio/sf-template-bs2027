@@ -1,126 +1,91 @@
 ---
-import type { PackageDetailSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
+import type { PackageDetailProps } from '@safari-systems-studio/template-engine';
 
-const { section, item } = Astro.props as SectionProps<PackageDetailSection>;
-const data = item?.data;
-
-const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
-const {
-  highlightsTitle,
-  itineraryTitle,
-  includesTitle,
-  excludesTitle,
-  accommodationTitle,
-  suitableForTitle,
-  destinationsTitle,
-  durationLabel,
-  priceLabel,
-} = section;
-
-const eyebrow = text('duration');
-const title = text('title');
-const subtitle = text('tagline');
-const body = (data.overview ?? '');
-const image = (data.heroImage ?? '') || (data.cardImage ?? '');
-const duration = text('duration');
-const price = (data.price ?? '');
-const accommodation = text('accommodation');
-const itinerary = (data.itinerary ?? []);
-const highlights = (data.highlights ?? []);
-const includes = (data.includes ?? []);
-const excludes = (data.excludes ?? []);
-const suitableFor = (data.suitableFor ?? []);
-const destinations = (data.destinations ?? []);
+const { item } = Astro.props as PackageDetailProps;
+const data = item.data;
+const eyebrow = data.duration;
+const title = data.title;
+const subtitle = data.tagline;
+const body = data.overview;
+const image = data.heroImage || data.cardImage;
+const duration = data.duration;
+const price = data.price;
+const accommodation = data.accommodation;
+const itinerary = data.itinerary;
+const highlights = data.highlights;
+const includes = data.includes;
+const excludes = data.excludes;
+const suitableFor = data.suitableFor;
+const destinations = data.destinations;
 ---
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.packages.duration">{eyebrow}</p>}
-    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.packages.title">{title}</h1>}
-    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.packages.tagline">{subtitle}</p>}
+    <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.packages.duration">{eyebrow}</p>
+    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.packages.title">{title}</h1>
+    <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.packages.tagline">{subtitle}</p>
 
-    {(duration || price) && (
-      <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
-        {duration && (
-          <div>
-            <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{durationLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" data-field="item.packages.duration">{eyebrow}</dd>
-          </div>
-        )}
-        {price && (
-          <div>
-            <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{priceLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" data-field="item.packages.price">{price}</dd>
-          </div>
-        )}
-      </dl>
-    )}
+    <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
+      <div>
+        <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Duration</dt>
+        <dd class="text-brand-dark mt-0.5" data-field="item.packages.duration">{duration}</dd>
+      </div>
+      <div>
+        <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Price</dt>
+        <dd class="text-brand-dark mt-0.5" data-field="item.packages.price">{price}</dd>
+      </div>
+    </dl>
 
-    {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    <img src={image} alt={data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.packages.overview">{body}</div>}
+    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.packages.overview">{body}</div>
 
-    {itinerary.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{itineraryTitle}</h2>
-        <ol class="space-y-4 text-sm text-brand-gray/80">
-          {itinerary.map((day) => (
-            <li>
-              <p class="font-semibold text-brand-dark">{day.title}</p>
-              {(day.description ?? '') && <p class="mt-1 leading-relaxed">{(day.description ?? '')}</p>}
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Itinerary</h2>
+      <ol class="space-y-4 text-sm text-brand-gray/80">
+        {itinerary.map((day) => (
+          <li>
+            <p class="font-semibold text-brand-dark">{day.title}</p>
+            <p class="mt-1 leading-relaxed">{day.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-    {highlights.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">
-          {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
-        </ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Highlights</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">
+        {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+      </ul>
+    </section>
 
-    {includes.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{includesTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">
-          {includes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">✓</span>{v}</li>)}
-        </ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">What's Included</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">
+        {includes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">✓</span>{v}</li>)}
+      </ul>
+    </section>
 
-    {excludes.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{excludesTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">
-          {excludes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">—</span>{v}</li>)}
-        </ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">What's Not Included</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">
+        {excludes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">—</span>{v}</li>)}
+      </ul>
+    </section>
 
-    {accommodation && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{accommodationTitle}</h2>
-        <p class="text-brand-gray/80 text-sm leading-relaxed">{accommodation}</p>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Accommodation</h2>
+      <p class="text-brand-gray/80 text-sm leading-relaxed">{accommodation}</p>
+    </section>
 
-    {suitableFor.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{suitableForTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">{suitableFor.map((v) => <li>{v}</li>)}</ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Who It's For</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">{suitableFor.map((v) => <li>{v}</li>)}</ul>
+    </section>
 
-    {destinations.length > 0 && (
-      <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">{destinationsTitle}</h2>
-        <ul class="space-y-2 text-brand-gray/80 text-sm">{destinations.map((v) => <li>{v}</li>)}</ul>
-      </section>
-    )}
+    <section class="mt-10 pt-8 border-t border-brand-lightGray">
+      <h2 class="font-serif text-xl text-brand-dark mb-4">Destinations Visited</h2>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">{destinations.map((v) => <li>{v}</li>)}</ul>
+    </section>
   </div>
 </article>

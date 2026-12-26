@@ -1,15 +1,13 @@
 ---
-import type { RatingStatsSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
-const { pageId, section } = Astro.props as SectionProps<RatingStatsSection>;
+import type { SectionProps } from '@safari-systems-studio/template-engine';
 
-const { value, label, stars } = section;
+const { pageId, id, stars, title, body } = Astro.props as SectionProps;
 ---
 
 <div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
   <div class="flex items-center gap-2">
-    <span class="text-brand-gold text-sm" data-field={`${pageId}.${section.id}.stars`}>{'★'.repeat(stars)}</span>
-    <span class="text-brand-dark/70 text-xs" data-field={`${pageId}.${section.id}.value`}>{value}</span>
+    <span class="text-brand-gold text-sm" data-field={`${pageId}.${id}.stars`}>{'★'.repeat(stars)}</span>
+    <span class="text-brand-dark/70 text-xs" data-field={`${pageId}.${id}.title`}>{title}</span>
   </div>
-  <div class="text-brand-dark/50 text-xs" data-field={`${pageId}.${section.id}.label`}>{label}</div>
+  <div class="text-brand-dark/50 text-xs" data-field={`${pageId}.${id}.body`}>{body}</div>
 </div>

@@ -1,37 +1,32 @@
 ---
-import type { TestimonialStatsSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
-import Button from "../shared/Button.astro";
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import Button from '../shared/Button.astro';
 
-const { pageId, section } = Astro.props as SectionProps<TestimonialStatsSection>;
-
-const { eyebrow, title, stats, links } = section;
-const cta = links?.[0];
+const { pageId, id, eyebrow, title, stats, links } = Astro.props as SectionProps;
+const cta = links[0];
 ---
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>{eyebrow}</p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" data-field={`${pageId}.${section.id}.title`}>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${id}.eyebrow`}>{eyebrow}</p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" data-field={`${pageId}.${id}.title`}>
       {title}
     </h2>
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
-      {stats.map((s, i) => (
+      {stats.map((s) => (
         <div>
           <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2"
-            data-field={`${pageId}.${section.id}.${s.id}.value`}>{s.value}</p>
+            data-field={`${pageId}.${id}.${s.id}.value`}>{s.value}</p>
           <p class="text-brand-gray/60 text-sm tracking-wider uppercase"
-            data-field={`${pageId}.${section.id}.${s.id}.label`}>{s.label}</p>
+            data-field={`${pageId}.${id}.${s.id}.label`}>{s.label}</p>
         </div>
       ))}
     </div>
 
-    {cta && (
-      <div class="mt-12">
-        <Button href={cta.href} variant="secondary" size="md" data-field={`${pageId}.${section.id}.${cta.id}.label`}>{cta.label}</Button>
-      </div>
-    )}
+    <div class="mt-12">
+      <Button href={cta.href} variant="secondary" size="md" data-field={`${pageId}.${id}.${cta.id}.label`}>{cta.label}</Button>
+    </div>
   </div>
 </section>

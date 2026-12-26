@@ -1,47 +1,19 @@
 ---
-import type { HeroMediaSection, HeroTextSection } from '@safari-systems-studio/template-engine';
-import type { SectionProps } from "../../data/site.ts";
-import ButtonGroup from "../shared/ButtonGroup.astro";
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import ButtonGroup from '../shared/ButtonGroup.astro';
 
-const { pageId, section } = Astro.props as SectionProps<HeroMediaSection | HeroTextSection>;
-
-const { eyebrow, title, body, links } = section;
-const media = section.type === 'heroMedia'
-  ? { video: section.video, poster: section.poster }
-  : undefined;
+const { pageId, id, eyebrow, title, body, links } = Astro.props as SectionProps;
 ---
 
-<section class="bg-brand-bg">
-  <div class="section-pad py-20 lg:py-28">
-    <div class:list={["grid gap-12 items-center", media ? "lg:grid-cols-[5fr_4fr]" : "lg:grid-cols-1"]}>
-      {media && (
-        <div class="overflow-hidden rounded-card">
-          <video
-            data-field={`${pageId}.${section.id}.video`}
-            src={media.video}
-            poster={media.poster}
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            class="w-full h-auto hover:scale-105 transition-transform duration-card"
-          ></video>
-        </div>
-      )}
-
-      <div class="max-w-xl">
-        <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>
-          {eyebrow}
-        </p>
-        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" data-field={`${pageId}.${section.id}.title`}>
-          {title}
-        </h1>
-        <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" data-field={`${pageId}.${section.id}.body`}>
-          {body}
-        </p>
-        <ButtonGroup links={links} size="lg" align="start" fieldBase={`${pageId}.${section.id}.links`} />
-      </div>
-    </div>
-  </div>
-</section>
+<div class="max-w-xl">
+  <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${id}.eyebrow`}>
+    {eyebrow}
+  </p>
+  <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" data-field={`${pageId}.${id}.title`}>
+    {title}
+  </h1>
+  <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" data-field={`${pageId}.${id}.body`}>
+    {body}
+  </p>
+  <ButtonGroup links={links} size="lg" align="start" fieldBase={`${pageId}.${id}.links`} />
+</div>

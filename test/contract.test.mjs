@@ -34,9 +34,9 @@ describe('template contract (Astro)', () => {
   });
 
   it('manifest declares versioned contract with RenderData input', () => {
-    assert.equal(manifest.contract.contractVersion, '1.5');
+    assert.equal(manifest.contract.contractVersion, '2.0');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
-    assert.equal(manifest.contract.input, 'RenderData@1');
+    assert.equal(manifest.contract.input, 'RenderData@2');
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');
   });
 
@@ -66,8 +66,8 @@ describe('template contract (Astro)', () => {
     assert.match(home, /Contract Test Tours/);
 
     const sections = site.pages.home.sections;
-    const valueBody = sections.find((s) => s.type === 'valueProps').cards[0].body;
-    const stats = sections.find((s) => s.type === 'testimonialStats').stats;
+    const valueBody = sections.find((s) => s.code === 'valueProps').cards[0].body;
+    const stats = sections.find((s) => s.code === 'testimonialStats').stats;
     assert.ok(home.includes(valueBody), 'valueProps cards should render from SiteData');
     assert.ok(home.includes(stats[0].value), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
@@ -91,8 +91,8 @@ describe('template contract (Astro)', () => {
 
   it('rejects invalid RenderData before running Astro', () => {
     assert.throws(
-      () => build({ contractVersion: '1.5', site: {} }, path.join(tmpdir(), 'sf-invalid-render')),
-      /RenderData@1/,
+      () => build({ contractVersion: '2.0', site: {} }, path.join(tmpdir(), 'sf-invalid-render')),
+      /RenderData@2/,
     );
   });
 
