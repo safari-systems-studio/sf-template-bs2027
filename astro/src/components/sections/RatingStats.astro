@@ -1,8 +1,6 @@
 ---
 import type { RatingStatsSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
-
 const { pageId, section } = Astro.props as SectionProps<RatingStatsSection>;
 
 const { value, label, stars } = section;
@@ -10,8 +8,8 @@ const { value, label, stars } = section;
 
 <div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
   <div class="flex items-center gap-2">
-    <span class="text-brand-gold text-sm" {...sectionFieldAttrs(pageId, section, 'stars')}>{'★'.repeat(stars)}</span>
-    <span class="text-brand-dark/70 text-xs" {...sectionFieldAttrs(pageId, section, 'value')}>{value}</span>
+    <span class="text-brand-gold text-sm" data-field={`${pageId}.${section.id}.stars`}>{'★'.repeat(stars)}</span>
+    <span class="text-brand-dark/70 text-xs" data-field={`${pageId}.${section.id}.value`}>{value}</span>
   </div>
-  <div class="text-brand-dark/50 text-xs" {...sectionFieldAttrs(pageId, section, 'label')}>{label}</div>
+  <div class="text-brand-dark/50 text-xs" data-field={`${pageId}.${section.id}.label`}>{label}</div>
 </div>

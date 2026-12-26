@@ -41,21 +41,21 @@
             "title": "Local Knowledge, Global Standards",
             "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
             "image": "compass",
-            "id": "sec_5191c8a074.card.0"
+            "id": "sec_5191c8a074.card-local-knowledge-global-standards"
           },
           {
             "type": "richText",
             "title": "Tailor-Made, Not Off-the-Shelf",
             "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
             "image": "map",
-            "id": "sec_5191c8a074.card.1"
+            "id": "sec_5191c8a074.card-tailor-made-not-off-the-shelf"
           },
           {
             "type": "richText",
             "title": "Responsible Travel",
             "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
             "image": "heart",
-            "id": "sec_5191c8a074.card.2"
+            "id": "sec_5191c8a074.card-responsible-travel"
           }
         ],
         "id": "sec_5191c8a074"
@@ -177,21 +177,21 @@
             "title": "Local Knowledge, Global Standards",
             "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
             "image": "compass",
-            "id": "sec_21bdfeb851.card.0"
+            "id": "sec_21bdfeb851.card-local-knowledge-global-standards"
           },
           {
             "type": "richText",
             "title": "Tailor-Made, Not Off-the-Shelf",
             "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
             "image": "map",
-            "id": "sec_21bdfeb851.card.1"
+            "id": "sec_21bdfeb851.card-tailor-made-not-off-the-shelf"
           },
           {
             "type": "richText",
             "title": "Responsible Travel",
             "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
             "image": "heart",
-            "id": "sec_21bdfeb851.card.2"
+            "id": "sec_21bdfeb851.card-responsible-travel"
           }
         ],
         "id": "sec_21bdfeb851",

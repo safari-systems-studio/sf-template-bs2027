@@ -17,6 +17,22 @@ const validated = createRenderData(site, readCollectionFixtures(fixtureDir));
 const renderData = projectRenderData(validated.site, validated.collections);
 
 describe('template contract (Astro)', () => {
+  it('模板源码零编辑桥接、零环境判断、零下标路径节点', () => {
+    const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : full.endsWith('.astro') || full.endsWith('.ts') ? [full] : [];
+    });
+    const files = walk(path.join(root, 'astro/src'));
+    assert.ok(files.length > 0);
+    const forbidden = /\b(isPreview|PREVIEW|editable|getFieldAttrs|sectionFieldAttrs|EditorBridge|bridge\.ts)\b/;
+    const indexField = /data-field=\{?[^\n]*\$\{(?:i|j)\}/;
+    for (const file of files) {
+      const src = readFileSync(file, 'utf8');
+      assert.doesNotMatch(src, forbidden, `${file} leaks editor/preview concern`);
+      assert.doesNotMatch(src, indexField, `${file} uses numeric index in data-field`);
+    }
+  });
+
   it('manifest declares versioned contract with RenderData input', () => {
     assert.equal(manifest.contract.contractVersion, '1.5');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
@@ -42,7 +58,7 @@ describe('template contract (Astro)', () => {
       const page = readFileSync(path.join(out, route), 'utf8');
       assert.match(page, /<!DOCTYPE html>/);
       assert.doesNotMatch(page, /data-field=/, `${route} leaks editor attribute`);
-      assert.doesNotMatch(page, /source: 'sf-template'/, `${route} leaks editor bridge`);
+      assert.doesNotMatch(page, /source: 'sf-template'|__preview-bridge\.js/, `${route} leaks editor bridge`);
     }
     assert.ok(existsSync(path.join(out, 'images/photos/hero.jpg')), 'static images must be copied');
     assert.ok(existsSync(path.join(out, 'favicon.svg')), 'favicon must be copied');

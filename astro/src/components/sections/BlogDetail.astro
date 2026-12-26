@@ -2,12 +2,9 @@
 import type { BlogDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 
-import { getFieldAttrs } from "../../data/bridge.ts";
-
 const { section, item } = Astro.props as SectionProps<BlogDetailSection>;
 const data = item?.data;
 
-const f = (prop: string) => getFieldAttrs(`item.blogs.${prop}`);
 const { authorLabel, publishedAtLabel, tagsLabel } = section;
 const eyebrow = data.name;
 const title = data.title;
@@ -21,22 +18,22 @@ const tags = (data.tags ?? []);
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('name')}>{eyebrow}</p>}
-    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
-    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('excerpt')}>{subtitle}</p>}
+    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.blogs.name">{eyebrow}</p>}
+    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.blogs.title">{title}</h1>}
+    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.blogs.excerpt">{subtitle}</p>}
 
     {(author || publishedAt || tags.length > 0) && (
       <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
         {author && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{authorLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('author')}>{author}</dd>
+            <dd class="text-brand-dark mt-0.5" data-field="item.blogs.author">{author}</dd>
           </div>
         )}
         {publishedAt && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{publishedAtLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('publishedAt')}>{publishedAt}</dd>
+            <dd class="text-brand-dark mt-0.5" data-field="item.blogs.publishedAt">{publishedAt}</dd>
           </div>
         )}
         {tags.length > 0 && (
@@ -50,6 +47,6 @@ const tags = (data.tags ?? []);
 
     {image && <img src={image} alt={title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('content')}>{body}</div>}
+    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.blogs.content">{body}</div>}
   </div>
 </article>

@@ -2,7 +2,6 @@
 import type { CollectionItem } from '@safari-systems-studio/template-engine';
 import type { Section } from '@safari-systems-studio/template-engine';
 import { GRID_CONFIG } from '../../data/site.ts';
-import { sectionFieldAttrs } from '../../data/bridge.ts';
 import SectionHeader from '../shared/SectionHeader.astro';
 
 type Props = {
@@ -34,12 +33,12 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
       label={eyebrow}
       title={title}
       description={subtitle}
-      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
-      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
-      descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}
+      eyebrowField={`${pageId}.${section.id}.eyebrow`}
+      titleField={`${pageId}.${section.id}.title`}
+      descriptionField={`${pageId}.${section.id}.subtitle`}
       linkHref={link?.href}
       linkLabel={link?.label}
-      linkAttrs={sectionFieldAttrs(pageId, section, 'links.0.label')}
+      linkField={`${pageId}.${section.id}.${link?.id}.label`}
     />
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
@@ -86,7 +85,7 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
               {config.subtitleField && <p class="text-brand-gold/80 text-sm font-serif italic mb-2">{text(item, config.subtitleField)}</p>}
               {ctaLabel && (
                 <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
-                  <span class="text-xs tracking-wide uppercase" {...sectionFieldAttrs(pageId, section, 'ctaLabel')}>{ctaLabel}</span><span>&rarr;</span>
+                  <span class="text-xs tracking-wide uppercase" data-field={`${pageId}.${section.id}.ctaLabel`}>{ctaLabel}</span><span>&rarr;</span>
                 </div>
               )}
             </div>

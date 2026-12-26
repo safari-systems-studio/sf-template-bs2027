@@ -1,7 +1,6 @@
 ---
 import type { CTASection as CTASectionType } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
 const { pageId, section } = Astro.props as SectionProps<CTASectionType>;
@@ -14,16 +13,16 @@ const style = backgroundImage ? `background-image: url('${backgroundImage}');` :
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
     {eyebrow && (
-      <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>
+      <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>{eyebrow}</p>
     )}
-    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" {...sectionFieldAttrs(pageId, section, 'title')}>
+    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" data-field={`${pageId}.${section.id}.title`}>
       {title}
     </h2>
     {body && (
-      <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" {...sectionFieldAttrs(pageId, section, 'body')}>
+      <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" data-field={`${pageId}.${section.id}.body`}>
         {body}
       </p>
     )}
-    <ButtonGroup links={links} size="lg" align="center" tone="light" pageId={pageId} section={section} />
+    <ButtonGroup links={links} size="lg" align="center" tone="light" fieldBase={`${pageId}.${section.id}.links`} />
   </div>
 </section>

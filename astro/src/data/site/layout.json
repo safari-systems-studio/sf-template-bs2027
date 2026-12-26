@@ -13,7 +13,8 @@
           "sw": "WhatsApp"
         },
         "href": "https://wa.me/255653486509",
-        "external": true
+        "external": true,
+        "id": "ann-link-https-wa-me-255653486509"
       },
       {
         "label": {
@@ -21,7 +22,8 @@
           "zh": "关于我们",
           "sw": "Kuhusu"
         },
-        "href": "/about"
+        "href": "/about",
+        "id": "ann-link-about"
       },
       {
         "label": {
@@ -29,7 +31,8 @@
           "zh": "联系我们",
           "sw": "Wasiliana"
         },
-        "href": "/contact"
+        "href": "/contact",
+        "id": "ann-link-contact"
       }
     ]
   },
@@ -41,7 +44,8 @@
           "zh": "目的地",
           "sw": "Marudio"
         },
-        "href": "/destinations"
+        "href": "/destinations",
+        "id": "nav-destinations"
       },
       {
         "label": {
@@ -49,7 +53,8 @@
           "zh": "线路套餐",
           "sw": "Vifurushi"
         },
-        "href": "/packages"
+        "href": "/packages",
+        "id": "nav-packages"
       },
       {
         "label": {
@@ -57,7 +62,8 @@
           "zh": "关于我们",
           "sw": "Kuhusu"
         },
-        "href": "/about"
+        "href": "/about",
+        "id": "nav-about"
       },
       {
         "label": {
@@ -65,7 +71,8 @@
           "zh": "联系我们",
           "sw": "Wasiliana"
         },
-        "href": "/contact"
+        "href": "/contact",
+        "id": "nav-contact"
       }
     ],
     "cta": {
@@ -74,7 +81,8 @@
         "zh": "规划你的游猎",
         "sw": "Panga Safari Yako"
       },
-      "href": "/contact"
+      "href": "/contact",
+      "id": "cta-plan"
     },
     "menuLabel": {
       "en": "Toggle menu",
@@ -102,7 +110,8 @@
               "zh": "目的地",
               "sw": "Marudio"
             },
-            "href": "/destinations"
+            "href": "/destinations",
+            "id": "link-col-explore-destinations"
           },
           {
             "label": {
@@ -110,7 +119,8 @@
               "zh": "线路套餐",
               "sw": "Vifurushi"
             },
-            "href": "/packages"
+            "href": "/packages",
+            "id": "link-col-explore-packages"
           },
           {
             "label": {
@@ -118,7 +128,8 @@
               "zh": "关于我们",
               "sw": "Kuhusu"
             },
-            "href": "/about"
+            "href": "/about",
+            "id": "link-col-explore-about"
           },
           {
             "label": {
@@ -126,9 +137,11 @@
               "zh": "联系我们",
               "sw": "Wasiliana"
             },
-            "href": "/contact"
+            "href": "/contact",
+            "id": "link-col-explore-contact"
           }
-        ]
+        ],
+        "id": "col-explore"
       },
       {
         "title": {
@@ -143,7 +156,8 @@
               "zh": "马亚拉湖国家公园",
               "sw": "Hifadhi ya Taifa ya Lake Manyara"
             },
-            "href": "/destinations/lake-manyara"
+            "href": "/destinations/lake-manyara",
+            "id": "link-col-destinations-destinations-lake-manyara"
           },
           {
             "label": {
@@ -151,7 +165,8 @@
               "zh": "恩戈罗恩戈罗火山口",
               "sw": "Kasoko ya Ngorongoro"
             },
-            "href": "/destinations/ngorongoro"
+            "href": "/destinations/ngorongoro",
+            "id": "link-col-destinations-destinations-ngorongoro"
           },
           {
             "label": {
@@ -159,7 +174,8 @@
               "zh": "塞伦盖蒂国家公园",
               "sw": "Hifadhi ya Taifa ya Serengeti"
             },
-            "href": "/destinations/serengeti"
+            "href": "/destinations/serengeti",
+            "id": "link-col-destinations-destinations-serengeti"
           },
           {
             "label": {
@@ -167,9 +183,11 @@
               "zh": "塔兰吉雷国家公园",
               "sw": "Hifadhi ya Taifa ya Tarangire"
             },
-            "href": "/destinations/tarangire"
+            "href": "/destinations/tarangire",
+            "id": "link-col-destinations-destinations-tarangire"
           }
-        ]
+        ],
+        "id": "col-destinations"
       },
       {
         "title": {
@@ -180,17 +198,21 @@
         "links": [
           {
             "label": "{{globals.whatsapp}}",
-            "href": "tel:{{globals.telephone}}"
+            "href": "tel:{{globals.telephone}}",
+            "id": "link-col-contact-tel-globals-telephone"
           },
           {
             "label": "{{globals.email}}",
-            "href": "mailto:{{globals.email}}"
+            "href": "mailto:{{globals.email}}",
+            "id": "link-col-contact-mailto-globals-email"
           },
           {
             "label": "{{globals.registeredIn}}",
-            "href": "https://www.google.com/maps/search/?api=1&query={{globals.registeredIn}}"
+            "href": "https://www.google.com/maps/search/?api=1&query={{globals.registeredIn}}",
+            "id": "link-col-contact-https-www-google-com-maps-search-api-1-query-globals-registeredin"
           }
-        ]
+        ],
+        "id": "col-contact"
       }
     ],
     "social": [
@@ -201,7 +223,8 @@
           "sw": "Facebook"
         },
         "href": "https://web.facebook.com/balbinasafarilimited",
-        "external": true
+        "external": true,
+        "id": "social-https-web-facebook-com-balbinasafarilimited"
       },
       {
         "label": {
@@ -210,7 +233,8 @@
           "sw": "Instagram"
         },
         "href": "https://www.instagram.com/balbinasafariltd/",
-        "external": true
+        "external": true,
+        "id": "social-https-www-instagram-com-balbinasafariltd"
       },
       {
         "label": {
@@ -219,7 +243,8 @@
           "sw": "YouTube"
         },
         "href": "https://www.youtube.com/channel/UCPgI_4YYOrl7e1y1Or1A_ow",
-        "external": true
+        "external": true,
+        "id": "social-https-www-youtube-com-channel-ucpgi-4yyorl7e1y1or1a-ow"
       }
     ]
   },
@@ -232,7 +257,8 @@
           "zh": "隐私政策",
           "sw": "Faragha"
         },
-        "href": "/privacy"
+        "href": "/privacy",
+        "id": "legal-link-privacy"
       }
     ]
   }

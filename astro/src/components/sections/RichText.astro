@@ -1,8 +1,6 @@
 ---
 import type { RichTextSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
-
 const { pageId, section } = Astro.props as SectionProps<RichTextSection>;
 
 const { title, body } = section;
@@ -11,8 +9,8 @@ const eyebrow = section.eyebrow;
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad max-w-3xl">
-    {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>}
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" {...sectionFieldAttrs(pageId, section, 'title')}>{title}</h2>
-    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...sectionFieldAttrs(pageId, section, 'body')}>{body}</div>
+    {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>{eyebrow}</p>}
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" data-field={`${pageId}.${section.id}.title`}>{title}</h2>
+    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field={`${pageId}.${section.id}.body`}>{body}</div>
   </div>
 </section>

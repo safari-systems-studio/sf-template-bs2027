@@ -1,49 +1,49 @@
 ---
 // Shared presentational section heading.
-// Field bindings are injected by callers so this component stays SiteData-agnostic.
+// data-field 由调用方按对象稳定 id 传入，组件不涉及编辑桥接。
 interface Props {
   label: string;
   title: string;         // supports HTML (e.g. <br>)
   description?: string;
-  eyebrowAttrs?: Record<string, string>;
-  titleAttrs?: Record<string, string>;
-  descriptionAttrs?: Record<string, string>;
+  eyebrowField?: string;
+  titleField?: string;
+  descriptionField?: string;
   linkHref?: string;
   linkLabel?: string;
-  linkAttrs?: Record<string, string>;
+  linkField?: string;
 }
 
 const {
   label,
   title,
   description,
-  eyebrowAttrs = {},
-  titleAttrs = {},
-  descriptionAttrs = {},
+  eyebrowField,
+  titleField,
+  descriptionField,
   linkHref,
   linkLabel,
-  linkAttrs = {},
+  linkField,
 } = Astro.props;
 ---
 
 <div class="text-center">
   <div class="flex items-center justify-center gap-3 mb-3">
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
-    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" {...eyebrowAttrs}>{label}</span>
+    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" data-field={eyebrowField}>{label}</span>
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
   </div>
   <h2 class="font-serif text-3xl md:text-4xl xl:text-5xl text-brand-dark mt-2">
-    <span {...titleAttrs}><Fragment set:html={title} /></span>
+    <span data-field={titleField}><Fragment set:html={title} /></span>
   </h2>
   {description && (
-    <p class="text-brand-gray mt-4 max-w-xl mx-auto text-base leading-relaxed" {...descriptionAttrs}>
+    <p class="text-brand-gray mt-4 max-w-xl mx-auto text-base leading-relaxed" data-field={descriptionField}>
       {description}
     </p>
   )}
   {linkHref && linkLabel && (
     <a
       href={linkHref}
-      {...linkAttrs}
+      data-field={linkField}
       class="inline-flex items-center gap-1.5 text-brand-gold text-sm font-bold tracking-tight hover:text-brand-dark transition-colors mt-4 border-b border-brand-gold hover:border-brand-dark pb-0.5"
     >
       {linkLabel}

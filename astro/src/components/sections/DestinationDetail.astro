@@ -2,12 +2,9 @@
 import type { DestinationDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 
-import { getFieldAttrs } from "../../data/bridge.ts";
-
 const { section, item } = Astro.props as SectionProps<DestinationDetailSection>;
 const data = item?.data;
 
-const f = (prop: string) => getFieldAttrs(`item.destinations.${prop}`);
 const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
 const { highlightsTitle, bestSeasonLabel } = section;
 const eyebrow = text('location');
@@ -21,20 +18,20 @@ const highlights = (data.highlights ?? []);
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('location')}>{eyebrow}</p>}
-    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('name')}>{title}</h1>}
-    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('tagline')}>{subtitle}</p>}
+    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.destinations.location">{eyebrow}</p>}
+    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.destinations.name">{title}</h1>}
+    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.destinations.tagline">{subtitle}</p>}
 
     {bestSeason && (
       <dl class="mb-8 pt-5 border-t border-brand-lightGray text-sm">
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{bestSeasonLabel}</dt>
-        <dd class="text-brand-dark mt-0.5" {...f('bestSeason')}>{bestSeason}</dd>
+        <dd class="text-brand-dark mt-0.5" data-field="item.destinations.bestSeason">{bestSeason}</dd>
       </dl>
     )}
 
     {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('description')}>{body}</div>}
+    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.destinations.description">{body}</div>}
 
     {highlights.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">

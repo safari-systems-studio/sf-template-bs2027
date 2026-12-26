@@ -1,12 +1,5 @@
 ---
 import { siteData } from "../../data/site.ts";
-import { getFieldAttrs } from "../../data/bridge.ts";
-
-interface Props { editable?: boolean }
-
-const { editable = true } = Astro.props as Props;
-const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
-
 const globals = siteData.globals;
 const bar = siteData.layout.announcementBar;
 const message = bar.message;
@@ -17,21 +10,21 @@ const links = bar?.links;
 
 <div class="bg-brand-dark border-b border-white/10">
   <div class="section-pad flex items-center justify-between gap-6 max-[479px]:gap-2 py-2 text-xs max-[479px]:text-[11px] text-white/50">
-    {message && <span class="max-[479px]:hidden" {...attrs('layout.announcementBar.message')}>{message}</span>}
+    {message && <span class="max-[479px]:hidden" data-field="layout.announcementBar.message">{message}</span>}
     <div class="flex items-center gap-6 max-[479px]:gap-2">
       {whatsapp && (
         <a href={`https://wa.me/${whatsapp.replace(/\s|\+/g, "")}`}
            target="_blank" rel="noopener noreferrer"
            class="hover:text-brand-gold transition-colors">
-          <span {...attrs('globals.whatsapp')}>{whatsapp}</span>
+          <span data-field="globals.whatsapp">{whatsapp}</span>
         </a>
       )}
       {registeredIn && <span class="text-white/20">|</span>}
-      {registeredIn && <span {...attrs('globals.registeredIn')}>{registeredIn}</span>}
+      {registeredIn && <span data-field="globals.registeredIn">{registeredIn}</span>}
       {links && links.length > 0 && <span class="text-white/20">|</span>}
       {links?.map((link, i) => (
         <a href={link.href}
-           {...attrs(`layout.announcementBar.links.${i}.label`)}
+           data-field={`layout.announcementBar.${link.id}.label`}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
            class={`hover:text-brand-gold transition-colors ${i === 0 ? 'max-[479px]:order-first' : ''}`}>

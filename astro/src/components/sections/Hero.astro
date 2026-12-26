@@ -1,7 +1,6 @@
 ---
 import type { HeroMediaSection, HeroTextSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
 const { pageId, section } = Astro.props as SectionProps<HeroMediaSection | HeroTextSection>;
@@ -18,7 +17,7 @@ const media = section.type === 'heroMedia'
       {media && (
         <div class="overflow-hidden rounded-card">
           <video
-            {...sectionFieldAttrs(pageId, section, 'video')}
+            data-field={`${pageId}.${section.id}.video`}
             src={media.video}
             poster={media.poster}
             autoplay
@@ -32,16 +31,16 @@ const media = section.type === 'heroMedia'
       )}
 
       <div class="max-w-xl">
-        <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>
+        <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${section.id}.eyebrow`}>
           {eyebrow}
         </p>
-        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" {...sectionFieldAttrs(pageId, section, 'title')}>
+        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" data-field={`${pageId}.${section.id}.title`}>
           {title}
         </h1>
-        <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...sectionFieldAttrs(pageId, section, 'body')}>
+        <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" data-field={`${pageId}.${section.id}.body`}>
           {body}
         </p>
-        <ButtonGroup links={links} size="lg" align="start" pageId={pageId} section={section} />
+        <ButtonGroup links={links} size="lg" align="start" fieldBase={`${pageId}.${section.id}.links`} />
       </div>
     </div>
   </div>

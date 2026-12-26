@@ -63,6 +63,14 @@ export function build(renderData, out) {
       const target = path.join(out, rel);
       mkdirSync(path.dirname(target), { recursive: true });
       cpSync(path.join(dist, rel), target);
+      // 构建期宿主后处理：模板组件只写标准 data-field，发布产物由构建管道剥离
+      if (rel.endsWith('.html')) {
+        const html = readFileSync(target, 'utf8');
+        const clean = html
+          .replace(/\s+data-field=(?:"[^"]*"|'[^']*')/g, '')
+          .replace(/<script[^>]*__preview-bridge\.js[^>]*><\/script>/g, '');
+        if (clean !== html) writeFileSync(target, clean);
+      }
     }
     return files.filter((f) => f.endsWith('.html'));
   } finally {

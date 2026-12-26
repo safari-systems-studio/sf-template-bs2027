@@ -62,6 +62,32 @@ function siteDataPlugin() {
       return `export default ${JSON.stringify(data)};`;
     },
     configureServer(server) {
+      // 开发期仅注入宿主提供的预览桥接脚本；模板组件与发布构建零感知
+      if (preview) {
+        const host = process.env.SF_WORKSPACE_URL || "http://127.0.0.1:5184";
+        server.middlewares.use((_req, res, next) => {
+          const chunks = [];
+          const origWrite = res.write.bind(res);
+          const origEnd = res.end.bind(res);
+          const isHtml = () => String(res.getHeader("Content-Type") || "").includes("text/html");
+          res.write = (chunk, ...args) => {
+            if (isHtml()) { chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk ?? "")); return true; }
+            return origWrite(chunk, ...args);
+          };
+          res.end = (chunk, ...args) => {
+            if (isHtml() || chunks.length) {
+              if (chunk) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+              let html = Buffer.concat(chunks).toString("utf8");
+              if (html.includes("</body>")) {
+                html = html.replace("</body>", `<script src="${host}/__preview-bridge.js"></script></body>`);
+              }
+              return origEnd(Buffer.from(html), ...args);
+            }
+            return origEnd(chunk, ...args);
+          };
+          next();
+        });
+      }
       server.watcher.add([fragmentDir]);
       server.watcher.on("change", (file) => {
         if (file.startsWith(fragmentDir)) {

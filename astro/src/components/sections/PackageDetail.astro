@@ -2,12 +2,9 @@
 import type { PackageDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 
-import { getFieldAttrs } from "../../data/bridge.ts";
-
 const { section, item } = Astro.props as SectionProps<PackageDetailSection>;
 const data = item?.data;
 
-const f = (prop: string) => getFieldAttrs(`item.packages.${prop}`);
 const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
 const {
   highlightsTitle,
@@ -39,22 +36,22 @@ const destinations = (data.destinations ?? []);
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('duration')}>{eyebrow}</p>}
-    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
-    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('tagline')}>{subtitle}</p>}
+    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.packages.duration">{eyebrow}</p>}
+    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.packages.title">{title}</h1>}
+    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.packages.tagline">{subtitle}</p>}
 
     {(duration || price) && (
       <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
         {duration && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{durationLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('duration')}>{eyebrow}</dd>
+            <dd class="text-brand-dark mt-0.5" data-field="item.packages.duration">{eyebrow}</dd>
           </div>
         )}
         {price && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{priceLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('price')}>{price}</dd>
+            <dd class="text-brand-dark mt-0.5" data-field="item.packages.price">{price}</dd>
           </div>
         )}
       </dl>
@@ -62,7 +59,7 @@ const destinations = (data.destinations ?? []);
 
     {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('overview')}>{body}</div>}
+    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.packages.overview">{body}</div>}
 
     {itinerary.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
