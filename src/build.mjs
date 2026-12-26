@@ -2,7 +2,6 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { renderDataSchema } from '@safari-systems-studio/template-engine';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -47,15 +46,15 @@ function collectFiles(dir, base = dir) {
  * 入参写到临时文件，经 SF_RENDER_DATA_FILE 注入 virtual module；不污染模板工作树。
  */
 export function build(renderData, out) {
-  const parsed = renderDataSchema.safeParse(renderData);
-  if (!parsed.success) {
-    throw new Error(`template build expects RenderData@1: ${JSON.stringify(parsed.error.issues.slice(0, 3))}`);
+  // 宿主入口已校验并投影；模板只检查入参形状，不做重复 Zod 校验
+  if (renderData?.contractVersion !== '1.5' || !renderData.site || !Array.isArray(renderData.collections)) {
+    throw new Error('template build expects projected RenderData@1');
   }
   mkdirSync(out, { recursive: true });
 
   const work = mkdtempSync(path.join(tmpdir(), 'sf-render-'));
   const renderFile = path.join(work, 'render-data.json');
-  writeFileSync(renderFile, JSON.stringify(parsed.data, null, 2));
+  writeFileSync(renderFile, JSON.stringify(renderData, null, 2));
 
   try {
     const dist = runAstro({ PREVIEW: 'false', SF_RENDER_DATA_FILE: renderFile });

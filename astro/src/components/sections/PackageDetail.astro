@@ -1,14 +1,14 @@
 ---
 import type { PackageDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { safeArray, safeList, safeString, safeText } from "../../data/site.ts";
+
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 const { section, item } = Astro.props as SectionProps<PackageDetailSection>;
 const data = item?.data;
 
 const f = (prop: string) => getFieldAttrs(`item.packages.${prop}`);
-const text = (prop: string) => safeText(data, prop);
+const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
 const {
   highlightsTitle,
   itineraryTitle,
@@ -24,17 +24,17 @@ const {
 const eyebrow = text('duration');
 const title = text('title');
 const subtitle = text('tagline');
-const body = safeString(data, 'overview');
-const image = safeString(data, 'heroImage') || safeString(data, 'cardImage');
+const body = (data.overview ?? '');
+const image = (data.heroImage ?? '') || (data.cardImage ?? '');
 const duration = text('duration');
-const price = safeString(data, 'price');
+const price = (data.price ?? '');
 const accommodation = text('accommodation');
-const itinerary = safeArray(data, 'itinerary');
-const highlights = safeList(data, 'highlights');
-const includes = safeList(data, 'includes');
-const excludes = safeList(data, 'excludes');
-const suitableFor = safeList(data, 'suitableFor');
-const destinations = safeList(data, 'destinations');
+const itinerary = (data.itinerary ?? []);
+const highlights = (data.highlights ?? []);
+const includes = (data.includes ?? []);
+const excludes = (data.excludes ?? []);
+const suitableFor = (data.suitableFor ?? []);
+const destinations = (data.destinations ?? []);
 ---
 
 <article class="py-12 lg:py-16 bg-white">
@@ -60,7 +60,7 @@ const destinations = safeList(data, 'destinations');
       </dl>
     )}
 
-    {image && <img src={image} alt={safeString(data, 'imageAlt') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
     {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('overview')}>{body}</div>}
 
@@ -70,8 +70,8 @@ const destinations = safeList(data, 'destinations');
         <ol class="space-y-4 text-sm text-brand-gray/80">
           {itinerary.map((day) => (
             <li>
-              <p class="font-semibold text-brand-dark">{safeText(day, 'title')}</p>
-              {safeString(day, 'description') && <p class="mt-1 leading-relaxed">{safeString(day, 'description')}</p>}
+              <p class="font-semibold text-brand-dark">{day.title}</p>
+              {(day.description ?? '') && <p class="mt-1 leading-relaxed">{(day.description ?? '')}</p>}
             </li>
           ))}
         </ol>

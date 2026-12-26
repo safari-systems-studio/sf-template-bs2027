@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } fro
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
+import { createRenderData, projectRenderData } from '@safari-systems-studio/template-engine';
 import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from '../scripts/fixtures.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -12,11 +13,8 @@ const fragmentDir = path.join(root, 'astro/src/data/site');
 const fixtureDir = path.join(root, 'astro/src/data/fixtures/collections');
 
 const site = readSiteFragments(fragmentDir);
-const renderData = {
-  contractVersion: CONTRACT_VERSION,
-  site,
-  collections: readCollectionFixtures(fixtureDir),
-};
+const validated = createRenderData(site, readCollectionFixtures(fixtureDir));
+const renderData = projectRenderData(validated.site, validated.collections);
 
 describe('template contract (Astro)', () => {
   it('manifest declares versioned contract with RenderData input', () => {
@@ -28,7 +26,7 @@ describe('template contract (Astro)', () => {
 
   it('build command consumes RenderData and writes clean Astro dist', () => {
     const input = structuredClone(renderData);
-    input.site.globals.brandName = { en: 'Contract Test Tours' };
+    input.site.globals.brandName = 'Contract Test Tours';
     const out = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
     const written = build(input, out);
     const expected = [
@@ -86,7 +84,7 @@ describe('template contract (Astro)', () => {
     const { execFileSync } = await import('node:child_process');
     const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-cli-'));
     const input = structuredClone(renderData);
-    input.site.globals.brandName = { en: 'CLI Site Tours' };
+    input.site.globals.brandName = 'CLI Site Tours';
     const renderFile = path.join(work, 'render-data.json');
     writeFileSync(renderFile, JSON.stringify(input));
     const out = path.join(work, 'dist');

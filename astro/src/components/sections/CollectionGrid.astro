@@ -1,7 +1,7 @@
 ---
 import type { CollectionItem } from '@safari-systems-studio/template-engine';
 import type { Section } from '@safari-systems-studio/template-engine';
-import { GRID_CONFIG, safeText } from '../../data/site.ts';
+import { GRID_CONFIG } from '../../data/site.ts';
 import { sectionFieldAttrs } from '../../data/bridge.ts';
 import SectionHeader from '../shared/SectionHeader.astro';
 
@@ -25,7 +25,7 @@ const {
 const config = GRID_CONFIG[collectionId] ?? {
   hrefPrefix: '', imageField: '', titleField: 'name', layout: 'card' as const,
 };
-const text = (item: CollectionItem, field?: string) => field ? safeText(item.data, field) : '';
+const text = (item: CollectionItem, field?: string) => field ? String(item.data[field] ?? '') : '';
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">

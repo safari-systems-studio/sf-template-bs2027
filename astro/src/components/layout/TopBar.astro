@@ -1,5 +1,5 @@
 ---
-import { siteData, safeText, safeHref } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 interface Props { editable?: boolean }
@@ -9,9 +9,9 @@ const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
 
 const globals = siteData.globals;
 const bar = siteData.layout.announcementBar;
-const message = safeText(bar, 'message');
+const message = bar.message;
 const whatsapp = globals.whatsapp;
-const registeredIn = safeText(globals, 'registeredIn');
+const registeredIn = globals.registeredIn;
 const links = bar?.links;
 ---
 
@@ -30,12 +30,12 @@ const links = bar?.links;
       {registeredIn && <span {...attrs('globals.registeredIn')}>{registeredIn}</span>}
       {links && links.length > 0 && <span class="text-white/20">|</span>}
       {links?.map((link, i) => (
-        <a href={safeHref(link, 'href')}
+        <a href={link.href}
            {...attrs(`layout.announcementBar.links.${i}.label`)}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
            class={`hover:text-brand-gold transition-colors ${i === 0 ? 'max-[479px]:order-first' : ''}`}>
-          <span>{safeText(link, 'label')}</span>
+          <span>{link.label}</span>
         </a>
       ))}
     </div>

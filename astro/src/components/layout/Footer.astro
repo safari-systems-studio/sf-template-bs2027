@@ -1,5 +1,5 @@
 ---
-import { siteData, safeText, safeHref } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 interface Props { editable?: boolean }
@@ -12,10 +12,10 @@ const footer = siteData.layout.footer;
 const columns = footer?.columns ?? [];
 const social = footer?.social ?? [];
 const legal = siteData.layout.legal;
-const legalSource = safeText(legal, 'text');
+const legalSource = legal?.text ?? '';
 const legalText = legalSource
   .replace(/\{year\}/g, String(new Date().getFullYear()))
-  .replace(/\{brandName\}/g, safeText(globals, 'brandName'));
+  .replace(/\{brandName\}/g, globals.brandName);
 
 const socialIcons: Record<string, string> = {
   facebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
@@ -30,18 +30,18 @@ const socialIcons: Record<string, string> = {
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
         <a {...attrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
-          {safeText(globals, 'brandName')}
+          {globals.brandName}
         </a>
         {footer?.description && (
           <p {...attrs('layout.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
-            {safeText(footer, 'description')}
+            {footer.description}
           </p>
         )}
         <div class="flex gap-4 mt-5">
           {social.map((link, i) => {
-            const label = safeText(link, 'label');
+            const label = link.label;
             return (
-            <a href={safeHref(link, 'href')}
+            <a href={link.href}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
@@ -57,14 +57,14 @@ const socialIcons: Record<string, string> = {
         <div>
           {column.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span {...attrs(`layout.footer.columns.${i}.title`)}>{safeText(column, 'title')}</span>
+              <span {...attrs(`layout.footer.columns.${i}.title`)}>{column.title}</span>
             </h4>
           )}
           <ul class="space-y-2.5">
             {column.links.map((link, j) => (
               <li>
-                <a href={safeHref(link, 'href')} {...attrs(`layout.footer.columns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                  <span>{safeText(link, 'label')}</span>
+                <a href={link.href} {...attrs(`layout.footer.columns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                  <span>{link.label}</span>
                 </a>
               </li>
             ))}
@@ -80,22 +80,22 @@ const socialIcons: Record<string, string> = {
         {legal?.links?.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
-            <a href={safeHref(link, 'href')}
+            <a href={link.href}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span {...attrs(`layout.legal.links.${i}.label`)}>{safeText(link, 'label')}</span>
+              <span {...attrs(`layout.legal.links.${i}.label`)}>{link.label}</span>
             </a>
           </span>
         ))}
         {social.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
-            <a href={safeHref(link, 'href')}
+            <a href={link.href}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span {...attrs(`layout.footer.social.${i}.label`)}>{safeText(link, 'label')}</span>
+              <span {...attrs(`layout.footer.social.${i}.label`)}>{link.label}</span>
             </a>
           </span>
         ))}

@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { resolveSiteData, siteOverrideSchema, collectionSchema } from "@safari-systems-studio/template-engine";
+import { resolveSiteData, siteOverrideSchema, collectionSchema, projectRenderData } from "@safari-systems-studio/template-engine";
 import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from "../scripts/fixtures.mjs";
 
 const preview = process.env.PREVIEW === "true";
@@ -28,11 +28,11 @@ async function readRenderData() {
   const file = process.env.SF_RENDER_DATA_FILE;
   if (file) return readJson(file); // 发布构建：builder 注入完整 RenderData
   if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses Supabase collections');
-  return {
-    contractVersion: CONTRACT_VERSION,
-    site: resolveSiteData(readSite(), currentOverride),
-    collections: currentCollections ?? await loadCollections(),
-  };
+  // 边界校验一次（resolveSiteData 内 Zod），之后纯投影给模板，模板零解析
+  return projectRenderData(
+    resolveSiteData(readSite(), currentOverride),
+    currentCollections ?? await loadCollections(),
+  );
 }
 
 /** 发布构建用静态 JSON；dev 用 Proxy 指向 globalThis 上的可变引用，override 更新后所有读取方即时可见。

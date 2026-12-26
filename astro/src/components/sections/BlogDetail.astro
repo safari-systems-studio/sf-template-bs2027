@@ -1,7 +1,7 @@
 ---
 import type { BlogDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { safeList, safeString, safeText } from "../../data/site.ts";
+
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 const { section, item } = Astro.props as SectionProps<BlogDetailSection>;
@@ -9,14 +9,14 @@ const data = item?.data;
 
 const f = (prop: string) => getFieldAttrs(`item.blogs.${prop}`);
 const { authorLabel, publishedAtLabel, tagsLabel } = section;
-const eyebrow = safeText(data, 'name');
-const title = safeText(data, 'title');
-const subtitle = safeText(data, 'excerpt');
-const body = safeString(data, 'content');
-const image = safeString(data, 'coverImage');
-const author = safeString(data, 'author');
-const publishedAt = safeString(data, 'publishedAt');
-const tags = safeList(data, 'tags');
+const eyebrow = data.name;
+const title = data.title;
+const subtitle = data.excerpt;
+const body = (data.content ?? '');
+const image = (data.coverImage ?? '');
+const author = (data.author ?? '');
+const publishedAt = (data.publishedAt ?? '');
+const tags = (data.tags ?? []);
 ---
 
 <article class="py-12 lg:py-16 bg-white">

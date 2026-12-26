@@ -14,7 +14,7 @@ import RichText from "../components/sections/RichText.astro";
 import PackageDetail from "../components/sections/PackageDetail.astro";
 import DestinationDetail from "../components/sections/DestinationDetail.astro";
 import BlogDetail from "../components/sections/BlogDetail.astro";
-import { collections, safeText, siteData } from "../data/site.ts";
+import { collections, siteData } from "../data/site.ts";
 
 interface Props {
   pageId: string;
@@ -72,7 +72,7 @@ const { pageId, item } = Astro.props as Props;
 const page = siteData.pages[pageId];
 const { title, description, image, sections } = page;
 const resolvedTitle = item
-  ? `${safeText(item.data, 'name')} — ${safeText(siteData.globals, 'brandName')}`
+  ? `${item.data.name} — ${siteData.globals.brandName}`
   : title;
 ---
 

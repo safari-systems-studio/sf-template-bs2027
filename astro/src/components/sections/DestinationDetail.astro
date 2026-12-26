@@ -1,22 +1,22 @@
 ---
 import type { DestinationDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { safeList, safeString, safeText } from "../../data/site.ts";
+
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 const { section, item } = Astro.props as SectionProps<DestinationDetailSection>;
 const data = item?.data;
 
 const f = (prop: string) => getFieldAttrs(`item.destinations.${prop}`);
-const text = (prop: string) => safeText(data, prop);
+const text = (prop: string) => String((data as Record<string, unknown>)[prop] ?? '');
 const { highlightsTitle, bestSeasonLabel } = section;
 const eyebrow = text('location');
 const title = text('name');
 const subtitle = text('tagline');
-const body = safeString(data, 'description');
-const image = safeString(data, 'heroImage') || safeString(data, 'cardImage');
+const body = (data.description ?? '');
+const image = (data.heroImage ?? '') || (data.cardImage ?? '');
 const bestSeason = text('bestSeason');
-const highlights = safeList(data, 'highlights');
+const highlights = (data.highlights ?? []);
 ---
 
 <article class="py-12 lg:py-16 bg-white">
@@ -32,7 +32,7 @@ const highlights = safeList(data, 'highlights');
       </dl>
     )}
 
-    {image && <img src={image} alt={safeString(data, 'imageAlt') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    {image && <img src={image} alt={(data.imageAlt ?? '') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
     {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('description')}>{body}</div>}
 
