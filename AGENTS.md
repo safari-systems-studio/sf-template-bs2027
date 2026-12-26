@@ -26,4 +26,4 @@
 | 需要 | 读 |
 |---|---|
 | 真源总索引 / 终态 / 技术事实 / 消费方式 | `README.md`（本仓唯一文档真源） |
-| 已锁定决策与进度 | `../sf/_doc/DECISIONS.md`（D19–D24）与 `../sf/_doc/ENDSTATE.md` 二.3 |
+| 已锁定决策与进度 | `../sf/_doc/DECISIONS.md`（D19–D32）与 `../sf/_doc/ENDSTATE.md` 二.3 |
