@@ -4,8 +4,6 @@
     "zh": "巴比游猎",
     "sw": "Balbina Safari"
   },
-  "brandShort": "BS",
-  "legalName": "Balbina Safari Limited",
   "locale": "en",
   "domain": "https://balbinasafari.com",
   "description": {
@@ -26,7 +24,6 @@
   },
   "telephone": "+255 653 486 509",
   "whatsapp": "+255 653 486 509",
-  "wechat": "baba-leo",
   "email": "info@balbinasafari.com",
   "sameAs": [
     "https://web.facebook.com/balbinasafarilimited",

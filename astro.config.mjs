@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { resolveSiteData, siteOverrideSchema, collectionSchema, projectRenderData } from "@safari-systems-studio/template-engine";
+import { resolveSiteData, siteOverrideSchema, collectionSchema, projectForTemplate } from "@safari-systems-studio/template-engine";
 import { readFixtures } from "@safari-systems-studio/template-engine/fixtures";
 import { readFileSync } from "node:fs";
 
@@ -16,7 +16,8 @@ const fixtureDir = fileURLToPath(new URL("./fixtures/", import.meta.url));
 async function loadCollections() {
   return readFixtures(fixtureDir).collections;
 }
-const VIRTUAL_ID = "\0virtual:sf-render-data";
+const SITE_VIRTUAL_ID = "\0virtual:sf-site";
+const COLLECTIONS_VIRTUAL_ID = "\0virtual:sf-collections";
 
 /** 模板兜底 SiteData：fragments 只读，workspace 永不写入 */
 function readSite() {
@@ -27,46 +28,43 @@ function readSite() {
 let currentOverride = {};
 let currentCollections = null;
 
-async function readRenderData() {
+async function readTemplateData() {
   const file = process.env.SF_RENDER_DATA_FILE;
-  if (file) {
-    const data = readJson(file);
-    if (data?.contractVersion !== '2.0') throw new Error('template build expects projected RenderData@2');
-    return data;
-  }
+  if (file) return readJson(file);
   if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses Supabase collections');
   // 边界校验一次（resolveSiteData 内 Zod），之后纯投影给模板，模板零解析
-  return projectRenderData(
+  return projectForTemplate(
     resolveSiteData(readSite(), currentOverride),
     currentCollections ?? await loadCollections(),
   );
 }
 
-/** 发布构建用静态 JSON；dev 用 Proxy 指向 globalThis 上的可变引用，override 更新后所有读取方即时可见。
- *  site.ts 的 siteData 持有 renderData.site 引用，POST 时 Object.assign 原地替换其 pages 等属性即生效。 */
-const renderDataModule = preview
-  ? `export default new Proxy({}, { get(_t, key) { return globalThis.__SF_RENDER_DATA?.[key]; } });`
+/** 发布构建用静态 JSON；dev 用 Proxy 指向 globalThis 上的可变引用，override 更新后所有读取方即时可见。 */
+const virtualModule = (key) => preview
+  ? `export default new Proxy({}, { get(_t, prop) { return globalThis.__SF_TEMPLATE_DATA?.${key}?.[prop]; } });`
   : null; // build 走 SF_RENDER_DATA_FILE，在 load() 中读取
 
 /**
- * RenderData 虚拟模块 + override 注入端点。
- * 模板只从 virtual:sf-render-data 取数据，不关心来自兜底还是 override。
- * GET /__site 返回兜底（只读）；POST /__site 接收 override（存内存，不写 fragments）。
+ * Site 与 Collection[] 两个虚拟模块 + override 注入端点。
+ * 模板只从 virtual:sf-site / virtual:sf-collections 取数据，不关心来自兜底还是 override。
+ * GET /__site 返回兜底（只读）；POST /__site 接收 override（存内存，不写 fixtures）。
  */
 function siteDataPlugin() {
   return {
     name: "sf-site-data",
     resolveId(id) {
-      if (id === "virtual:sf-render-data") return VIRTUAL_ID;
+      if (id === "virtual:sf-site") return SITE_VIRTUAL_ID;
+      if (id === "virtual:sf-collections") return COLLECTIONS_VIRTUAL_ID;
     },
     async load(id) {
-      if (id !== VIRTUAL_ID) return;
-      const data = await readRenderData();
+      if (id !== SITE_VIRTUAL_ID && id !== COLLECTIONS_VIRTUAL_ID) return;
+      const data = await readTemplateData();
+      const key = id === SITE_VIRTUAL_ID ? "site" : "collections";
       if (preview) {
-        if (!globalThis.__SF_RENDER_DATA) globalThis.__SF_RENDER_DATA = data;
-        return renderDataModule;
+        if (!globalThis.__SF_TEMPLATE_DATA) globalThis.__SF_TEMPLATE_DATA = data;
+        return virtualModule(key);
       }
-      return `export default ${JSON.stringify(data)};`;
+      return `export default ${JSON.stringify(data[key])};`;
     },
     configureServer(server) {
       // flat fixtures 中的静态资源按逻辑 URL 提供，dev 与发布同源
@@ -106,7 +104,7 @@ function siteDataPlugin() {
       }
       server.watcher.add([fixtureDir]);
       server.watcher.on("change", (file) => {
-        if (file.startsWith(fragmentDir)) {
+        if (file.startsWith(fixtureDir)) {
           server.ws.send({ type: "full-reload" });
         }
       });
@@ -140,14 +138,13 @@ function siteDataPlugin() {
                 currentCollections = collectionSchema.array().parse(raw.collections);
               }
               // 原地更新 site 与 collections：site.ts 持有的引用即时可见，触发 HMR
-              const fresh = await readRenderData();
-              if (globalThis.__SF_RENDER_DATA) {
-                Object.assign(globalThis.__SF_RENDER_DATA.site, fresh.site);
-                // site.ts 在模块加载时缓存了 collections 数组引用，必须原地替换元素
-                globalThis.__SF_RENDER_DATA.collections.length = 0;
-                globalThis.__SF_RENDER_DATA.collections.push(...fresh.collections);
+              const fresh = await readTemplateData();
+              if (globalThis.__SF_TEMPLATE_DATA) {
+                Object.assign(globalThis.__SF_TEMPLATE_DATA.site, fresh.site);
+                globalThis.__SF_TEMPLATE_DATA.collections.length = 0;
+                globalThis.__SF_TEMPLATE_DATA.collections.push(...fresh.collections);
               } else {
-                globalThis.__SF_RENDER_DATA = fresh;
+                globalThis.__SF_TEMPLATE_DATA = fresh;
               }
               server.ws.send({ type: "full-reload" });
               res.setHeader("Content-Type", "application/json");

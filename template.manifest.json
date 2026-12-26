@@ -5,7 +5,7 @@
   "contract": {
     "contractVersion": "2.0",
     "protocolVersion": "edit-bridge@1",
-    "input": "RenderData@2",
+    "input": "Site@2",
     "output": {
       "dist": "static",
       "fieldAttribute": "data-field"

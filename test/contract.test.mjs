@@ -4,14 +4,14 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { createRenderData, projectRenderData } from '@safari-systems-studio/template-engine';
+import { siteDataSchema, projectForTemplate } from '@safari-systems-studio/template-engine';
 import { readFixtures } from '@safari-systems-studio/template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'template.manifest.json'), 'utf8'));
 const fixtures = readFixtures(path.join(root, 'fixtures'));
 const { site, collections, assets } = fixtures;
-const renderData = projectRenderData(createRenderData(site, collections).site, collections);
+const projected = projectForTemplate(siteDataSchema.parse(site), collections);
 
 function sourceFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -44,7 +44,7 @@ describe('template contract (Astro)', () => {
   it('manifest declares versioned contract and standard Astro build command', () => {
     assert.equal(manifest.contract.contractVersion, '2.0');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
-    assert.equal(manifest.contract.input, 'RenderData@2');
+    assert.equal(manifest.contract.input, 'Site@2');
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');
     assert.equal(manifest.contract.commands.build, 'pnpm exec astro build');
   });
@@ -56,8 +56,8 @@ describe('template contract (Astro)', () => {
     assert.deepEqual(hits, []);
   });
 
-  it('standard Astro build renders projected RenderData and emits data-field for host to strip', () => {
-    const input = structuredClone(renderData);
+  it('standard Astro build renders projected Site and collections and emits data-field for host to strip', () => {
+    const input = structuredClone(projected);
     input.site.globals.brandName = 'Contract Test Tours';
     const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
     const out = path.join(work, 'dist');
@@ -91,15 +91,5 @@ describe('template contract (Astro)', () => {
     assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').stats[0].value), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
-  });
-
-  it('rejects wrong contractVersion before rendering', () => {
-    const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-bad-'));
-    const out = path.join(work, 'dist');
-    const renderFile = path.join(work, 'render-data.json');
-    writeFileSync(renderFile, JSON.stringify({ contractVersion: '1.5', site: {}, collections: [] }));
-    const result = buildWithManifest(out, renderFile);
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr || result.stdout, /RenderData@2/);
   });
 });

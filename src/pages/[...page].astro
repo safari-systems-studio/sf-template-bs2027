@@ -1,85 +1,13 @@
 ---
-import { isDetailSection } from '@safari-systems-studio/template-engine';
-import type { CollectionItem, Page, Section } from '@safari-systems-studio/template-engine';
-import Layout from "../components/layout/Layout.astro";
-import HeroText from "../components/sections/HeroText.astro";
-import HeroMedia from "../components/sections/HeroMedia.astro";
-import RatingStats from "../components/sections/RatingStats.astro";
-import ValueProps from "../components/sections/ValueProps.astro";
-import DestinationGrid from "../components/sections/DestinationGrid.astro";
-import PackageGrid from "../components/sections/PackageGrid.astro";
-import BlogGrid from "../components/sections/BlogGrid.astro";
-import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
-import CTASection from "../components/sections/CTASection.astro";
-import RichText from "../components/sections/RichText.astro";
-import PackageDetail from "../components/sections/PackageDetail.astro";
-import DestinationDetail from "../components/sections/DestinationDetail.astro";
-import BlogDetail from "../components/sections/BlogDetail.astro";
-import { collections, siteData } from "../data/site.ts";
+import site from 'virtual:sf-site';
+import collections from 'virtual:sf-collections';
+import { buildStaticPaths } from '@safari-systems-studio/template-engine/astro';
+import SitePage from '@safari-systems-studio/template-engine/astro/SitePage.astro';
+import PageLayout from '../PageLayout.astro';
+import { sections } from '../sections/index.ts';
 
-interface Props {
-  pageId: string;
-  page: Page;
-  item?: CollectionItem;
-}
-
-export function getStaticPaths() {
-  const paths: { params: { page?: string }; props: Props }[] = [];
-
-  for (const [pageId, page] of Object.entries(siteData.pages)) {
-    const detail = page.sections.find(isDetailSection);
-    if (detail) {
-      const collection = collections.find((c) => c.id === detail.ref.collectionId);
-      if (!collection) continue;
-
-      const base = page.path.replace(/^\//, '').split('/')[0];
-      for (const item of collection.items) {
-        paths.push({
-          params: { page: `${base}/${item.slug}` },
-          props: { pageId, page, item },
-        });
-      }
-      continue;
-    }
-
-    paths.push({
-      params: { page: page.path === '/' ? undefined : page.path.replace(/^\//, '') },
-      props: { pageId, page },
-    });
-  }
-
-  return paths;
-}
-
-const sectionComponents = {
-  heroMedia: HeroMedia,
-  heroText: HeroText,
-  ratingStats: RatingStats,
-  valueProps: ValueProps,
-  destinationGrid: DestinationGrid,
-  packageGrid: PackageGrid,
-  blogGrid: BlogGrid,
-  testimonialStats: AboutTestimonial,
-  cta: CTASection,
-  richText: RichText,
-  packageDetail: PackageDetail,
-  destinationDetail: DestinationDetail,
-  blogDetail: BlogDetail,
-} satisfies Record<Section['code'], unknown>;
-
-const { pageId, item } = Astro.props as Props;
-// getStaticPaths 在 dev 下只跑一次、props 里的 page 是启动快照。
-// 渲染期从 siteData（已含 override）重新取，确保 override 注入生效。
-const page = siteData.pages[pageId];
-const { title, description, image, sections } = page;
-const resolvedTitle = item
-  ? `${item.data.name} — ${siteData.globals.brandName}`
-  : title;
+export const getStaticPaths = () => buildStaticPaths(site, collections);
 ---
-
-<Layout title={resolvedTitle} description={description} image={image}>
-  {sections.map((section) => {
-    const Component = sectionComponents[section.code];
-    return <Component {...section} pageId={pageId} item={item} />;
-  })}
-</Layout>
+<PageLayout {...Astro.props}>
+  <SitePage site={site} sections={sections} {...Astro.props} />
+</PageLayout>

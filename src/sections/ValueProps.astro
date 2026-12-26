@@ -1,0 +1,30 @@
+---
+import type { SectionProps } from '@safari-systems-studio/template-engine';
+import SectionHeader from '../primitives/SectionHeader.astro';
+import { iconOf } from '../icons/index.ts';
+
+const { pageId, id, eyebrow, title, cards } = Astro.props as SectionProps;
+---
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="section-pad">
+    <SectionHeader
+      label={eyebrow}
+      title={title}
+      eyebrowField={`${pageId}.${id}.eyebrow`}
+      titleField={`${pageId}.${id}.title`}
+    />
+    <div class="grid gap-8 md:grid-cols-3 mt-12">
+      {cards.map((card) => (
+        <div class="text-center px-4">
+          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center"
+            data-field={`${pageId}.${id}.${card.id}.image`} set:html={iconOf(card.image)} />
+          <h3 class="font-serif text-xl text-brand-dark mb-3"
+            data-field={`${pageId}.${id}.${card.id}.title`}>{card.title}</h3>
+          <p class="text-brand-gray/80 text-sm leading-relaxed"
+            data-field={`${pageId}.${id}.${card.id}.body`}>{card.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

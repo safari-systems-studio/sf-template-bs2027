@@ -1,23 +1,25 @@
 ---
-import { siteData } from "../../data/site.ts";
-import TopBar from "./TopBar.astro";
-import Header from "./Header.astro";
-import Footer from "./Footer.astro";
-import "../../styles/global.css";
+import site from "virtual:sf-site";
+import { resolvePageProps } from "@safari-systems-studio/template-engine/astro";
+import type { CollectionItem } from "@safari-systems-studio/template-engine";
+import TopBar from "./layouts/TopBar.astro";
+import Header from "./layouts/Header.astro";
+import Footer from "./layouts/Footer.astro";
+import "./styles/global.css";
 
-const globals = siteData.globals;
+const globals = site.globals;
 const siteUrl = globals.domain;
-
-const {
-  title = `${globals.brandName} — ${globals.tagline}`,
-  description = globals.description,
-  image = globals.defaultImage ?? '/',
-  url = siteUrl,
-} = Astro.props;
-
-// 社交平台要求 og:image / og:url 为绝对 URL,否则分享卡片不显示
+const props = Astro.props as {
+  title?: string; description?: string; image?: string; url?: string;
+  pageId?: string; item?: CollectionItem;
+};
+const resolved = props.pageId ? resolvePageProps(site, { pageId: props.pageId, item: props.item }) : null;
+const title = props.title ?? resolved?.resolvedTitle ?? `${globals.brandName} — ${globals.tagline}`;
+const description = props.description ?? resolved?.description ?? globals.description;
+const image = props.image ?? resolved?.image ?? globals.defaultImage ?? "/images/photos/hero.jpg";
+// 社交平台要求 og:image / og:url 为绝对 URL；canonical 按当前页路径
 const absoluteImage = new URL(image, siteUrl).href;
-const absoluteUrl = new URL(url, siteUrl).href;
+const absoluteUrl = new URL(props.url ?? Astro.url.pathname, siteUrl).href;
 ---
 
 <!doctype html>
@@ -64,11 +66,11 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
   <body class="font-sans text-brand-dark bg-white antialiased">
-    <TopBar />
-    <Header />
+    <TopBar {...site} />
+    <Header {...site} />
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer {...site} />
   </body>
 </html>

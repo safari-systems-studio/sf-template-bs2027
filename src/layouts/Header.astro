@@ -1,9 +1,9 @@
 ---
-import { siteData } from "../../data/site.ts";
-import Button from "../shared/Button.astro";
+import type { Site } from "@safari-systems-studio/template-engine";
+import Button from "../primitives/Button.astro";
 
-const globals = siteData.globals;
-const header = siteData.layout.header;
+const { globals, layout } = Astro.props as Site;
+const header = layout.header;
 const brandName = globals.brandName;
 const menuLabel = header.menuLabel;
 const nav = header.nav;
@@ -13,7 +13,7 @@ const cta = header.cta;
 <header class="bg-brand-dark">
   <div class="section-pad flex items-center justify-between py-4">
     <!-- Logo -->
-    <a href="/" data-field="globals.brandName" class="flex items-center gap-3 group">
+    <a href="/" data-field={`globals.brandName`} class="flex items-center gap-3 group">
       <span class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
         {brandName}
       </span>
@@ -21,7 +21,7 @@ const cta = header.cta;
 
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
-      {nav.map((item, i) => (
+      {nav.map((item) => (
         <a href={item.href} data-field={`layout.header.${item.id}.label`} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
           <span>{item.label}</span>
         </a>
@@ -43,19 +43,19 @@ const cta = header.cta;
     </button>
   </div>
 
-  <!-- Mobile Menu -->
+  <!-- Mobile Menu（视觉副本，不重复写 data-field） -->
   <div
     id="mobile-menu"
     class="lg:hidden hidden bg-brand-dark border-t border-white/10"
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
-      {nav.map((item, i) => (
-        <a href={item.href} data-field={`layout.header.${item.id}.label`} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+      {nav.map((item) => (
+        <a href={item.href} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
           <span>{item.label}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2" data-field={`layout.header.${cta.id}.label`}><span>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span>{cta.label}</span></Button>
       )}
     </nav>
   </div>
