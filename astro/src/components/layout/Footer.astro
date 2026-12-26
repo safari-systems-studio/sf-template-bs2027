@@ -1,5 +1,5 @@
 ---
-import { siteData, safeText } from "../../data/site.ts";
+import { siteData, safeText, safeHref } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 interface Props { editable?: boolean }
@@ -41,7 +41,7 @@ const socialIcons: Record<string, string> = {
           {social.map((link, i) => {
             const label = safeText(link, 'label');
             return (
-            <a href={link.href}
+            <a href={safeHref(link, 'href')}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
@@ -60,32 +60,15 @@ const socialIcons: Record<string, string> = {
               <span {...attrs(`layout.footer.columns.${i}.title`)}>{safeText(column, 'title')}</span>
             </h4>
           )}
-          {column.contact ? (
-            <ul class="space-y-2.5 text-sm text-white/50">
-              {globals.whatsapp && (
-                <li>
-                  <a href={`https://wa.me/${globals.whatsapp.replace(/\s|\+/g, "")}`}
-                     {...attrs('globals.whatsapp')}
-                     target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
-                    {globals.whatsapp}
-                  </a>
-                </li>
-              )}
-              {globals.email && <li><a href={`mailto:${globals.email}`} {...attrs('globals.email')} class="hover:text-brand-gold transition-colors break-all">{globals.email}</a></li>}
-              {globals.wechat && <li>{globals.wechat}</li>}
-              {globals.registeredIn && <li>{safeText(globals, 'registeredIn')}</li>}
-            </ul>
-          ) : (
-            <ul class="space-y-2.5">
-              {column.links.map((link, j) => (
-                <li>
-                  <a href={link.href} {...attrs(`layout.footer.columns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                    <span>{safeText(link, 'label')}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul class="space-y-2.5">
+            {column.links.map((link, j) => (
+              <li>
+                <a href={safeHref(link, 'href')} {...attrs(`layout.footer.columns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                  <span>{safeText(link, 'label')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
     </div>
@@ -97,7 +80,7 @@ const socialIcons: Record<string, string> = {
         {legal?.links?.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
-            <a href={link.href}
+            <a href={safeHref(link, 'href')}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
@@ -108,7 +91,7 @@ const socialIcons: Record<string, string> = {
         {social.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
-            <a href={link.href}
+            <a href={safeHref(link, 'href')}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">

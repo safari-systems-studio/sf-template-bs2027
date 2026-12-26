@@ -14,5 +14,31 @@
       "build": "pnpm build"
     },
     "previewEndpoint": "http://localhost:8789"
+  },
+  "capabilities": {
+    "fields": [
+      "globals.brandName",
+      "globals.locale",
+      "globals.domain",
+      "globals.description",
+      "globals.tagline",
+      "globals.telephone",
+      "globals.sameAs",
+      "globals.defaultImage",
+      "globals.registeredIn",
+      "globals.whatsapp",
+      "globals.email",
+      "globals.wechat",
+      "globals.copyright",
+      "layout.*",
+      "home.*",
+      "about.*",
+      "contact.*",
+      "destinations-index.*",
+      "packages-index.*",
+      "destination-detail.*",
+      "package-detail.*"
+    ],
+    "bindable": ["layout.*"]
   }
 }

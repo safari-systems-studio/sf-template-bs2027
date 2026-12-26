@@ -177,8 +177,20 @@
           "zh": "联系我们",
           "sw": "Wasiliana"
         },
-        "links": [],
-        "contact": true
+        "links": [
+          {
+            "label": "{{globals.whatsapp}}",
+            "href": "tel:{{globals.telephone}}"
+          },
+          {
+            "label": "{{globals.email}}",
+            "href": "mailto:{{globals.email}}"
+          },
+          {
+            "label": "{{globals.registeredIn}}",
+            "href": "https://www.google.com/maps/search/?api=1&query={{globals.registeredIn}}"
+          }
+        ]
       }
     ],
     "social": [
@@ -212,11 +224,7 @@
     ]
   },
   "legal": {
-    "text": {
-      "en": "© {year} Balbina Safari. All rights reserved.",
-      "zh": "© {year} 巴比游猎。保留所有权利。",
-      "sw": "© {year} Balbina Safari. Haki zote zimehifadhiwa."
-    },
+    "text": "{{globals.copyright}}",
     "links": [
       {
         "label": {

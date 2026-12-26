@@ -1,5 +1,5 @@
 ---
-import { siteData, safeText } from "../../data/site.ts";
+import { siteData, safeText, safeHref } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
@@ -28,12 +28,12 @@ const cta = header.cta;
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item, i) => (
-        <a href={item.href} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        <a href={safeHref(item, 'href')} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
           <span>{safeText(item, 'label')}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="sm" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
+        <Button href={safeHref(cta, 'href')} variant="gold" size="sm" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
       )}
     </nav>
 
@@ -56,12 +56,12 @@ const cta = header.cta;
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
       {nav.map((item, i) => (
-        <a href={item.href} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        <a href={safeHref(item, 'href')} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
           <span>{safeText(item, 'label')}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
+        <Button href={safeHref(cta, 'href')} variant="gold" size="md" class="mt-2" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
       )}
     </nav>
   </div>

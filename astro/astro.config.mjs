@@ -69,6 +69,13 @@ function siteDataPlugin() {
         }
       });
 
+      server.middlewares.use("/__capabilities", (_req, res) => {
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Content-Type", "application/json");
+        const manifest = readJson(new URL("../template.manifest.json", import.meta.url));
+        res.end(JSON.stringify(manifest.capabilities ?? { fields: [], bindable: [] }));
+      });
+
       server.middlewares.use("/__site", (req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "*");
         res.setHeader("Access-Control-Allow-Headers", "content-type");

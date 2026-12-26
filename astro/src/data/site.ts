@@ -6,7 +6,7 @@ import type {
   RenderData,
   Section,
 } from '@safari-systems-studio/template-engine';
-import { findCollection, findItem, localizedText } from '@safari-systems-studio/template-engine';
+import { findCollection, findItem, localizedText, resolveBinding, resolveHref } from '@safari-systems-studio/template-engine';
 
 /** 模板渲染真源：SiteData + 外部数据源注入的 collections。 */
 const data = renderData as RenderData;
@@ -73,14 +73,15 @@ export function fieldValue(data: unknown, path: string): unknown {
   );
 }
 
-/** 字段可能不存在、为字符串或为 LocalizedText locale map，统一委托 localizedText 取文本 */
+/** 字段可能是字符串、LocalizedText locale map 或 {{globals.x}} 绑定，统一解析为当前语言文本 */
 export function safeText(data: unknown, path: string): string {
+  return resolveBinding(siteData, fieldValue(data, path), siteData.globals.locale);
+}
+
+/** URL 属性：支持 tel:{{globals.telephone}} 等内嵌绑定 */
+export function safeHref(data: unknown, path: string): string {
   const v = fieldValue(data, path);
-  if (v == null) return '';
-  if (v && typeof v === 'object' && !Array.isArray(v)) {
-    return localizedText(v as LocalizedText, siteData.globals.locale);
-  }
-  return String(v);
+  return typeof v === 'string' ? resolveHref(siteData, v, siteData.globals.locale) : '';
 }
 
 export function safeString(data: unknown, path: string): string | undefined {

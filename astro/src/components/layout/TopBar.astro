@@ -1,5 +1,5 @@
 ---
-import { siteData, safeText } from "../../data/site.ts";
+import { siteData, safeText, safeHref } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 interface Props { editable?: boolean }
@@ -30,7 +30,7 @@ const links = bar?.links;
       {registeredIn && <span {...attrs('globals.registeredIn')}>{registeredIn}</span>}
       {links && links.length > 0 && <span class="text-white/20">|</span>}
       {links?.map((link, i) => (
-        <a href={link.href}
+        <a href={safeHref(link, 'href')}
            {...attrs(`layout.announcementBar.links.${i}.label`)}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
