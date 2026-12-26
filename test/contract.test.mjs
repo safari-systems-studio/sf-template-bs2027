@@ -1,26 +1,19 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
-import { readCollectionFixtures } from '../scripts/read-collections.mjs';
+import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from '../scripts/fixtures.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'template.manifest.json'), 'utf8'));
 const fragmentDir = path.join(root, 'astro/src/data/site');
 const fixtureDir = path.join(root, 'astro/src/data/fixtures/collections');
-const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
-const site = {
-  contractVersion: '1.5',
-  globals: readJson(path.join(fragmentDir, 'globals.json')),
-  layout: readJson(path.join(fragmentDir, 'layout.json')),
-  tokens: readJson(path.join(fragmentDir, 'tokens.json')),
-  pages: readJson(path.join(fragmentDir, 'pages.json')),
-};
+const site = readSiteFragments(fragmentDir);
 const renderData = {
-  contractVersion: '1.5',
+  contractVersion: CONTRACT_VERSION,
   site,
   collections: readCollectionFixtures(fixtureDir),
 };
@@ -35,7 +28,7 @@ describe('template contract (Astro)', () => {
 
   it('build command consumes RenderData and writes clean Astro dist', () => {
     const input = structuredClone(renderData);
-    input.site.globals.brandName = 'Contract Test Tours';
+    input.site.globals.brandName = { en: 'Contract Test Tours' };
     const out = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
     const written = build(input, out);
     const expected = [
@@ -67,7 +60,19 @@ describe('template contract (Astro)', () => {
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
 
     const after = readJson(path.join(fragmentDir, 'globals.json'));
-    assert.equal(after.brandName, site.globals.brandName);
+    assert.deepEqual(after.brandName, site.globals.brandName);
+  });
+
+  it('consumes generic Collection shape only, no business field schemas (D12)', () => {
+    const forbidden = /DestinationItem|PackageItem|BlogItem|DetailItem|destinationItemDataSchema|packageItemDataSchema|blogItemDataSchema|priceTierSchema|packageDaySchema/;
+    const sources = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) return full.includes('fixtures') ? [] : sources(full);
+      return /\.(astro|ts|mjs)$/.test(entry.name) ? [full] : [];
+    });
+    const hits = sources(path.join(root, 'astro/src'))
+      .filter((file) => forbidden.test(readFileSync(file, 'utf8')));
+    assert.deepEqual(hits, []);
   });
 
   it('rejects invalid RenderData before running Astro', () => {
@@ -81,7 +86,7 @@ describe('template contract (Astro)', () => {
     const { execFileSync } = await import('node:child_process');
     const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-cli-'));
     const input = structuredClone(renderData);
-    input.site.globals.brandName = 'CLI Site Tours';
+    input.site.globals.brandName = { en: 'CLI Site Tours' };
     const renderFile = path.join(work, 'render-data.json');
     writeFileSync(renderFile, JSON.stringify(input));
     const out = path.join(work, 'dist');

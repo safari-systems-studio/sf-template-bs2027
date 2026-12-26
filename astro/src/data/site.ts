@@ -1,31 +1,24 @@
 import renderData from 'virtual:sf-render-data';
 import type {
-  BlogItem,
   Collection,
   CollectionItem,
-  DestinationItem,
-  DetailItem,
   LocalizedText,
-  PackageItem,
   RenderData,
   Section,
 } from '@safari-systems-studio/template-engine';
-import { localizedText } from '@safari-systems-studio/template-engine';
+import { findCollection, findItem, localizedText } from '@safari-systems-studio/template-engine';
 
 /** 模板渲染真源：SiteData + 外部数据源注入的 collections。 */
 const data = renderData as RenderData;
 export const siteData = data.site;
 export const collections = data.collections;
 
-function items(id: Collection['id']): CollectionItem[] {
-  const collection = collections.find((c) => c.id === id);
-  if (!collection || collection.id !== id) throw new Error(`Missing collection ${id}`);
+/** 实时读取集合项（dev 投影会原地更新 collections，不能缓存数组引用） */
+export function items(id: Collection['id']): CollectionItem[] {
+  const collection = findCollection(data, id);
+  if (!collection) throw new Error(`Missing collection ${id}`);
   return collection.items;
 }
-
-export const destinations = items('destinations') as DestinationItem[];
-export const packages = items('packages') as PackageItem[];
-export const blogs = items('blogs') as BlogItem[];
 
 /**
  * grid section 的 collection 绑定解析：
@@ -38,12 +31,12 @@ export function resolveCollectionItems<T extends CollectionItem>(
   fallback: T[],
 ): T[] {
   if (!collectionId) return fallback;
-  const collection = collections.find((c) => c.id === collectionId);
+  const collection = findCollection(data, collectionId);
   if (!collection) return fallback;
   const all = collection.items as T[];
   if (!itemIds?.length) return all;
   return itemIds
-    .map((id) => all.find((item) => item.id === id))
+    .map((id) => findItem(collection, id))
     .filter((item): item is T => Boolean(item));
 }
 
@@ -72,25 +65,47 @@ export const GRID_CONFIG: Record<string, GridItemConfig> = {
     subtitleField: 'excerpt', layout: 'card',
   },
 };
-/** 字段可能不存在或为 LocalizedText，安全取文本 */
-export function safeText(item: any, path: string): string {
-  const v = path.split('.').reduce((o: any, k) => o?.[k], item?.data);
+/** 通用 data 对象路径读取：宿主只保证 Collection 通用形状，字段语义由模板渲染侧决定 */
+export function fieldValue(data: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>(
+    (o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined),
+    data,
+  );
+}
+
+/** 字段可能不存在、为字符串或为 LocalizedText locale map，统一委托 localizedText 取文本 */
+export function safeText(data: unknown, path: string): string {
+  const v = fieldValue(data, path);
   if (v == null) return '';
-  if (Array.isArray(v)) return String(v[0] ?? '');
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    return localizedText(v as LocalizedText, siteData.globals.locale);
+  }
   return String(v);
+}
+
+export function safeString(data: unknown, path: string): string | undefined {
+  const v = fieldValue(data, path);
+  return typeof v === 'string' && v ? v : undefined;
+}
+
+export function safeArray(data: unknown, path: string): Record<string, unknown>[] {
+  const v = fieldValue(data, path);
+  return Array.isArray(v)
+    ? v.filter((e): e is Record<string, unknown> => Boolean(e) && typeof e === 'object')
+    : [];
+}
+
+export function safeList(data: unknown, path: string): string[] {
+  const v = fieldValue(data, path);
+  if (!Array.isArray(v)) return [];
+  return v.map((entry) => entry && typeof entry === 'object' && !Array.isArray(entry)
+    ? localizedText(entry as LocalizedText, siteData.globals.locale)
+    : String(entry));
 }
 
 /** 所有 section 组件共用的唯一 Props 形状；组件用具体 section 类型参数化。 */
 export interface SectionProps<T extends Section = Section> {
   pageId: string;
   section: T;
-  item?: DetailItem;
-}
-
-export function displayText(value: LocalizedText): string {
-  return localizedText(value, siteData.globals.locale);
-}
-
-export function displayList(values: LocalizedText[]): string[] {
-  return values.map(displayText);
+  item?: CollectionItem;
 }

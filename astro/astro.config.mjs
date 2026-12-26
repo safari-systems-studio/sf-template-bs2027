@@ -1,48 +1,37 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
 import path from "node:path";
-import { resolveSiteData, siteOverrideSchema, fetchSupabaseCollections } from "@safari-systems-studio/template-engine";
+import { resolveSiteData, siteOverrideSchema, collectionSchema } from "@safari-systems-studio/template-engine";
+import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from "../scripts/fixtures.mjs";
 
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
 const dataDir = fileURLToPath(new URL("./src/data/", import.meta.url));
 const fragmentDir = path.join(dataDir, "site");
-const contractVersion = "1.5";
-/** collection SSOT：Supabase items/packages/blogs；无凭证时明确报错 */
+/** 模板兜底集合（只读 fixtures）：workspace 投影到达前供 dev 预览，模板仓不直连 Supabase */
 async function loadCollections() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error('template dev requires SUPABASE_URL + SUPABASE_ANON_KEY (collection SSOT)');
-  return fetchSupabaseCollections({ url, key });
+  return readCollectionFixtures(path.join(dataDir, "fixtures/collections"));
 }
 const VIRTUAL_ID = "\0virtual:sf-render-data";
 
-const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
-
 /** 模板兜底 SiteData：fragments 只读，workspace 永不写入 */
 function readSite() {
-  return {
-    contractVersion,
-    globals: readJson(path.join(fragmentDir, "globals.json")),
-    layout: readJson(path.join(fragmentDir, "layout.json")),
-    tokens: readJson(path.join(fragmentDir, "tokens.json")),
-    pages: readJson(path.join(fragmentDir, "pages.json")),
-  };
+  return readSiteFragments(fragmentDir);
 }
 
-/** 用户稀疏 override（内存态，仅 dev 预览；不落盘到 fragments） */
+/** 用户稀疏 override 与集合数据（内存态，仅 dev 预览；由 workspace 从 bus 投影，不落盘到 fragments） */
 let currentOverride = {};
+let currentCollections = null;
 
 async function readRenderData() {
   const file = process.env.SF_RENDER_DATA_FILE;
   if (file) return readJson(file); // 发布构建：builder 注入完整 RenderData
   if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses Supabase collections');
   return {
-    contractVersion,
+    contractVersion: CONTRACT_VERSION,
     site: resolveSiteData(readSite(), currentOverride),
-    collections: await loadCollections(),
+    collections: currentCollections ?? await loadCollections(),
   };
 }
 
@@ -95,12 +84,19 @@ function siteDataPlugin() {
           req.on("data", (c) => { body += c; });
           req.on("end", async () => {
             try {
-              const parsed = siteOverrideSchema.parse(JSON.parse(body));
-              currentOverride = parsed;
-              // 原地更新 site 对象：site.ts 的 siteData 持有该引用，pages 等属性替换后即时可见
+              // 唯一载荷：{ override?, collections? }（由 workspace preview-bridge 投影）
+              const raw = JSON.parse(body);
+              currentOverride = siteOverrideSchema.parse(raw?.override ?? {});
+              if (raw?.collections !== undefined) {
+                currentCollections = collectionSchema.array().parse(raw.collections);
+              }
+              // 原地更新 site 与 collections：site.ts 持有的引用即时可见，触发 HMR
               const fresh = await readRenderData();
               if (globalThis.__SF_RENDER_DATA) {
                 Object.assign(globalThis.__SF_RENDER_DATA.site, fresh.site);
+                // site.ts 在模块加载时缓存了 collections 数组引用，必须原地替换元素
+                globalThis.__SF_RENDER_DATA.collections.length = 0;
+                globalThis.__SF_RENDER_DATA.collections.push(...fresh.collections);
               } else {
                 globalThis.__SF_RENDER_DATA = fresh;
               }

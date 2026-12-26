@@ -1,11 +1,11 @@
 ---
-import { siteData } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
+import { siteData, safeText } from "../../data/site.ts";
+import { getFieldAttrs } from "../../data/bridge.ts";
 
 interface Props { editable?: boolean }
 
 const { editable = true } = Astro.props as Props;
-const attrs = (id: string) => editable ? fieldAttrs(id) : {};
+const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
 
 const globals = siteData.globals;
 const footer = siteData.layout.footer;
@@ -16,7 +16,7 @@ const copyrightSource = siteData.layout.copyright?.text;
 const copyrightText = copyrightSource
   ? copyrightSource
       .replace(/\{year\}/g, String(new Date().getFullYear()))
-      .replace(/\{brandName\}/g, globals.brandName)
+      .replace(/\{brandName\}/g, safeText(globals, 'brandName'))
   : undefined;
 
 const socialIcons: Record<string, string> = {
@@ -32,7 +32,7 @@ const socialIcons: Record<string, string> = {
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
         <a {...attrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
-          {globals.brandName}
+          {safeText(globals, 'brandName')}
         </a>
         {footer?.description && (
           <p {...attrs('layout.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
@@ -82,7 +82,7 @@ const socialIcons: Record<string, string> = {
               )}
               {globals.email && <li><a href={`mailto:${globals.email}`} {...attrs('globals.email')} class="hover:text-brand-gold transition-colors break-all">{globals.email}</a></li>}
               {globals.wechat && <li>{globals.wechat}</li>}
-              {globals.registeredIn && <li>{globals.registeredIn}</li>}
+              {globals.registeredIn && <li>{safeText(globals, 'registeredIn')}</li>}
             </ul>
           )}
         </div>

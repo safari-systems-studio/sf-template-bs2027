@@ -1,6 +1,6 @@
 ---
 import { isDetailSection } from '@safari-systems-studio/template-engine';
-import type { DetailItem, Page, Section } from '@safari-systems-studio/template-engine';
+import type { CollectionItem, Page, Section } from '@safari-systems-studio/template-engine';
 import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
 import RatingStats from "../components/sections/RatingStats.astro";
@@ -14,12 +14,12 @@ import RichText from "../components/sections/RichText.astro";
 import PackageDetail from "../components/sections/PackageDetail.astro";
 import DestinationDetail from "../components/sections/DestinationDetail.astro";
 import BlogDetail from "../components/sections/BlogDetail.astro";
-import { collections, displayText, siteData } from "../data/site.ts";
+import { collections, safeText, siteData } from "../data/site.ts";
 
 interface Props {
   pageId: string;
   page: Page;
-  item?: DetailItem;
+  item?: CollectionItem;
 }
 
 export function getStaticPaths() {
@@ -33,14 +33,10 @@ export function getStaticPaths() {
 
       const base = page.path.replace(/^\//, '').split('/')[0];
       for (const item of collection.items) {
-        const slugs = new Set([item.slug]);
-        if (import.meta.env.PREVIEW === 'true') slugs.add(item.id);
-        for (const slug of slugs) {
-          paths.push({
-            params: { page: `${base}/${slug}` },
-            props: { pageId, page, item },
-          });
-        }
+        paths.push({
+          params: { page: `${base}/${item.slug}` },
+          props: { pageId, page, item },
+        });
       }
       continue;
     }
@@ -76,7 +72,7 @@ const { pageId, item } = Astro.props as Props;
 const page = siteData.pages[pageId];
 const { title, description, image, sections } = page;
 const resolvedTitle = item
-  ? `${displayText(item.data.name)} — ${siteData.globals.brandName}`
+  ? `${safeText(item.data, 'name')} — ${safeText(siteData.globals, 'brandName')}`
   : title;
 ---
 

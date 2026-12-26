@@ -1,13 +1,13 @@
 ---
 import type { DestinationGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { destinations, resolveCollectionItems } from "../../data/site.ts";
+import { items, resolveCollectionItems } from "../../data/site.ts";
 import CollectionGrid from "./CollectionGrid.astro";
 
 const { pageId, section } = Astro.props as SectionProps<DestinationGridSection>;
 const { eyebrow, title, subtitle, links, emptyState, collectionId, itemIds } = section;
 const actualCollectionId = collectionId ?? 'destinations';
-const shown = resolveCollectionItems(collectionId, itemIds, destinations);
+const shown = resolveCollectionItems(collectionId, itemIds, items(actualCollectionId));
 ---
 
 <CollectionGrid

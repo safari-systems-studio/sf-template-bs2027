@@ -25,7 +25,7 @@ const {
 const config = GRID_CONFIG[collectionId] ?? {
   hrefPrefix: '', imageField: '', titleField: 'name', layout: 'card' as const,
 };
-const text = (item: CollectionItem, field?: string) => field ? safeText(item, field) : '';
+const text = (item: CollectionItem, field?: string) => field ? safeText(item.data, field) : '';
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">

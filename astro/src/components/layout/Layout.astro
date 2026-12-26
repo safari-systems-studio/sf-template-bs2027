@@ -1,5 +1,5 @@
 ---
-import { siteData } from "../../data/site.ts";
+import { siteData, safeText } from "../../data/site.ts";
 import TopBar from "./TopBar.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -10,8 +10,8 @@ const globals = siteData.globals;
 const siteUrl = globals.domain;
 
 const {
-  title = `${globals.brandName} — ${globals.tagline}`,
-  description = globals.description,
+  title = `${safeText(globals, 'brandName')} — ${safeText(globals, 'tagline')}`,
+  description = safeText(globals, 'description'),
   image = globals.defaultImage ?? '/',
   url = siteUrl,
   editable = true,
@@ -36,7 +36,7 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:url" content={absoluteUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={globals.brandName} />
+    <meta property="og:site_name" content={safeText(globals, 'brandName')} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,13 +50,13 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "TravelAgency",
-      "name": globals.brandName,
+      "name": safeText(globals, 'brandName'),
       "description": description,
       "url": absoluteUrl,
       "telephone": globals.telephone,
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": globals.registeredIn,
+        "addressLocality": safeText(globals, 'registeredIn'),
       },
       "sameAs": globals.sameAs ?? [],
     })} />

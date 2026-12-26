@@ -1,16 +1,16 @@
 ---
-import { siteData } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
+import { siteData, safeText } from "../../data/site.ts";
+import { getFieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 interface Props { editable?: boolean }
 
 const { editable = true } = Astro.props as Props;
-const attrs = (id: string) => editable ? fieldAttrs(id) : {};
+const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
 
 const globals = siteData.globals;
 const header = siteData.layout.header;
-const brandName = globals.brandName;
+const brandName = safeText(globals, 'brandName');
 const nav = header.nav;
 const cta = header.cta;
 ---

@@ -388,7 +388,7 @@
         "type": "destinationDetail",
         "ref": {
           "collectionId": "destinations",
-          "itemId": "dest-lake-manyara"
+          "itemId": "lake-manyara"
         },
         "fallback": "Destination not found",
         "id": "sec_948c9d6bf0",
@@ -416,7 +416,7 @@
         "type": "packageDetail",
         "ref": {
           "collectionId": "packages",
-          "itemId": "package-family-discovery"
+          "itemId": "family-discovery"
         },
         "fallback": "Package not found",
         "id": "sec_f92808df19",

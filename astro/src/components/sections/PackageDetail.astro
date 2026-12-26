@@ -1,13 +1,14 @@
 ---
-import type { PackageDetailSection, PackageItem } from '@safari-systems-studio/template-engine';
+import type { PackageDetailSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { displayList, displayText } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
+import { safeArray, safeList, safeString, safeText } from "../../data/site.ts";
+import { getFieldAttrs } from "../../data/bridge.ts";
 
-const { pageId, section, item } = Astro.props as SectionProps<PackageDetailSection>;
+const { section, item } = Astro.props as SectionProps<PackageDetailSection>;
+const data = item?.data;
 
-const detail = item as PackageItem | undefined;
-const f = (prop: string) => fieldAttrs(`item.packages.${prop}`);
+const f = (prop: string) => getFieldAttrs(`item.packages.${prop}`);
+const text = (prop: string) => safeText(data, prop);
 const {
   highlightsTitle,
   itineraryTitle,
@@ -20,16 +21,20 @@ const {
   priceLabel,
 } = section;
 
-const eyebrow = detail && displayText(detail.data.duration);
-const title = detail && displayText(detail.data.title);
-const subtitle = detail && displayText(detail.data.tagline);
-const body = detail?.data.overview;
-const image = detail?.data.heroImage || detail?.data.cardImage;
-const highlights = detail && displayList(detail.data.highlights);
-const includes = detail && displayList(detail.data.includes);
-const excludes = detail && displayList(detail.data.excludes);
-const suitableFor = detail && displayList(detail.data.suitableFor);
-const destinations = detail && displayList(detail.data.destinations);
+const eyebrow = text('duration');
+const title = text('title');
+const subtitle = text('tagline');
+const body = safeString(data, 'overview');
+const image = safeString(data, 'heroImage') || safeString(data, 'cardImage');
+const duration = text('duration');
+const price = safeString(data, 'price');
+const accommodation = text('accommodation');
+const itinerary = safeArray(data, 'itinerary');
+const highlights = safeList(data, 'highlights');
+const includes = safeList(data, 'includes');
+const excludes = safeList(data, 'excludes');
+const suitableFor = safeList(data, 'suitableFor');
+const destinations = safeList(data, 'destinations');
 ---
 
 <article class="py-12 lg:py-16 bg-white">
@@ -38,42 +43,42 @@ const destinations = detail && displayList(detail.data.destinations);
     {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
     {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('tagline')}>{subtitle}</p>}
 
-    {(detail?.data.duration || detail?.data.price) && (
+    {(duration || price) && (
       <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
-        {detail?.data.duration && (
+        {duration && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{durationLabel}</dt>
             <dd class="text-brand-dark mt-0.5" {...f('duration')}>{eyebrow}</dd>
           </div>
         )}
-        {detail?.data.price && (
+        {price && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{priceLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('price')}>{detail.data.price}</dd>
+            <dd class="text-brand-dark mt-0.5" {...f('price')}>{price}</dd>
           </div>
         )}
       </dl>
     )}
 
-    {image && <img src={image} alt={detail?.data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    {image && <img src={image} alt={safeString(data, 'imageAlt') || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
     {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('overview')}>{body}</div>}
 
-    {detail?.data.itinerary && detail.data.itinerary.length > 0 && (
+    {itinerary.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{itineraryTitle}</h2>
         <ol class="space-y-4 text-sm text-brand-gray/80">
-          {detail.data.itinerary.map((day) => (
+          {itinerary.map((day) => (
             <li>
-              <p class="font-semibold text-brand-dark">{displayText(day.title)}</p>
-              {day.description && <p class="mt-1 leading-relaxed">{day.description}</p>}
+              <p class="font-semibold text-brand-dark">{safeText(day, 'title')}</p>
+              {safeString(day, 'description') && <p class="mt-1 leading-relaxed">{safeString(day, 'description')}</p>}
             </li>
           ))}
         </ol>
       </section>
     )}
 
-    {highlights && highlights.length > 0 && (
+    {highlights.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>
         <ul class="space-y-2 text-brand-gray/80 text-sm">
@@ -82,7 +87,7 @@ const destinations = detail && displayList(detail.data.destinations);
       </section>
     )}
 
-    {includes && includes.length > 0 && (
+    {includes.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{includesTitle}</h2>
         <ul class="space-y-2 text-brand-gray/80 text-sm">
@@ -91,7 +96,7 @@ const destinations = detail && displayList(detail.data.destinations);
       </section>
     )}
 
-    {excludes && excludes.length > 0 && (
+    {excludes.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{excludesTitle}</h2>
         <ul class="space-y-2 text-brand-gray/80 text-sm">
@@ -100,21 +105,21 @@ const destinations = detail && displayList(detail.data.destinations);
       </section>
     )}
 
-    {detail?.data.accommodation && (
+    {accommodation && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{accommodationTitle}</h2>
-        <p class="text-brand-gray/80 text-sm leading-relaxed">{displayText(detail.data.accommodation)}</p>
+        <p class="text-brand-gray/80 text-sm leading-relaxed">{accommodation}</p>
       </section>
     )}
 
-    {suitableFor && suitableFor.length > 0 && (
+    {suitableFor.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{suitableForTitle}</h2>
         <ul class="space-y-2 text-brand-gray/80 text-sm">{suitableFor.map((v) => <li>{v}</li>)}</ul>
       </section>
     )}
 
-    {destinations && destinations.length > 0 && (
+    {destinations.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         <h2 class="font-serif text-xl text-brand-dark mb-4">{destinationsTitle}</h2>
         <ul class="space-y-2 text-brand-gray/80 text-sm">{destinations.map((v) => <li>{v}</li>)}</ul>
