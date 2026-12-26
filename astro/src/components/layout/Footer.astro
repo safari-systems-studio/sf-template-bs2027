@@ -9,15 +9,13 @@ const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
 
 const globals = siteData.globals;
 const footer = siteData.layout.footer;
-const navColumns = footer?.navColumns ?? [];
-const socialMedia = footer?.socialMedia ?? [];
-
-const copyrightSource = siteData.layout.copyright?.text;
-const copyrightText = copyrightSource
-  ? copyrightSource
-      .replace(/\{year\}/g, String(new Date().getFullYear()))
-      .replace(/\{brandName\}/g, safeText(globals, 'brandName'))
-  : undefined;
+const columns = footer?.columns ?? [];
+const social = footer?.social ?? [];
+const legal = siteData.layout.legal;
+const legalSource = safeText(legal, 'text');
+const legalText = legalSource
+  .replace(/\{year\}/g, String(new Date().getFullYear()))
+  .replace(/\{brandName\}/g, safeText(globals, 'brandName'));
 
 const socialIcons: Record<string, string> = {
   facebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
@@ -36,40 +34,33 @@ const socialIcons: Record<string, string> = {
         </a>
         {footer?.description && (
           <p {...attrs('layout.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
-            {footer.description}
+            {safeText(footer, 'description')}
           </p>
         )}
         <div class="flex gap-4 mt-5">
-          {socialMedia.map((link, i) => (
+          {social.map((link, i) => {
+            const label = safeText(link, 'label');
+            return (
             <a href={link.href}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
-               aria-label={link.label}>
-              <span {...attrs(`layout.footer.socialMedia.${i}.label`)} set:html={socialIcons[link.label.toLowerCase()] ?? link.label} />
+               aria-label={label}>
+              <span {...attrs(`layout.footer.social.${i}.label`)} set:html={socialIcons[label.toLowerCase()] ?? label} />
             </a>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {navColumns.map((column, i) => (
+      {columns.map((column, i) => (
         <div>
           {column.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span {...attrs(`layout.footer.navColumns.${i}.title`)}>{column.title}</span>
+              <span {...attrs(`layout.footer.columns.${i}.title`)}>{safeText(column, 'title')}</span>
             </h4>
           )}
-          {column.links.length > 0 ? (
-            <ul class="space-y-2.5">
-              {column.links.map((link, j) => (
-                <li>
-                  <a href={link.href} {...attrs(`layout.footer.navColumns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                    <span>{link.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
+          {column.contact ? (
             <ul class="space-y-2.5 text-sm text-white/50">
               {globals.whatsapp && (
                 <li>
@@ -84,6 +75,16 @@ const socialIcons: Record<string, string> = {
               {globals.wechat && <li>{globals.wechat}</li>}
               {globals.registeredIn && <li>{safeText(globals, 'registeredIn')}</li>}
             </ul>
+          ) : (
+            <ul class="space-y-2.5">
+              {column.links.map((link, j) => (
+                <li>
+                  <a href={link.href} {...attrs(`layout.footer.columns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                    <span>{safeText(link, 'label')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       ))}
@@ -91,16 +92,27 @@ const socialIcons: Record<string, string> = {
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      {copyrightText && <p class="text-white/30 text-xs"><span {...attrs('layout.copyright.text')}>{copyrightText}</span></p>}
+      {legalText && <p class="text-white/30 text-xs"><span {...attrs('layout.legal.text')}>{legalText}</span></p>}
       <p class="text-white/30 text-xs">
-        {socialMedia.map((link, i) => (
+        {legal?.links?.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
             <a href={link.href}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span {...attrs(`layout.footer.socialMedia.${i}.label`)}>{link.label}</span>
+              <span {...attrs(`layout.legal.links.${i}.label`)}>{safeText(link, 'label')}</span>
+            </a>
+          </span>
+        ))}
+        {social.map((link, i) => (
+          <span>
+            {i > 0 && <span class="mx-2">·</span>}
+            <a href={link.href}
+               target={link.external ? '_blank' : undefined}
+               rel={link.external ? 'noopener noreferrer' : undefined}
+               class="hover:text-brand-gold transition-colors">
+              <span {...attrs(`layout.footer.social.${i}.label`)}>{safeText(link, 'label')}</span>
             </a>
           </span>
         ))}

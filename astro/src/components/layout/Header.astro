@@ -11,6 +11,7 @@ const attrs = (id: string) => editable ? getFieldAttrs(id) : {};
 const globals = siteData.globals;
 const header = siteData.layout.header;
 const brandName = safeText(globals, 'brandName');
+const menuLabel = safeText(header, 'menuLabel');
 const nav = header.nav;
 const cta = header.cta;
 ---
@@ -27,12 +28,12 @@ const cta = header.cta;
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item, i) => (
-        <a href={item.href} {...attrs(`nav.${i}.label`)} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-          <span>{item.label}</span>
+        <a href={item.href} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+          <span>{safeText(item, 'label')}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="sm" dataField={attrs('layout.header.cta.label')['data-field']}><span>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="sm" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
       )}
     </nav>
 
@@ -40,7 +41,7 @@ const cta = header.cta;
     <button
       id="mobile-toggle"
       class="lg:hidden flex flex-col gap-1.5 p-2"
-      aria-label={header.menuLabel}
+      aria-label={menuLabel}
     >
       <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
       <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
@@ -55,12 +56,12 @@ const cta = header.cta;
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
       {nav.map((item, i) => (
-        <a href={item.href} {...attrs(`nav.${i}.label`)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-          <span>{item.label}</span>
+        <a href={item.href} {...attrs(`layout.header.nav.${i}.label`)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+          <span>{safeText(item, 'label')}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2" dataField={attrs('layout.header.cta.label')['data-field']}><span>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="md" class="mt-2" dataField={attrs('layout.header.cta.label')['data-field']}><span>{safeText(cta, 'label')}</span></Button>
       )}
     </nav>
   </div>
