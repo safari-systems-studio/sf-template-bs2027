@@ -1,0 +1,25 @@
+{
+  "code": "serengeti-migration",
+  "name": {
+    "en": "Serengeti Migration Notes"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "Following the Great Migration"
+  },
+  "excerpt": {
+    "en": "When and where to witness the river crossings."
+  },
+  "content": "The Mara River crossings usually peak between July and October, but the migration moves continuously across the Serengeti ecosystem. This fixture post is development-only data.\n",
+  "author": "Balbina Safari",
+  "publishedAt": "2026-02-02",
+  "tags": [
+    "serengeti",
+    "migration"
+  ],
+  "coverImage": "/images/photos/serengeti-card.jpg",
+  "featured": false,
+  "order": 2
+}

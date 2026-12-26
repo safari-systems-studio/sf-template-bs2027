@@ -1,0 +1,276 @@
+{
+  "code": "great-migration-safari",
+  "name": {
+    "en": "Great Migration Safari"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "Great Migration Safari"
+  },
+  "subtitle": {
+    "en": "Witness the greatest wildlife spectacle on Earth"
+  },
+  "description": "There is nothing on Earth like the Great Migration — over two million wildebeest, zebra, and gazelle moving in an ancient clockwise rhythm across the Serengeti ecosystem. This nine-day package is timed and positioned to put you at the heart of the action, following the herds with expert precision. Whether it is the dramatic river crossings of the north (July–October) or the calving season in the southern plains (January–March), Balbina Safari's mobile camps move with the wildlife so you are always in the right place at the right time. This is not just a safari — it is a front-row seat to the circle of life.\n",
+  "standard": 0,
+  "tags": [],
+  "featureImage": "/images/photos/journey-migration.jpg",
+  "heroImage": "/images/photos/journey-migration.jpg",
+  "homePage": true,
+  "rating": 5,
+  "itinerary": [
+    {
+      "title": {
+        "en": "Arusha Arrival"
+      },
+      "description": "Arrive at Kilimanjaro Airport, transfer to Arusha for an overnight rest and safari briefing.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Tarangire – Elephant Paradise"
+      },
+      "description": "Game drive through Tarangire, enjoying the giant baobabs and massive elephant herds. Overnight at a charming lodge.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Fly to Northern Serengeti"
+      },
+      "description": "Scenic flight to the northern Serengeti. Afternoon game drive along the Mara River, scouting crossing points.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Mara River – Crossing Day"
+      },
+      "description": "Full day positioned along the Mara River. Watch the drama unfold as herds gather, hesitate, and surge across — crocodiles waiting.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Northern Serengeti Plains"
+      },
+      "description": "Explore the Kogatende area. Lion prides, leopard sightings, and vast horizons stretching into Kenya's Maasai Mara.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Central Serengeti – Seronera"
+      },
+      "description": "Drive south through the Serengeti, game viewing en route. The Seronera Valley is famous for big cat sightings.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Serengeti – Full Day"
+      },
+      "description": "Full-day exploration of kopjes, river valleys, and open plains. Visit a kopje for a sundowner with breathtaking views.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Ngorongoro Crater"
+      },
+      "description": "Depart Serengeti, descend into Ngorongoro Crater for a full-day game drive. Overnight at a rim-view lodge.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Departure"
+      },
+      "description": "Scenic drive back to Arusha via the Rift Valley viewpoint. Transfer to Kilimanjaro Airport for your flight home.",
+      "note": "",
+      "itemCodes": []
+    }
+  ],
+  "dateRanges": [],
+  "agentPercent": 15,
+  "rackPercent": 10,
+  "terms": {
+    "included": [
+      {
+        "name": {
+          "en": "Private 4x4 safari vehicle with expert guide"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Domestic flight Arusha–Kogatende"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Mobile camp accommodation (7 nights)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "All park fees and conservation levies"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Full-board meals and drinking water"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Airport transfers"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ],
+    "excluded": [
+      {
+        "name": {
+          "en": "International flights"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tanzanian visa"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Travel insurance"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Premium drinks"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tips and personal expenses"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ]
+  },
+  "tagline": {
+    "en": "Witness the greatest wildlife spectacle on Earth"
+  },
+  "duration": {
+    "en": "9 Days / 8 Nights"
+  },
+  "price": "From $6,200 per person",
+  "overview": "There is nothing on Earth like the Great Migration — over two million wildebeest, zebra, and gazelle moving in an ancient clockwise rhythm across the Serengeti ecosystem. This nine-day package is timed and positioned to put you at the heart of the action, following the herds with expert precision. Whether it is the dramatic river crossings of the north (July–October) or the calving season in the southern plains (January–March), Balbina Safari's mobile camps move with the wildlife so you are always in the right place at the right time. This is not just a safari — it is a front-row seat to the circle of life.\n",
+  "highlights": [
+    {
+      "en": "Timed for peak migration movements"
+    },
+    {
+      "en": "Mobile camps that follow the herds"
+    },
+    {
+      "en": "River crossing days with expert positioning"
+    },
+    {
+      "en": "Predator action — crocodile ambushes, lion hunts"
+    },
+    {
+      "en": "Ngorongoro Crater finale"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Private 4x4 safari vehicle with expert guide"
+    },
+    {
+      "en": "Domestic flight Arusha–Kogatende"
+    },
+    {
+      "en": "Mobile camp accommodation (7 nights)"
+    },
+    {
+      "en": "All park fees and conservation levies"
+    },
+    {
+      "en": "Full-board meals and drinking water"
+    },
+    {
+      "en": "Airport transfers"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "International flights"
+    },
+    {
+      "en": "Tanzanian visa"
+    },
+    {
+      "en": "Travel insurance"
+    },
+    {
+      "en": "Premium drinks"
+    },
+    {
+      "en": "Tips and personal expenses"
+    }
+  ],
+  "accommodation": {
+    "en": "Mobile tented camps in prime wildlife areas; mid-range lodge in Arusha"
+  },
+  "suitableFor": [
+    {
+      "en": "Wildlife photographers"
+    },
+    {
+      "en": "Experienced travellers"
+    },
+    {
+      "en": "Nature enthusiasts"
+    },
+    {
+      "en": "Couples and solo travellers"
+    }
+  ],
+  "destinations": [
+    {
+      "en": "Serengeti National Park"
+    },
+    {
+      "en": "Tarangire National Park"
+    },
+    {
+      "en": "Ngorongoro Crater"
+    }
+  ],
+  "cardImage": "/images/photos/journey-migration.jpg",
+  "imageAlt": "Wildebeest herd crossing the Mara River during the Great Migration",
+  "featured": true,
+  "order": 2
+}

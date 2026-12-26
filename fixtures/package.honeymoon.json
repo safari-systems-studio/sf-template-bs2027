@@ -1,0 +1,280 @@
+{
+  "code": "honeymoon",
+  "name": {
+    "en": "Honeymoon Safari & Beach"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "Honeymoon Safari & Beach"
+  },
+  "subtitle": {
+    "en": "Begin your forever in the heart of the wild"
+  },
+  "description": "A Balbina Safari honeymoon is love story meets adventure — the Northern Circuit's finest wildlife followed by the white sands and turquoise waters of Zanzibar. Think private sundowners on the Serengeti plains, a champagne picnic on the Ngorongoro Crater floor, and a lantern-lit bush dinner under the stars. Then trade your safari boots for bare feet on the spice island of Zanzibar, where you will unwind in a boutique beach resort with swaying palms and warm Indian Ocean breezes. Every detail is handled so all you have to do is be together.\n",
+  "standard": 0,
+  "tags": [],
+  "featureImage": "/images/photos/journey-honeymoon.jpg",
+  "heroImage": "/images/photos/journey-honeymoon.jpg",
+  "homePage": true,
+  "rating": 5,
+  "itinerary": [
+    {
+      "title": {
+        "en": "Arusha Arrival"
+      },
+      "description": "Private transfer to a boutique Arusha lodge. Welcome cocktail and safari briefing. Relax in tropical gardens.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Lake Manyara"
+      },
+      "description": "Scenic drive to Lake Manyara. Afternoon game drive followed by a cocktail at the escarpment-view lodge.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Ngorongoro Crater"
+      },
+      "description": "Descend into the crater. Champagne picnic by the hippo pool. Romantic dinner at your crater-rim lodge with panoramic views.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Serengeti – Central"
+      },
+      "description": "Two full days in the Serengeti. Private game drives, a hot-air balloon safari (optional), and a lantern-lit bush dinner.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Serengeti Balloon & Fly to Zanzibar"
+      },
+      "description": "Sunrise balloon ride over the plains (optional). Fly from Seronera to Zanzibar. Transfer to your beach resort.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Zanzibar Beach Bliss"
+      },
+      "description": "Five days of pure relaxation. Spice tour, Stone Town walk, snorkeling, dhow cruise at sunset, or simply lounge on the beach.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Departure"
+      },
+      "description": "Transfer to Zanzibar Airport for your flight home or onward connection.",
+      "note": "",
+      "itemCodes": []
+    }
+  ],
+  "dateRanges": [],
+  "agentPercent": 15,
+  "rackPercent": 10,
+  "terms": {
+    "included": [
+      {
+        "name": {
+          "en": "Private 4x4 safari vehicle with expert guide"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Luxury lodge and tented camp accommodation (6 nights)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Boutique beach resort in Zanzibar (5 nights)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Domestic flight Serengeti–Zanzibar"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "All park fees and conservation levies"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Romantic extras — sundowners, champagne picnic, bush dinner"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Airport transfers"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ],
+    "excluded": [
+      {
+        "name": {
+          "en": "International flights"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tanzanian visa"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Travel insurance"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Premium drinks (except where specified)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tips and personal expenses"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Optional hot-air balloon safari"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ]
+  },
+  "tagline": {
+    "en": "Begin your forever in the heart of the wild"
+  },
+  "duration": {
+    "en": "12 Days / 11 Nights"
+  },
+  "price": "From $7,800 per couple",
+  "overview": "A Balbina Safari honeymoon is love story meets adventure — the Northern Circuit's finest wildlife followed by the white sands and turquoise waters of Zanzibar. Think private sundowners on the Serengeti plains, a champagne picnic on the Ngorongoro Crater floor, and a lantern-lit bush dinner under the stars. Then trade your safari boots for bare feet on the spice island of Zanzibar, where you will unwind in a boutique beach resort with swaying palms and warm Indian Ocean breezes. Every detail is handled so all you have to do is be together.\n",
+  "highlights": [
+    {
+      "en": "Romantic sundowners and private bush dinners"
+    },
+    {
+      "en": "Ngorongoro Crater champagne picnic"
+    },
+    {
+      "en": "Serengeti at its most intimate — private game drives"
+    },
+    {
+      "en": "Zanzibar beach relaxation — 4 nights"
+    },
+    {
+      "en": "Boutique luxury throughout"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Private 4x4 safari vehicle with expert guide"
+    },
+    {
+      "en": "Luxury lodge and tented camp accommodation (6 nights)"
+    },
+    {
+      "en": "Boutique beach resort in Zanzibar (5 nights)"
+    },
+    {
+      "en": "Domestic flight Serengeti–Zanzibar"
+    },
+    {
+      "en": "All park fees and conservation levies"
+    },
+    {
+      "en": "Romantic extras — sundowners, champagne picnic, bush dinner"
+    },
+    {
+      "en": "Airport transfers"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "International flights"
+    },
+    {
+      "en": "Tanzanian visa"
+    },
+    {
+      "en": "Travel insurance"
+    },
+    {
+      "en": "Premium drinks (except where specified)"
+    },
+    {
+      "en": "Tips and personal expenses"
+    },
+    {
+      "en": "Optional hot-air balloon safari"
+    }
+  ],
+  "accommodation": {
+    "en": "Luxury lodges, tented camps, and boutique beach resort"
+  },
+  "suitableFor": [
+    {
+      "en": "Honeymooners"
+    },
+    {
+      "en": "Anniversary couples"
+    },
+    {
+      "en": "Romantic getaways"
+    }
+  ],
+  "destinations": [
+    {
+      "en": "Lake Manyara National Park"
+    },
+    {
+      "en": "Ngorongoro Crater"
+    },
+    {
+      "en": "Serengeti National Park"
+    },
+    {
+      "en": "Zanzibar"
+    }
+  ],
+  "cardImage": "/images/photos/journey-honeymoon.jpg",
+  "imageAlt": "Romantic bush dinner setup under the African stars",
+  "featured": true,
+  "order": 4
+}

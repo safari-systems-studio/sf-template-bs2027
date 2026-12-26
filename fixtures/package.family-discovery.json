@@ -1,0 +1,268 @@
+{
+  "code": "family-discovery",
+  "name": {
+    "en": "Family Discovery Safari"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "Family Discovery Safari"
+  },
+  "subtitle": {
+    "en": "A safari designed for families — wonder for all ages"
+  },
+  "description": "Balbina Safari's Family Discovery package is crafted for families who want to share the magic of the African bush together. We have designed each day with children in mind: shorter drives, kid-friendly meals, engaging guides who spark curiosity, and lodges with pools and family rooms. The itinerary moves at a relaxed pace through Tanzania's most accessible parks — Tarangire, Lake Manyara, and the Ngorongoro Crater — with an optional two-night Serengeti extension. Expect animal checklists, guided nature walks, Maasai storytelling, and the kind of shared wonder that becomes family legend.\n",
+  "standard": 0,
+  "tags": [],
+  "featureImage": "/images/photos/journey-family.jpg",
+  "heroImage": "/images/photos/journey-family.jpg",
+  "homePage": true,
+  "rating": 5,
+  "itinerary": [
+    {
+      "title": {
+        "en": "Welcome to Tanzania"
+      },
+      "description": "Arrive at Kilimanjaro Airport. Transfer to Arusha with a stop at a cultural centre to meet local artisans. Family lodge with garden and pool.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Arusha National Park – Gentle Start"
+      },
+      "description": "Half-day in Arusha National Park. Canoe safari on Momella Lakes, walk to a waterfall, spot giraffes and colobus monkeys. Perfect safari warm-up.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Tarangire – Elephant Day"
+      },
+      "description": "Drive to Tarangire. Afternoon game drive — kids will be amazed by the elephant families. Evening animal checklist and campfire stories.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Tarangire – Full Day"
+      },
+      "description": "Morning game drive, then return for lunch and pool time. Late afternoon nature walk with a Maasai guide — learn tracking, birds, and plants.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Lake Manyara & Karatu"
+      },
+      "description": "Morning in Lake Manyara: baboons, flamingos, tree-climbing lions. Afternoon drive to Karatu. Visit an Iraqw cultural village.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Ngorongoro Crater"
+      },
+      "description": "Descend into the crater. Big Five day! Picnic by the hippo pool. Kids safari journal activity. Evening at a rim-view lodge.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Maasai Village & Return"
+      },
+      "description": "Visit a Maasai boma — learn about their culture, try beadwork, hear warrior stories. Afternoon drive back to Arusha. Farewell dinner.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Departure"
+      },
+      "description": "Transfer to the airport. Optional stop at the Shanga workshop for last-minute gifts and crafts.",
+      "note": "",
+      "itemCodes": []
+    }
+  ],
+  "dateRanges": [],
+  "agentPercent": 15,
+  "rackPercent": 10,
+  "terms": {
+    "included": [
+      {
+        "name": {
+          "en": "Private family 4x4 vehicle with child-friendly guide"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Family accommodation (7 nights) with pools where available"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "All park fees and activities listed"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Kid-friendly meals and snacks"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Maasai village visit and cultural activities"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Airport transfers"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ],
+    "excluded": [
+      {
+        "name": {
+          "en": "International flights"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tanzanian visa"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Travel insurance"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Premium drinks"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tips"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ]
+  },
+  "tagline": {
+    "en": "A safari designed for families — wonder for all ages"
+  },
+  "duration": {
+    "en": "8 Days / 7 Nights"
+  },
+  "price": "From $3,800 per person",
+  "overview": "Balbina Safari's Family Discovery package is crafted for families who want to share the magic of the African bush together. We have designed each day with children in mind: shorter drives, kid-friendly meals, engaging guides who spark curiosity, and lodges with pools and family rooms. The itinerary moves at a relaxed pace through Tanzania's most accessible parks — Tarangire, Lake Manyara, and the Ngorongoro Crater — with an optional two-night Serengeti extension. Expect animal checklists, guided nature walks, Maasai storytelling, and the kind of shared wonder that becomes family legend.\n",
+  "highlights": [
+    {
+      "en": "Family-friendly pacing with shorter drives"
+    },
+    {
+      "en": "Kid-engaging activities — animal checklists, nature walks"
+    },
+    {
+      "en": "Maasai village visit and cultural exchange"
+    },
+    {
+      "en": "Pool time at family-friendly lodges"
+    },
+    {
+      "en": "Flexible itinerary with child-friendly meal options"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Private family 4x4 vehicle with child-friendly guide"
+    },
+    {
+      "en": "Family accommodation (7 nights) with pools where available"
+    },
+    {
+      "en": "All park fees and activities listed"
+    },
+    {
+      "en": "Kid-friendly meals and snacks"
+    },
+    {
+      "en": "Maasai village visit and cultural activities"
+    },
+    {
+      "en": "Airport transfers"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "International flights"
+    },
+    {
+      "en": "Tanzanian visa"
+    },
+    {
+      "en": "Travel insurance"
+    },
+    {
+      "en": "Premium drinks"
+    },
+    {
+      "en": "Tips"
+    }
+  ],
+  "accommodation": {
+    "en": "Family lodges with pools, family rooms, and garden spaces"
+  },
+  "suitableFor": [
+    {
+      "en": "Families with children 4+"
+    },
+    {
+      "en": "Multi-generational groups"
+    },
+    {
+      "en": "First-time safari families"
+    }
+  ],
+  "destinations": [
+    {
+      "en": "Tarangire National Park"
+    },
+    {
+      "en": "Lake Manyara National Park"
+    },
+    {
+      "en": "Ngorongoro Crater"
+    },
+    {
+      "en": "Arusha National Park"
+    }
+  ],
+  "cardImage": "/images/photos/journey-family.jpg",
+  "imageAlt": "A family enjoying a safari game drive together",
+  "featured": true,
+  "order": 3
+}

@@ -1,0 +1,283 @@
+{
+  "code": "classic-northern-circuit",
+  "name": {
+    "en": "Classic Northern Circuit"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "Classic Northern Circuit"
+  },
+  "subtitle": {
+    "en": "Tanzania's greatest hits — the definitive first safari"
+  },
+  "description": "The Classic Northern Circuit is Balbina Safari's signature package — seven days that capture the absolute best of Tanzania in one seamless itinerary. From the elephant herds of Tarangire to the flamingo-fringed shores of Lake Manyara, from the Ngorongoro Crater's wildlife theater to the boundless Serengeti plains, this is the safari that first-timers dream of and experienced travellers return for. You travel in a private 4x4 with a dedicated Balbina guide, staying at hand-picked lodges and tented camps that blend comfort with an authentic bush feel.\n",
+  "standard": 0,
+  "tags": [],
+  "featureImage": "/images/photos/journey-northern-circuit.jpg",
+  "heroImage": "/images/photos/journey-northern-circuit.jpg",
+  "homePage": true,
+  "rating": 5,
+  "itinerary": [
+    {
+      "title": {
+        "en": "Arrival in Arusha"
+      },
+      "description": "Welcome at Kilimanjaro International Airport. Transfer to your lodge for a briefing and relaxation before the safari begins.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Tarangire National Park"
+      },
+      "description": "Full-day game drive in Tarangire, home to massive elephant herds and ancient baobabs. Picnic lunch by the river.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Lake Manyara National Park"
+      },
+      "description": "Morning game drive beneath the Rift Valley wall. Look for tree-climbing lions and flamingos. Afternoon drive to Karatu.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Ngorongoro Crater"
+      },
+      "description": "Descend 600 metres into the crater for a full day among the Big Five. Picnic by the hippo pool. Evening at a rim-view lodge.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Serengeti National Park – Central"
+      },
+      "description": "Travel through the Ngorongoro highlands to the central Serengeti. Afternoon game drive among the endless plains.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Serengeti National Park – Full Day"
+      },
+      "description": "Full-day exploration of the Serengeti. Track predators at dawn, witness the migration (seasonal), and enjoy a sundowner on the plains.",
+      "note": "",
+      "itemCodes": []
+    },
+    {
+      "title": {
+        "en": "Departure"
+      },
+      "description": "Optional morning game drive, then fly from Seronera airstrip back to Arusha for your onward flight (flight included).",
+      "note": "",
+      "itemCodes": []
+    }
+  ],
+  "dateRanges": [],
+  "agentPercent": 15,
+  "rackPercent": 10,
+  "terms": {
+    "included": [
+      {
+        "name": {
+          "en": "Private 4x4 safari vehicle with pop-up roof"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Professional English-speaking driver-guide"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "All park fees and crater service fees"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Full-board accommodation (6 nights)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Bottled water throughout the safari"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Seronera–Arusha domestic flight on Day 7"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Airport transfers"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ],
+    "excluded": [
+      {
+        "name": {
+          "en": "International flights"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Tanzanian visa fees"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Travel insurance (required)"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Alcoholic and premium drinks"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Personal expenses and tips"
+        },
+        "mode": 0,
+        "value": 0
+      },
+      {
+        "name": {
+          "en": "Optional activities not in itinerary"
+        },
+        "mode": 0,
+        "value": 0
+      }
+    ]
+  },
+  "tagline": {
+    "en": "Tanzania's greatest hits — the definitive first safari"
+  },
+  "duration": {
+    "en": "7 Days / 6 Nights"
+  },
+  "price": "From $4,500 per person",
+  "overview": "The Classic Northern Circuit is Balbina Safari's signature package — seven days that capture the absolute best of Tanzania in one seamless itinerary. From the elephant herds of Tarangire to the flamingo-fringed shores of Lake Manyara, from the Ngorongoro Crater's wildlife theater to the boundless Serengeti plains, this is the safari that first-timers dream of and experienced travellers return for. You travel in a private 4x4 with a dedicated Balbina guide, staying at hand-picked lodges and tented camps that blend comfort with an authentic bush feel.\n",
+  "highlights": [
+    {
+      "en": "Four iconic parks in one package"
+    },
+    {
+      "en": "Private vehicle and dedicated guide throughout"
+    },
+    {
+      "en": "Ngorongoro Crater full-day game drive"
+    },
+    {
+      "en": "Serengeti game drives at sunrise and sunset"
+    },
+    {
+      "en": "Tree-climbing lions at Lake Manyara"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Private 4x4 safari vehicle with pop-up roof"
+    },
+    {
+      "en": "Professional English-speaking driver-guide"
+    },
+    {
+      "en": "All park fees and crater service fees"
+    },
+    {
+      "en": "Full-board accommodation (6 nights)"
+    },
+    {
+      "en": "Bottled water throughout the safari"
+    },
+    {
+      "en": "Seronera–Arusha domestic flight on Day 7"
+    },
+    {
+      "en": "Airport transfers"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "International flights"
+    },
+    {
+      "en": "Tanzanian visa fees"
+    },
+    {
+      "en": "Travel insurance (required)"
+    },
+    {
+      "en": "Alcoholic and premium drinks"
+    },
+    {
+      "en": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional activities not in itinerary"
+    }
+  ],
+  "accommodation": {
+    "en": "Mid-range lodges and tented camps; luxury upgrades available on request"
+  },
+  "suitableFor": [
+    {
+      "en": "First-time safari-goers"
+    },
+    {
+      "en": "Couples and honeymooners"
+    },
+    {
+      "en": "Families with children 6+"
+    },
+    {
+      "en": "Small groups (2–6 guests)"
+    }
+  ],
+  "destinations": [
+    {
+      "en": "Serengeti National Park"
+    },
+    {
+      "en": "Ngorongoro Crater"
+    },
+    {
+      "en": "Tarangire National Park"
+    },
+    {
+      "en": "Lake Manyara National Park"
+    }
+  ],
+  "cardImage": "/images/photos/journey-northern-circuit.jpg",
+  "imageAlt": "Safari vehicle on the Serengeti plains at sunset",
+  "featured": true,
+  "order": 1
+}

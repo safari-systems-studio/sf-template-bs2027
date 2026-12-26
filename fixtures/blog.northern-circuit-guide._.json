@@ -1,0 +1,25 @@
+{
+  "code": "northern-circuit-guide",
+  "name": {
+    "en": "Northern Circuit Guide"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "title": {
+    "en": "The Northern Circuit, Explained"
+  },
+  "excerpt": {
+    "en": "A practical guide to Tanzania's classic safari route."
+  },
+  "content": "The Northern Circuit links Tarangire, Lake Manyara, Ngorongoro and the Serengeti into one exceptional journey. This fixture post exists so the template's blog components can be developed without Supabase.\n",
+  "author": "Balbina Safari",
+  "publishedAt": "2026-01-15",
+  "tags": [
+    "safari",
+    "northern-circuit"
+  ],
+  "coverImage": "/images/photos/hero.jpg",
+  "featured": true,
+  "order": 1
+}

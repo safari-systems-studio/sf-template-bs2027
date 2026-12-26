@@ -1,0 +1,45 @@
+{
+  "code": "lake-manyara",
+  "name": {
+    "en": "Lake Manyara National Park"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "lat": 0,
+  "lng": 0,
+  "description": "Lake Manyara National Park may be compact at 330 square kilometres — but what it lacks in size, it makes up for in sheer diversity. Stretching along the base of the Great Rift Valley escarpment, the park is a ribbon of emerald green: groundwater forest, acacia woodland, open grasslands, and the shimmering alkaline lake itself. Ernest Hemingway famously called it \"the loveliest I had seen in Africa.\" Lake Manyara is famous for its tree-climbing lions — a rare behavior that still puzzles scientists — and its vast flocks of flamingos that turn the shoreline pink. The park is also a paradise for primates: troops of baboons and blue monkeys move through the forest canopy. Balbina Safari includes Lake Manyara as a perfect entry or finale to the northern circuit, offering a completely different ecosystem in just one day.\n",
+  "contactCode": "",
+  "priceTiers": [],
+  "tagline": {
+    "en": "Emerald park beneath the Rift Valley wall"
+  },
+  "location": {
+    "en": "Arusha & Manyara Regions, Tanzania"
+  },
+  "highlights": [
+    {
+      "en": "Tree-climbing lions — a rare and famous behaviour"
+    },
+    {
+      "en": "Thousands of flamingos on the soda lake (seasonal)"
+    },
+    {
+      "en": "Dense primate populations — baboons, blue monkeys"
+    },
+    {
+      "en": "Dramatic Rift Valley escarpment backdrop"
+    },
+    {
+      "en": "Compact park — ideal for a day trip with rich sightings"
+    }
+  ],
+  "bestSeason": {
+    "en": "June to October (dry), November–May for birding and lush scenery"
+  },
+  "heroImage": "/images/photos/lake-manyara-hero.jpg",
+  "cardImage": "/images/photos/lake-manyara-card.jpg",
+  "imageAlt": "Flamingos wading in the alkaline waters of Lake Manyara",
+  "featured": true,
+  "order": 4
+}

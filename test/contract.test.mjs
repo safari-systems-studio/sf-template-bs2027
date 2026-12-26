@@ -1,29 +1,37 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { build } from '../src/build.mjs';
 import { createRenderData, projectRenderData } from '@safari-systems-studio/template-engine';
-import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from '../scripts/fixtures.mjs';
+import { readFixtures } from '@safari-systems-studio/template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'template.manifest.json'), 'utf8'));
-const fragmentDir = path.join(root, 'astro/src/data/site');
-const fixtureDir = path.join(root, 'astro/src/data/fixtures/collections');
+const fixtures = readFixtures(path.join(root, 'fixtures'));
+const { site, collections, assets } = fixtures;
+const renderData = projectRenderData(createRenderData(site, collections).site, collections);
 
-const site = readSiteFragments(fragmentDir);
-const validated = createRenderData(site, readCollectionFixtures(fixtureDir));
-const renderData = projectRenderData(validated.site, validated.collections);
+function sourceFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? sourceFiles(full) : /\.(astro|ts|mjs)$/.test(entry.name) ? [full] : [];
+  });
+}
+
+function buildWithManifest(out, renderFile) {
+  const [bin, ...args] = manifest.contract.commands.build.split(/\s+/);
+  return spawnSync(bin, [...args, '--outDir', out], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, PREVIEW: 'false', SF_RENDER_DATA_FILE: renderFile },
+  });
+}
 
 describe('template contract (Astro)', () => {
   it('模板源码零编辑桥接、零环境判断、零下标路径节点', () => {
-    const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-      const full = path.join(dir, entry.name);
-      return entry.isDirectory() ? walk(full) : full.endsWith('.astro') || full.endsWith('.ts') ? [full] : [];
-    });
-    const files = walk(path.join(root, 'astro/src'));
-    assert.ok(files.length > 0);
+    const files = sourceFiles(path.join(root, 'src'));
     const forbidden = /\b(isPreview|PREVIEW|editable|getFieldAttrs|sectionFieldAttrs|EditorBridge|bridge\.ts)\b/;
     const indexField = /data-field=\{?[^\n]*\$\{(?:i|j)\}/;
     for (const file of files) {
@@ -33,18 +41,32 @@ describe('template contract (Astro)', () => {
     }
   });
 
-  it('manifest declares versioned contract with RenderData input', () => {
+  it('manifest declares versioned contract and standard Astro build command', () => {
     assert.equal(manifest.contract.contractVersion, '2.0');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
     assert.equal(manifest.contract.input, 'RenderData@2');
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');
+    assert.equal(manifest.contract.commands.build, 'pnpm exec astro build');
   });
 
-  it('build command consumes RenderData and writes clean Astro dist', () => {
+  it('consumes generic Collection shape only, no business field schemas (D12)', () => {
+    const forbidden = /DestinationItem|PackageItem|BlogItem|DetailItem|destinationItemDataSchema|packageItemDataSchema|blogItemDataSchema|priceTierSchema|packageDaySchema/;
+    const hits = sourceFiles(path.join(root, 'src'))
+      .filter((file) => forbidden.test(readFileSync(file, 'utf8')));
+    assert.deepEqual(hits, []);
+  });
+
+  it('standard Astro build renders projected RenderData and emits data-field for host to strip', () => {
     const input = structuredClone(renderData);
     input.site.globals.brandName = 'Contract Test Tours';
-    const out = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
-    const written = build(input, out);
+    const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
+    const out = path.join(work, 'dist');
+    const renderFile = path.join(work, 'render-data.json');
+    writeFileSync(renderFile, JSON.stringify(input));
+
+    const result = buildWithManifest(out, renderFile);
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+
     const expected = [
       'index.html', 'about/index.html', 'contact/index.html',
       'destinations/index.html', 'packages/index.html',
@@ -52,61 +74,32 @@ describe('template contract (Astro)', () => {
       '404.html',
     ];
     for (const route of expected) {
-      assert.ok(written.includes(route), `${route} route missing`);
-    }
-    for (const route of expected) {
       const page = readFileSync(path.join(out, route), 'utf8');
       assert.match(page, /<!DOCTYPE html>/);
-      assert.doesNotMatch(page, /data-field=/, `${route} leaks editor attribute`);
-      assert.doesNotMatch(page, /source: 'sf-template'|__preview-bridge\.js/, `${route} leaks editor bridge`);
+      assert.match(page, /data-field=/, `${route} must emit standard data-field for host post-processing`);
+      assert.doesNotMatch(page, /__preview-bridge\.js/, `${route} leaks editor bridge`);
     }
-    assert.ok(existsSync(path.join(out, 'images/photos/hero.jpg')), 'static images must be copied');
-    assert.ok(existsSync(path.join(out, 'favicon.svg')), 'favicon must be copied');
+    assert.ok(assets['/images/photos/hero.jpg'], 'hero image must be in flat fixtures');
+    assert.ok(assets['/favicon.svg'], 'favicon must be in flat fixtures');
+    assert.ok(assets['/robots.txt'], 'robots.txt must be in flat fixtures');
+    assert.equal(readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.json')).length, 0, 'fixture JSON must never leak into dist');
     const home = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
-
+    assert.match(home, /<video[^>]*src="\/images\/photos\/hero\.mp4"/);
     const sections = site.pages.home.sections;
-    const valueBody = sections.find((s) => s.code === 'valueProps').cards[0].body;
-    const stats = sections.find((s) => s.code === 'testimonialStats').stats;
-    assert.ok(home.includes(valueBody), 'valueProps cards should render from SiteData');
-    assert.ok(home.includes(stats[0].value), 'stats should render from SiteData');
+    assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').cards[0].body), 'valueProps cards should render from SiteData');
+    assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').stats[0].value), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
-
-    const after = readJson(path.join(fragmentDir, 'globals.json'));
-    assert.deepEqual(after.brandName, site.globals.brandName);
   });
 
-  it('consumes generic Collection shape only, no business field schemas (D12)', () => {
-    const forbidden = /DestinationItem|PackageItem|BlogItem|DetailItem|destinationItemDataSchema|packageItemDataSchema|blogItemDataSchema|priceTierSchema|packageDaySchema/;
-    const sources = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) return full.includes('fixtures') ? [] : sources(full);
-      return /\.(astro|ts|mjs)$/.test(entry.name) ? [full] : [];
-    });
-    const hits = sources(path.join(root, 'astro/src'))
-      .filter((file) => forbidden.test(readFileSync(file, 'utf8')));
-    assert.deepEqual(hits, []);
-  });
-
-  it('rejects invalid RenderData before running Astro', () => {
-    assert.throws(
-      () => build({ contractVersion: '2.0', site: {} }, path.join(tmpdir(), 'sf-invalid-render')),
-      /RenderData@2/,
-    );
-  });
-
-  it('CLI accepts --render input file', async () => {
-    const { execFileSync } = await import('node:child_process');
-    const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-cli-'));
-    const input = structuredClone(renderData);
-    input.site.globals.brandName = 'CLI Site Tours';
-    const renderFile = path.join(work, 'render-data.json');
-    writeFileSync(renderFile, JSON.stringify(input));
+  it('rejects wrong contractVersion before rendering', () => {
+    const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-bad-'));
     const out = path.join(work, 'dist');
-    const stdout = execFileSync('node', ['src/build.mjs', '--render', renderFile, '--out', out], { cwd: root, encoding: 'utf8' });
-    const result = JSON.parse(stdout.trim().split('\n').pop());
-    assert.equal(result.ok, true);
-    assert.match(readFileSync(path.join(out, 'index.html'), 'utf8'), /CLI Site Tours/);
+    const renderFile = path.join(work, 'render-data.json');
+    writeFileSync(renderFile, JSON.stringify({ contractVersion: '1.5', site: {}, collections: [] }));
+    const result = buildWithManifest(out, renderFile);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr || result.stdout, /RenderData@2/);
   });
 });

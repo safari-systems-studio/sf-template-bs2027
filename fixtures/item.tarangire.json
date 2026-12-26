@@ -1,0 +1,45 @@
+{
+  "code": "tarangire",
+  "name": {
+    "en": "Tarangire National Park"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "lat": 0,
+  "lng": 0,
+  "description": "Tarangire National Park is Tanzania's hidden gem — often overlooked but deeply rewarding for those who venture here. Named after the life-giving Tarangire River that snakes through the park, this landscape is defined by its ancient baobab trees and some of Africa's largest elephant herds. During the dry season (June–October), the river becomes the only permanent water source for miles, drawing an extraordinary concentration of wildlife — thousands of elephants, zebra, wildebeest, and the predators that follow them. Tarangire is also famous for a behavior rarely seen elsewhere: its lions and pythons climbing into the branches of sausage trees and acacias. With Balbina Safari, you explore the quieter corners — the Silale Swamp where buffalo graze, the baobab-dotted ridges where leopards rest, and the river bends where elephant families gather at sunset.\n",
+  "contactCode": "",
+  "priceTiers": [],
+  "tagline": {
+    "en": "Home of giants — where elephants rule the land"
+  },
+  "location": {
+    "en": "Manyara Region, Tanzania"
+  },
+  "highlights": [
+    {
+      "en": "Africa's largest elephant concentration (3,000+ in dry season)"
+    },
+    {
+      "en": "Iconic baobab trees — some over 1,000 years old"
+    },
+    {
+      "en": "Tree-climbing lions and pythons"
+    },
+    {
+      "en": "Exceptional birding — over 550 species recorded"
+    },
+    {
+      "en": "Quiet, uncrowded game drives with authentic bush feel"
+    }
+  ],
+  "bestSeason": {
+    "en": "June to October (dry season, best wildlife concentration)"
+  },
+  "heroImage": "/images/photos/tarangire-hero.jpg",
+  "cardImage": "/images/photos/tarangire-card.jpg",
+  "imageAlt": "Majestic baobab trees and elephants in Tarangire National Park",
+  "featured": true,
+  "order": 3
+}

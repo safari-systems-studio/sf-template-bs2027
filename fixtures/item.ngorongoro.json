@@ -1,0 +1,45 @@
+{
+  "code": "ngorongoro",
+  "name": {
+    "en": "Ngorongoro Crater"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "lat": 0,
+  "lng": 0,
+  "description": "The Ngorongoro Crater is a geological marvel — the world's largest intact, inactive volcanic caldera, formed two to three million years ago when a giant volcano collapsed in on itself. Today, its 260-square-kilometre floor is a natural amphitheater of wildlife, often called the \"Garden of Eden of Africa.\" Descending the 600-metre walls into the crater is like entering a lost world: dense populations of lion, elephant, buffalo, and the rare black rhinoceros thrive on the nutrient-rich grasslands. Ngorongoro is one of the few places where seeing all members of the Big Five in a single day is not just possible, but likely. Balbina Safari's guides know the crater's rhythm intimately — where the lions hunt at dawn, which hippo pools are most active, and where to pause for a picnic with a view that defies description.\n",
+  "contactCode": "",
+  "priceTiers": [],
+  "tagline": {
+    "en": "The world's largest intact volcanic caldera"
+  },
+  "location": {
+    "en": "Arusha Region, Tanzania"
+  },
+  "highlights": [
+    {
+      "en": "One of the best places in Africa to see black rhino"
+    },
+    {
+      "en": "Dense predator populations — lion, hyena, jackal"
+    },
+    {
+      "en": "Lake Magadi attracting flamingos and water birds"
+    },
+    {
+      "en": "Maasai villages coexisting with wildlife on the crater rim"
+    },
+    {
+      "en": "Stunning panoramic views from the crater rim lodges"
+    }
+  ],
+  "bestSeason": {
+    "en": "Year-round (dry season June–October for easiest game viewing)"
+  },
+  "heroImage": "/images/photos/ngorongoro-hero.jpg",
+  "cardImage": "/images/photos/ngorongoro-card.jpg",
+  "imageAlt": "View from the rim overlooking the vast Ngorongoro Crater floor",
+  "featured": true,
+  "order": 2
+}

@@ -1,0 +1,25 @@
+{
+  "path": "/destinations/[slug]",
+  "title": "Destination Detail",
+  "sections": [
+    {
+      "code": "destinationDetail",
+      "ref": {
+        "collectionId": "destinations",
+        "itemId": "lake-manyara"
+      },
+      "id": "sec_948c9d6bf0"
+    },
+    {
+      "code": "cta",
+      "title": "Visit this destination",
+      "links": [
+        {
+          "label": "Plan your trip",
+          "href": "/contact"
+        }
+      ],
+      "id": "sec_58ac50f130"
+    }
+  ]
+}

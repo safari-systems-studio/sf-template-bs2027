@@ -1,32 +1,29 @@
-# AGENTS.md — bs2027 template (Astro)
+# AGENTS.md — sf-template-bs2027 工作原则（固定前缀）
 
-> 独立仓；唯一模板实现。主程序只按 manifest 契约调用，不 import 本仓源码。
+> 本段为最高原则，不写技术细节。本文件按 `../sf/AGENTS.md.sample` 唯一模板生成，只填写路由槽位；技术细节一律索引到 `README.md`，不写进本文件。
+> 事实以代码、测试、`package.json`、`template.manifest.json` 为准。
 
-## 契约（唯一事实源）
+## 三个基点
 
-`template.manifest.json`：`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: RenderData@2` / `previewEndpoint: http://localhost:8789`。版本漂移即拒绝调用；改契约字段须主程序同步。
+1. **终态定方向**：一切改动向 `README.md`「终态与边界」推进，不倒退、不分叉。
+2. **真源锁定**：数据、算法、模块、概念、文档各有唯一真源，不重复、不倒置、不留平行实现；技术规则由门禁强制，不靠自觉。
+3. **路由与门禁定执行**：按 `README.md` 读取真源并执行验证；任何进度、任何对话都能据此对齐。
 
-依赖 `@safari-systems-studio/template-engine@^4.0.0`（GitHub Packages 私有包，编译产物）。
+## 不可协商的工作原则
 
-## 数据
+- 只做根治，不做止血式补丁；同类问题第二次出现即抽象共用实现，宁可删掉平行文件也不层层加覆盖。
+- 每一步接近终态：能删不改、能改不增；不保留旧 id、兼容字段、旧目录层或宿主侧适配壳。
+- 先读契约与测试，再读实现；命中包只读该包 `src` 与测试，一次一个切片。
+- 三处验证：局部 typecheck/test → `pnpm typecheck && pnpm test` → 宿主主仓 `pnpm verify`（含按 manifest 调用本模板真实构建）；UI 行为变化做浏览器 smoke。
+- 不确定就当场问，不猜、不奉承；不可逆操作（删除 / 清空 / 覆盖）必须先警告并确认。
 
-- `astro/src/data/site/*.json`：模板兜底 SiteData，只读，永不被编辑写入。
-- `astro/src/data/fixtures/collections/*.json`：模板兜底集合（dev 投影到达前）与契约测试共用，与引擎仓测试夹具字节一致。
-- `virtual:sf-render-data`：模板取数据的唯一入口。dev = fragments + workspace 投影；build = 外部 `--render` 注入。
-- 用户 override / collections 存 Supabase `posts`，由 workspace 从本地 bus 经 `POST /__site` 投影 `{ override?, collections? }`，不写 fragments。
+## 人类独占
 
-## 接口
+部署、发包、推送、数据库写、删/覆盖文件、装依赖、改本文件（`AGENTS.md`）、改主仓 `AGENTS.md` 与 `AGENTS.md.sample`、改契约版本（`contractVersion` / `input` / `template.manifest.json`）。
 
-- `pnpm dev`：`pnpm site:build && PREVIEW=true astro dev --root astro --host localhost --port 8789`（监听 `localhost:8789`），带 `GET /__site`（只读兜底）/ `POST /__site`（校验 `{ override?, collections? }` 后存内存、触发 reload）。
-- `pnpm build --render <render-data.json> --out <dir>`：唯一 build 入参；`--site` 已拒绝；输出零编辑痕迹的 dist。
-- `EditorBridge.astro`：postMessage `ready` / `field-select` / `field-hover` / `set-field` / `set-value` / `resolve-media`；`data-field` 格式 `<pageId>.<section.id>.<property>` 或数组项 `<pageId>.<section.id>.<itemId>.<FieldId>`。
+## 路由（只填位置，不复制技术正文）
 
-## 边界
-
-- 不依赖 bus、不直连 Supabase（模板 dev 只读本地 fixtures）；不认识主仓源码。
-- 404 为固定路由不参与编辑；grid 统一走 `CollectionGrid.astro` + `GRID_CONFIG` 按实际 collectionId 映射。
-- 人类独占：改本文件、改契约版本、装依赖。
-
-## 验证
-
-`pnpm typecheck && pnpm test`（`test` 内含 `pnpm site:build`）；build 冒烟用 `/tmp/render-data.json`。
+| 需要 | 读 |
+|---|---|
+| 真源总索引 / 终态 / 技术事实 / 消费方式 | `README.md`（本仓唯一文档真源） |
+| 已锁定决策与进度 | `../sf/_doc/DECISIONS.md`（D19–D24）与 `../sf/_doc/ENDSTATE.md` 二.3 |

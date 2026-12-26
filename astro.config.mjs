@@ -3,21 +3,24 @@ import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { resolveSiteData, siteOverrideSchema, collectionSchema, projectRenderData } from "@safari-systems-studio/template-engine";
-import { CONTRACT_VERSION, readCollectionFixtures, readJson, readSiteFragments } from "../scripts/fixtures.mjs";
+import { readFixtures } from "@safari-systems-studio/template-engine/fixtures";
+import { readFileSync } from "node:fs";
+
+const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
+const MIME = { ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".txt": "text/plain" };
 
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
-const dataDir = fileURLToPath(new URL("./src/data/", import.meta.url));
-const fragmentDir = path.join(dataDir, "site");
+const fixtureDir = fileURLToPath(new URL("./fixtures/", import.meta.url));
 /** 模板兜底集合（只读 fixtures）：workspace 投影到达前供 dev 预览，模板仓不直连 Supabase */
 async function loadCollections() {
-  return readCollectionFixtures(path.join(dataDir, "fixtures/collections"));
+  return readFixtures(fixtureDir).collections;
 }
 const VIRTUAL_ID = "\0virtual:sf-render-data";
 
 /** 模板兜底 SiteData：fragments 只读，workspace 永不写入 */
 function readSite() {
-  return readSiteFragments(fragmentDir);
+  return readFixtures(fixtureDir).site;
 }
 
 /** 用户稀疏 override 与集合数据（内存态，仅 dev 预览；由 workspace 从 bus 投影，不落盘到 fragments） */
@@ -26,7 +29,11 @@ let currentCollections = null;
 
 async function readRenderData() {
   const file = process.env.SF_RENDER_DATA_FILE;
-  if (file) return readJson(file); // 发布构建：builder 注入完整 RenderData
+  if (file) {
+    const data = readJson(file);
+    if (data?.contractVersion !== '2.0') throw new Error('template build expects projected RenderData@2');
+    return data;
+  }
   if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses Supabase collections');
   // 边界校验一次（resolveSiteData 内 Zod），之后纯投影给模板，模板零解析
   return projectRenderData(
@@ -62,6 +69,15 @@ function siteDataPlugin() {
       return `export default ${JSON.stringify(data)};`;
     },
     configureServer(server) {
+      // flat fixtures 中的静态资源按逻辑 URL 提供，dev 与发布同源
+      server.middlewares.use((req, res, next) => {
+        const url = (req.url || "").split("?")[0];
+        const file = readFixtures(fixtureDir).assets[url];
+        if (!file) return next();
+        const ext = url.slice(url.lastIndexOf("."));
+        res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
+        res.end(readFileSync(file));
+      });
       // 开发期仅注入宿主提供的预览桥接脚本；模板组件与发布构建零感知
       if (preview) {
         const host = process.env.SF_WORKSPACE_URL || "http://127.0.0.1:5184";
@@ -88,7 +104,7 @@ function siteDataPlugin() {
           next();
         });
       }
-      server.watcher.add([fragmentDir]);
+      server.watcher.add([fixtureDir]);
       server.watcher.on("change", (file) => {
         if (file.startsWith(fragmentDir)) {
           server.ws.send({ type: "full-reload" });
@@ -98,8 +114,8 @@ function siteDataPlugin() {
       server.middlewares.use("/__capabilities", (_req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "*");
         res.setHeader("Content-Type", "application/json");
-        const manifest = readJson(new URL("../template.manifest.json", import.meta.url));
-        res.end(JSON.stringify(manifest.capabilities ?? { fields: [], bindable: [] }));
+        const manifest = readJson(new URL("./template.manifest.json", import.meta.url));
+        res.end(JSON.stringify(manifest.capabilities ?? { bindable: [] }));
       });
 
       server.middlewares.use("/__site", (req, res) => {

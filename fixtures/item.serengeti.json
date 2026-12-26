@@ -1,0 +1,45 @@
+{
+  "code": "serengeti",
+  "name": {
+    "en": "Serengeti National Park"
+  },
+  "type": 0,
+  "status": 1,
+  "note": "",
+  "lat": 0,
+  "lng": 0,
+  "description": "Serengeti National Park is Tanzania's oldest and most iconic national park, a UNESCO World Heritage Site spanning nearly 15,000 square kilometres. The name comes from the Maasai word \"siringet,\" meaning endless plains — and once you stand on its golden savannah, you understand why. This is where the Great Migration unfolds, with over two million wildebeest, zebra, and gazelle thundering across the Mara River in one of nature's most dramatic spectacles. From the vast southern plains to the wooded northern hills, the Serengeti offers year-round wildlife viewing of extraordinary density: lion prides, solitary leopards, cheetah sprints, elephant herds, and over 500 bird species. A Balbina Safari here means private concessions, expert guides who read the bush like a book, and a front-row seat to Africa's greatest wildlife theater.\n",
+  "contactCode": "",
+  "priceTiers": [],
+  "tagline": {
+    "en": "Endless plains, timeless rhythms"
+  },
+  "location": {
+    "en": "Northern Tanzania"
+  },
+  "highlights": [
+    {
+      "en": "The Great Migration (river crossings July–October)"
+    },
+    {
+      "en": "Big Five in abundance — lion, leopard, elephant, buffalo, rhino"
+    },
+    {
+      "en": "Golden savannah as far as the eye can see"
+    },
+    {
+      "en": "Over 500 bird species"
+    },
+    {
+      "en": "Private concessions for exclusive game drives"
+    }
+  ],
+  "bestSeason": {
+    "en": "June to October (dry season, migration river crossings)"
+  },
+  "heroImage": "/images/photos/serengeti-hero.jpg",
+  "cardImage": "/images/photos/serengeti-card.jpg",
+  "imageAlt": "Vast Serengeti plains with acacia trees at golden hour",
+  "featured": true,
+  "order": 1
+}
