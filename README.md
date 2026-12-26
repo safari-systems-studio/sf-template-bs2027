@@ -9,7 +9,7 @@ SafariFlow 第一个可替换 Astro 模板实现。**仓根即标准 Astro 项�
 
 模板是呈现契约，数据是租户资产：换模板不改变数据归属，本仓不塑造数据契约。
 
-- **职责**：标准 Astro 项目 + `virtual:sf-site` 与 `virtual:sf-collections` 唯一数据入口；13 个 section 组件扁平解构 `SectionProps`、直接渲染、不做 `undefined` 兜底；`data-field` 用对象稳定 id 与字段名，禁止下标；呈现文案（`xxxTitle` / `emptyState` / `ctaLabel` / `fallback`）归模板常量。
+- **职责**：标准 Astro 项目 + `virtual:sf-site` 与 `virtual:sf-collections` 唯一数据入口；13 个 section 组件直接解构 `Section`、直接渲染、不做 `undefined` 兜底；`data-field` 用层级相对段（`<body data-field={pageId}>` → `<section data-field={section.id}>` → 相对字段与稳定项 id），禁止下标与绝对路径前缀；呈现文案（`xxxTitle` / `emptyState` / `ctaLabel` / `fallback`）归模板常量。
 - **禁区**：不引入编辑桥接、运行时 `PREVIEW` 判断、业务字段 schema、Zod 校验、i18n 回退链、bus / Supabase 直连；不重建 `astro/` 嵌套、宿主侧构建适配层或 `data-field` 重复剥离（均归 `../sf/apps/builder/src/index.mjs`）。
 - **演进**：按引擎契约与 manifest 能力声明扩展页面/视觉；新字段先进 `sf-template-engine`，不在模板另立平行契约。
 
@@ -55,12 +55,12 @@ export const getStaticPaths = () => buildStaticPaths(site, collections);
 
 `src/sections/index.ts` 是「13 个 `code` → 组件」的唯一真源（`satisfies Record<Section['code'], unknown>`）。所有 pattern 组件（sections + layouts）机制统一：**只消费 props，不 import 虚拟模块、不硬编码 `data-field` 前缀**；`src/PageLayout.astro` 是唯一接线层，读 `virtual:sf-site` 并把 `Site` 直接作为 props 注入 layouts，用 `resolvePageProps` 算 SEO 与按当前页路径算 canonical / og:url。`{year}` / `{brandName}` 由宿主投影解析，模板不手写占位符替换。
 
-Section 组件直接解构 `SectionProps`：
+Section 组件直接解构 `Section`：
 
 ```astro
-const { pageId, id, eyebrow, title, body, links, video } = Astro.props as SectionProps;
+const { id, eyebrow, title, body, links, video } = Astro.props as Section;
 ---
-<h1 data-field={`${pageId}.${id}.title`}>{title}</h1>
+<section data-field={id}><h1 data-field="title">{title}</h1></section>
 ```
 
 缺值直接报错暴露；detail 三类用 `PackageDetailProps` / `DestinationDetailProps` / `BlogDetailProps`。build 期宿主注入 `SF_RENDER_DATA_FILE`；dev 期 `PREVIEW=true`，由 workspace 投影驱动 `__site` 与 `__capabilities`（后者仅声明 `bindable`，可消费字段唯一真源为引擎 `deriveFields`）。

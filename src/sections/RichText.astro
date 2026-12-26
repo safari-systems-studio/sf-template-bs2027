@@ -1,13 +1,13 @@
 ---
-import type { SectionProps } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/template-engine';
 
-const { pageId, id, eyebrow, title, body } = Astro.props as SectionProps;
+const { id, eyebrow, title, body } = Astro.props as Section;
 ---
 
-<section class="py-16 lg:py-24 bg-white">
+<section data-field={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad max-w-3xl">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${pageId}.${id}.eyebrow`}>{eyebrow}</p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" data-field={`${pageId}.${id}.title`}>{title}</h2>
-    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field={`${pageId}.${id}.body`}>{body}</div>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{eyebrow}</p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" data-field="title">{title}</h2>
+    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="body">{body}</div>
   </div>
 </section>

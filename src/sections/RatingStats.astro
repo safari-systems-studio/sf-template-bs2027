@@ -1,13 +1,13 @@
 ---
-import type { SectionProps } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/template-engine';
 
-const { pageId, id, stars, title, body } = Astro.props as SectionProps;
+const { id, stars, title, body } = Astro.props as Section;
 ---
 
-<div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
+<div data-field={id} class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
   <div class="flex items-center gap-2">
-    <span class="text-brand-gold text-sm" data-field={`${pageId}.${id}.stars`}>{'★'.repeat(stars)}</span>
-    <span class="text-brand-dark/70 text-xs" data-field={`${pageId}.${id}.title`}>{title}</span>
+    <span class="text-brand-gold text-sm" data-field="stars">{'★'.repeat(stars)}</span>
+    <span class="text-brand-dark/70 text-xs" data-field="title">{title}</span>
   </div>
-  <div class="text-brand-dark/50 text-xs" data-field={`${pageId}.${id}.body`}>{body}</div>
+  <div class="text-brand-dark/50 text-xs" data-field="body">{body}</div>
 </div>

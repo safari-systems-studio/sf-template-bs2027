@@ -38,6 +38,7 @@ describe('template contract (Astro)', () => {
       const src = readFileSync(file, 'utf8');
       assert.doesNotMatch(src, forbidden, `${file} leaks editor/preview concern`);
       assert.doesNotMatch(src, indexField, `${file} uses numeric index in data-field`);
+      assert.doesNotMatch(src, /\$\{pageId\}/, `${file} uses flat absolute data-field prefix`);
     }
   });
 
@@ -86,6 +87,9 @@ describe('template contract (Astro)', () => {
     const home = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
     assert.match(home, /<video[^>]*src="\/images\/photos\/hero\.mp4"/);
+    assert.match(home, /<body data-field="home"/, 'body anchors page data-field');
+    assert.match(home, /<section data-field="[^"]+"/, 'section anchors its stable id');
+    assert.match(home, /data-field="title"/, 'leaf fields are relative');
     const sections = site.pages.home.sections;
     assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').cards[0].body), 'valueProps cards should render from SiteData');
     assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').stats[0].value), 'stats should render from SiteData');

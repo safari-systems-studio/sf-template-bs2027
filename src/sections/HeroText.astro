@@ -1,11 +1,12 @@
 ---
-import type { SectionProps } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/template-engine';
 import Hero from './Hero.astro';
 
-const props = Astro.props as SectionProps;
+const props = Astro.props as Section;
+const { id } = props;
 ---
 
-<section class="bg-brand-bg">
+<section data-field={id} class="bg-brand-bg">
   <div class="section-pad py-20 lg:py-28">
     <Hero {...props} />
   </div>

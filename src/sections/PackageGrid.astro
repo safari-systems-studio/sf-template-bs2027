@@ -1,13 +1,8 @@
 ---
-import type { SectionProps } from '@safari-systems-studio/template-engine';
-import { itemsOf, resolveCollectionItems } from '@safari-systems-studio/template-engine';
-import collections from 'virtual:sf-collections';
+import type { Section } from '@safari-systems-studio/template-engine';
 import CollectionGrid from './CollectionGrid.astro';
 
-const props = Astro.props as SectionProps;
-const { source } = props;
-const collectionId = source?.collectionId ?? 'packages';
-const shown = resolveCollectionItems(collections, source?.collectionId, source?.itemIds, itemsOf(collections, collectionId));
+const props = Astro.props as Section;
 ---
 
-<CollectionGrid {...props} items={shown} collectionId={collectionId} />
+<CollectionGrid {...props} />

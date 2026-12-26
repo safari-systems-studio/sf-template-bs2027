@@ -7,8 +7,6 @@ interface Props {
   align?: "start" | "center" | "end";
   tone?: "default" | "light";
   class?: string;
-  /** 数据作用域前缀，用于生成标准 data-field（对象稳定 id，无下标） */
-  fieldBase?: string;
 }
 
 const {
@@ -17,7 +15,6 @@ const {
   align = "start",
   tone = "default",
   class: extraClass = "",
-  fieldBase,
 } = Astro.props as Props;
 
 const alignClass = {
@@ -38,7 +35,7 @@ const secondaryClass = tone === "light"
       variant={i === 0 ? "primary" : "secondary"}
       size={size}
       class={i > 0 ? secondaryClass : ""}
-      data-field={fieldBase ? `${fieldBase}.${link.id}.label` : undefined}
+      data-field={link.id ? `links.${link.id}.label` : undefined}
     >
       {link.label}
     </Button>

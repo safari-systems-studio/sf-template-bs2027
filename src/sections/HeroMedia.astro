@@ -1,16 +1,16 @@
 ---
-import type { SectionProps } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/template-engine';
 import Hero from './Hero.astro';
 
-const { pageId, id, video } = Astro.props as SectionProps;
+const { id, video } = Astro.props as Section;
 ---
 
-<section class="bg-brand-bg">
+<section data-field={id} class="bg-brand-bg">
   <div class="section-pad py-20 lg:py-28">
     <div class="grid gap-12 items-center lg:grid-cols-[5fr_4fr]">
       <div class="overflow-hidden rounded-card">
         <video
-          data-field={`${pageId}.${id}.video.src`}
+          data-field="video.src"
           src={video.src}
           poster={video.poster}
           autoplay={video.autoplay}

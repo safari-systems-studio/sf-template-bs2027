@@ -1,7 +1,9 @@
 ---
-import type { BlogDetailProps } from '@safari-systems-studio/template-engine';
+import type { DetailSection } from '@safari-systems-studio/template-engine';
+import { resolveRefItem } from './ref-item.ts';
 
-const { item } = Astro.props as BlogDetailProps;
+const { id, ref } = Astro.props as DetailSection;
+const item = resolveRefItem(ref, Astro.params.page?.split('/').pop());
 const data = item.data;
 const eyebrow = data.name;
 const title = data.title;
@@ -13,7 +15,7 @@ const publishedAt = data.publishedAt;
 const tags = data.tags;
 ---
 
-<article class="py-12 lg:py-16 bg-white">
+<article data-field={id} class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
     <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.blogs.name">{eyebrow}</p>
     <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.blogs.title">{title}</h1>

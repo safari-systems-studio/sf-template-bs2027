@@ -1,14 +1,15 @@
 ---
-import type { CollectionItem, SectionProps } from '@safari-systems-studio/template-engine';
+import type { CollectionItem, Section } from '@safari-systems-studio/template-engine';
+import { itemsOf, resolveCollectionItems } from '@safari-systems-studio/template-engine';
+import collections from 'virtual:sf-collections';
 import { GRID_CONFIG } from './grid-config.ts';
 import SectionHeader from '../primitives/SectionHeader.astro';
 
-type Props = SectionProps & {
-  items: CollectionItem[];
-  collectionId: string;
-};
-const { pageId, id, eyebrow, title, subtitle, links, items, collectionId } = Astro.props as Props;
+const { id, code, eyebrow, title, subtitle, links, source } = Astro.props as Section;
 const link = links[0];
+const DEFAULT_COLLECTION: Record<string, string> = { destinationGrid: 'destinations', packageGrid: 'packages', blogGrid: 'blogs' };
+const collectionId = source?.collectionId ?? DEFAULT_COLLECTION[code] ?? 'destinations';
+const shown = resolveCollectionItems(collections, source?.collectionId, source?.itemIds, itemsOf(collections, collectionId));
 const CTA_LABEL = 'View Details';
 const EMPTY_STATE = 'No items found.';
 
@@ -19,22 +20,19 @@ const config = GRID_CONFIG[collectionId] ?? {
 const text = (item: CollectionItem, field?: string) => field ? String(item.data[field] ?? '') : '';
 ---
 
-<section class="py-16 lg:py-24 bg-brand-bg">
+<section data-field={id} class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
       label={eyebrow}
       title={title}
       description={subtitle}
-      eyebrowField={`${pageId}.${id}.eyebrow`}
-      titleField={`${pageId}.${id}.title`}
-      descriptionField={`${pageId}.${id}.subtitle`}
       linkHref={link.href}
       linkLabel={link.label}
-      linkField={`${pageId}.${id}.${link.id}.label`}
+      linkId={link.id}
     />
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
-      {items.map((item) => (
+      {shown.map((item) => (
         <a
           href={config.hrefPrefix ? `${config.hrefPrefix}/${item.slug}` : '#'}
           class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
@@ -84,7 +82,7 @@ const text = (item: CollectionItem, field?: string) => field ? String(item.data[
       ))}
     </div>
 
-    {items.length === 0 && (
+    {shown.length === 0 && (
       <div class="text-center py-12"><p class="text-brand-gray/60">{EMPTY_STATE}</p></div>
     )}
   </div>

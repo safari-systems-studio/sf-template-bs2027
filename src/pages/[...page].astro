@@ -9,5 +9,5 @@ import { sections } from '../sections/index.ts';
 export const getStaticPaths = () => buildStaticPaths(site, collections);
 ---
 <PageLayout {...Astro.props}>
-  <SitePage site={site} sections={sections} {...Astro.props} />
+  <SitePage site={site} sections={sections} pageId={Astro.props.pageId} />
 </PageLayout>
