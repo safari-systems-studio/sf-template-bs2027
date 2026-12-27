@@ -15,7 +15,7 @@ const season = text(bestSeason, locale);
 const items = (highlights ?? []) as unknown[];
 ---
 
-<article data-field={id} class="py-12 lg:py-16 bg-white">
+<article data-section={id} class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
     <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.destinations.location">{eyebrow}</p>
     <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.destinations.name">{title}</h1>

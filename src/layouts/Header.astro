@@ -3,9 +3,11 @@ import type { SiteData } from "@safari-systems-studio/template-engine";
 import Button from "../primitives/Button.astro";
 import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
+import { layoutFieldPrefix } from "../lib/field.ts";
 
 const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
-const header = layout.header;
+const header = layout.header[0];
+const prefix = layoutFieldPrefix('header', header.id);
 const brandName = globals.brandName;
 const links = header.links ?? [];
 const menuLabel = header.title;
@@ -25,12 +27,12 @@ const cta = links[links.length - 1];
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item) => (
-        <a href={hrefOf(item.href, locale)} data-field={`layout.header.${item.id}.label`} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        <a href={hrefOf(item.href, locale)} data-field={`${prefix}.links.${item.id}.label`} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
           <span>{text(item.label, locale)}</span>
         </a>
       ))}
       {cta && (
-        <Button href={hrefOf(cta.href, locale)} variant="gold" size="sm" data-field={`layout.header.${cta.id}.label`}><span>{text(cta.label, locale)}</span></Button>
+        <Button href={hrefOf(cta.href, locale)} variant="gold" size="sm" data-field={`${prefix}.links.${cta.id}.label`}><span>{text(cta.label, locale)}</span></Button>
       )}
     </nav>
 

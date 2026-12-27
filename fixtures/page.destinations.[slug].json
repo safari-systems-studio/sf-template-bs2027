@@ -1,17 +1,27 @@
 [
   {
     "code": "destination",
-    "id": "sec_948c9d6bf0"
+    "id": "sec_948c9d6bf0",
+    "blocks": [
+      {
+        "id": "sec_948c9d6bf0-b0"
+      }
+    ]
   },
   {
     "code": "cta",
-    "title": "Visit this destination",
-    "links": [
+    "id": "sec_58ac50f130",
+    "blocks": [
       {
-        "label": "Plan your trip",
-        "href": "/contact"
+        "id": "sec_58ac50f130-b0",
+        "title": "Visit this destination",
+        "links": [
+          {
+            "label": "Plan your trip",
+            "href": "/contact"
+          }
+        ]
       }
-    ],
-    "id": "sec_58ac50f130"
+    ]
   }
 ]

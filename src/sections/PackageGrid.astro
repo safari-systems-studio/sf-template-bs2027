@@ -2,7 +2,7 @@
 import type { Section } from '@safari-systems-studio/template-engine';
 import CollectionGrid from './CollectionGrid.astro';
 
-const props = Astro.props as Section;
+const props = Astro.props as Section & { pageId: string };
 ---
 
 <CollectionGrid {...props} />

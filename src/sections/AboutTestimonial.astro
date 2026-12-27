@@ -1,17 +1,21 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
 import Button from '../primitives/Button.astro';
+import { blockFieldPrefix } from '../lib/field.ts';
 import { text } from '../lib/text.ts';
 import { hrefOf } from '../lib/href.ts';
 
-const { id, eyebrow, title, stats, links, locale } = Astro.props as Section & { locale: string };
+const { id, pageId, blocks, locale } = Astro.props as Section & { locale: string; pageId: string };
+const block = blocks[0];
+const prefix = blockFieldPrefix(pageId, id, block.id);
+const { eyebrow, title, stats, links } = block;
 const cta = links?.[0];
 ---
 
-<section data-field={id} class="py-16 lg:py-24 bg-white">
+<section data-section={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{text(eyebrow, locale)}</p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" data-field="title">
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${prefix}.eyebrow`}>{text(eyebrow, locale)}</p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" data-field={`${prefix}.title`}>
       {text(title, locale)}
     </h2>
 
@@ -20,16 +24,16 @@ const cta = links?.[0];
       {(stats ?? []).map((s) => (
         <div>
           <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2"
-            data-field={`${s.id}.value`}>{text(s.value, locale)}</p>
+            data-field={`${prefix}.stats.${s.id}.value`}>{text(s.value, locale)}</p>
           <p class="text-brand-gray/60 text-sm tracking-wider uppercase"
-            data-field={`${s.id}.label`}>{text(s.label, locale)}</p>
+            data-field={`${prefix}.stats.${s.id}.label`}>{text(s.label, locale)}</p>
         </div>
       ))}
     </div>
 
     {cta && (
       <div class="mt-12">
-        <Button href={hrefOf(cta.href, locale)} variant="secondary" size="md" data-field={`${cta.id}.label`}>{text(cta.label, locale)}</Button>
+        <Button href={hrefOf(cta.href, locale)} variant="secondary" size="md" data-field={`${prefix}.links.${cta.id}.label`}>{text(cta.label, locale)}</Button>
       </div>
     )}
   </div>

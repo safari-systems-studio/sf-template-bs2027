@@ -3,13 +3,13 @@
 SafariFlow 第一个可替换 Astro 模板实现。**仓根即标准 Astro 项目根**：给定 `SiteData` 与扁平 catalog 行（`Detail[]`，`input: Site@2`）输出静态 HTML；宿主固定按引擎契约调用（`pnpm exec astro build`、dist `static`、`data-field`、预览端点 `/__site`），不 import 本仓源码、不读模板清单。本文件是本仓唯一文档真源（工作原则见 `AGENTS.md`；产品终态与已锁定决策见 `../sf/_doc/ENDSTATE.md`、`../sf/_doc/DECISIONS.md`）。
 
 - 契约：`id` 为 GitHub repo 名、`name` / `version` 见本仓 `package.json`；`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: Site@2` 由引擎常量唯一提供，构建命令固定 `pnpm exec astro build`
-- 依赖：`@safari-systems-studio/template-engine@^10.0.0`（类型、投影、页面机器与 `fieldId` 的唯一真源）
+- 依赖：`@safari-systems-studio/template-engine@^11.0.0`（类型、投影、页面机器与 `fieldId` 的唯一真源）
 
 ## 终态与边界
 
 模板是呈现契约，数据是租户资产：换模板不改变数据归属，本仓不塑造数据契约。
 
-- **职责**：标准 Astro 项目 + `virtual:sf-site` / `virtual:sf-catalog` 唯一数据入口；13 个 section 与 layout 四区域直接以 `Section` / `SiteData` 为 props、直接渲染、不做 `undefined` 兜底；呈现文案（`xxxTitle` / `emptyState` / `ctaLabel` / `fallback`）归模板常量。
+- **职责**：标准 Astro 项目 + `virtual:sf-site` / `virtual:sf-catalog` 唯一数据入口；13 个 section 与 layout 四区域以 `blocks: Block[]`（`[0]` 主体、`[1..]` 子块）为唯一内容结构、直接渲染、不做 `undefined` 兜底；呈现文案（`xxxTitle` / `emptyState` / `ctaLabel` / `fallback`）归模板常量。
 - **禁区**：不引入编辑桥接、运行时 `PREVIEW` 判断、业务字段 schema、Zod 校验、i18n 回退链、bus / Supabase 直连；不重建 `astro/` 嵌套、宿主侧构建适配层或 `data-field` 重复剥离（归 `../sf/apps/builder/src/index.mjs`）。
 - **演进**：按引擎契约扩展页面/视觉；模板能力由 `fixtures/` 与引擎 `deriveFields` 推导，不设 `manifest` / `capabilities`；新字段先进 `sf-template-engine`，不在模板另立平行契约或 `*Props` 类型。
 
@@ -24,7 +24,7 @@ src/PageLayout.astro      # 唯一接线层：站点级 HTML 外壳 + <head> + �
 src/layouts/              # TopBar / Header / Footer（纯 props + locale）
 src/sections/             # 13 个 section + index.ts barrel + grid-config.ts（展示字段映射）
 src/primitives/           # Button / ButtonGroup / SectionHeader（primitive）
-src/lib/                  # text.ts（localizedText 取值）+ hrefOf.ts（站内链接语言前置）
+src/lib/                  # text.ts（localizedText 取值）+ href.ts（站内链接语言前置）+ field.ts（data-field 全路径前缀）
 src/icons/                # 唯一 SVG 图标字典（iconOf / icons）
 src/env.d.ts              # virtual:sf-site / virtual:sf-catalog 声明为 SiteData / Detail[]
 src/styles/global.css、tailwind.config.mjs  # 全局样式与 token 映射（读 fixtures/site.tokens.json）
@@ -54,19 +54,20 @@ export const getStaticPaths = () => buildStaticPaths(site, catalog);
 </PageLayout>
 ```
 
-- `src/sections/index.ts` 是「13 个 `code` → 组件」的唯一真源（`satisfies Record<Section['code'], unknown>`）；`SitePage` 对普通 section 只传 `{...section, locale}`，对 detail section 注入 `{...section, detail, locale}`。
+- `src/sections/index.ts` 是「13 个 `code` → 组件」的唯一真源（`satisfies Record<Section['code'], unknown>`）；`SitePage` 对普通 section 传 `{...section, locale, pageId}`，对 detail section 注入 `{...section, detail, locale, pageId}`。
 - `src/PageLayout.astro` 只按当前 `locale` 取 `site.globals` + `Astro.url.pathname` 渲染站点级 `<head>`（无单页 SEO 覆盖），并把 `SiteData` 与 `locale` 注入 layouts。模板渲染点按当前语言调用 `text(value, locale)`（`localizedText` 薄封装），站内链接走 `hrefOf(href, locale)` 前缀化。
-- Section 直接解构 `Section`；detail section 的 `code` 与 catalog 行 `kind` 同名（如 `destination` / `package` / `blog`），组件以 `Section & { detail?: Detail; locale: string }` 直接解构 catalog 字段；grid 显示项次序由 `itemIds` 按行 `id` 大小写不敏感驱动；缺值直接报错暴露。
+- Section 与 layout 四区域统一遍历 `blocks: Block[]`（`blocks[0]` 主体、`blocks[1..]` 子内容），无 `cards`；`data-field` 与引擎 `FieldDef.id` 一一对应（全路径 `...blocks.<blockId>.<prop>`），容器锚点用 `data-page` / `data-section`；`globals.*` / `item.*` 为只读展示锚点。detail section 的 `code` 与 catalog 行 `kind` 同名，组件以 `Section & { detail?: Detail; locale: string; pageId: string }` 直接解构 catalog 字段；grid 显示项次序由 `itemIds` 按行 `id` 大小写不敏感驱动；缺值直接报错暴露。
 
 ```astro
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
-const { id, eyebrow, title, body, links, video } = Astro.props as Section;
+const { id, pageId, blocks, locale } = Astro.props as Section & { pageId: string; locale: string };
+const block = blocks[0];
 ---
-<section data-field={id}><h1 data-field="title">{title}</h1></section>
+<section data-section={id}><h1 data-field={`${pageId}.${id}.blocks.${block.id}.title`}>{text(block.title, locale)}</h1></section>
 ```
 
-- **`data-field` 层级相对**：`<body data-field={pageId}>`（`pageId` 即路由路径）→ `<section data-field={section.id}>`（稳定哈希 id，非 `code`、非下标）→ 相对字段 / 稳定项 id；`globals.*` / `layout.*` / `item.*` 为根路径。workspace 沿 DOM 祖先拼接，结果与引擎 `deriveFields` 的 `FieldDef.id` 一一对应。
+- **`data-field` 全路径**：直接等于引擎 `deriveFields` 的 `FieldDef.id`（`<pageId>.<sectionId>.blocks.<blockId>.<prop...>` / `layout.<part>.blocks.<blockId>.<prop...>`），不用数字下标；`<body data-page={pageId}>` 与 `<section data-section={section.id}>` 只作容器锚点。
 - dev 期 `PREVIEW=true`，由 workspace 投影驱动 `__site`（载荷 `{ site?, catalog? }`，`site` 为完整 `SiteData`，整体替换，无兜底合并）；可消费字段唯一真源为引擎 `deriveFields`。
 
 ## 构建与验证

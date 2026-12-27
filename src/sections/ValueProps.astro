@@ -1,29 +1,37 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
 import SectionHeader from '../primitives/SectionHeader.astro';
+import { blockFieldPrefix } from '../lib/field.ts';
 import { iconOf } from '../icons/index.ts';
 import { text } from '../lib/text.ts';
 
-const { id, eyebrow, title, cards, locale } = Astro.props as Section & { locale: string };
+const { id, pageId, blocks, locale } = Astro.props as Section & { locale: string; pageId: string };
+const main = blocks[0];
+const prefix = blockFieldPrefix(pageId, id, main.id);
+const children = blocks.slice(1);
 ---
 
-<section data-field={id} class="py-16 lg:py-24 bg-white">
+<section data-section={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad">
     <SectionHeader
-      label={text(eyebrow, locale)}
-      title={text(title, locale)}
+      prefix={prefix}
+      label={text(main.eyebrow, locale)}
+      title={text(main.title, locale)}
     />
     <div class="grid gap-8 md:grid-cols-3 mt-12">
-      {(cards ?? []).map((card) => (
-        <div class="text-center px-4">
-          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center"
-            data-field={`${card.id}.image`} set:html={iconOf(String(card.image ?? ''))} />
-          <h3 class="font-serif text-xl text-brand-dark mb-3"
-            data-field={`${card.id}.title`}>{text(card.title, locale)}</h3>
-          <p class="text-brand-gray/80 text-sm leading-relaxed"
-            data-field={`${card.id}.body`}>{text(card.body, locale)}</p>
-        </div>
-      ))}
+      {children.map((card) => {
+        const childPrefix = blockFieldPrefix(pageId, id, card.id);
+        return (
+          <div class="text-center px-4">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center"
+              data-field={`${childPrefix}.image`} set:html={iconOf(String(card.image ?? ''))} />
+            <h3 class="font-serif text-xl text-brand-dark mb-3"
+              data-field={`${childPrefix}.title`}>{text(card.title, locale)}</h3>
+            <p class="text-brand-gray/80 text-sm leading-relaxed"
+              data-field={`${childPrefix}.body`}>{text(card.body, locale)}</p>
+          </div>
+        );
+      })}
     </div>
   </div>
 </section>

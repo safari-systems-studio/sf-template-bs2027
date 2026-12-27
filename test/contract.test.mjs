@@ -42,7 +42,7 @@ describe('template contract (Astro)', () => {
       const src = readFileSync(file, 'utf8');
       assert.doesNotMatch(src, forbidden, `${file} leaks editor/preview concern`);
       assert.doesNotMatch(src, indexField, `${file} uses numeric index in data-field`);
-      assert.doesNotMatch(src, /\$\{pageId\}/, `${file} uses flat absolute data-field prefix`);
+      assert.doesNotMatch(src, /data-field="(title|body|eyebrow|stars)"/, `${file} uses relative data-field instead of FieldDef.id`);
     }
   });
 
@@ -95,12 +95,12 @@ describe('template contract (Astro)', () => {
     const home = readFileSync(path.join(out, 'en/index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
     assert.match(home, /<video[^>]*src="\/images\/photos\/hero\.mp4"/);
-    assert.match(home, /<body data-field="\/"/, 'body anchors route path data-field');
-    assert.match(home, /<section data-field="[^"]+"/, 'section anchors its stable id');
-    assert.match(home, /data-field="title"/, 'leaf fields are relative');
+    assert.match(home, /<body data-page="\/"/, 'body anchors page via data-page');
+    assert.match(home, /<section data-section="[^"]+"/, 'section anchors its stable id');
+    assert.match(home, /data-field="\/\.[^"]+\.blocks\.[^"]+\.title"/, 'leaf data-field equals FieldDef.id');
     const sections = site.pages['/'];
-    assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').cards[0].body), 'valueProps cards should render from SiteData');
-    assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').stats[0].value), 'stats should render from SiteData');
+    assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').blocks[1].body), 'valueProps child blocks should render from SiteData');
+    assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').blocks[0].stats[0].value), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
     assert.match(home, /<html lang="en">/);

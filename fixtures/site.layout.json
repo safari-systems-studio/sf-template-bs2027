@@ -1,265 +1,275 @@
 {
-  "topbar": {
-    "body": {
-      "en": "Talk to us on WhatsApp",
-      "zh": "通过 WhatsApp 联系我们",
-      "sw": "Wasiliana nasi kwa WhatsApp"
+  "topbar": [
+    {
+      "id": "topbar-b0",
+      "body": {
+        "en": "Talk to us on WhatsApp",
+        "zh": "通过 WhatsApp 联系我们",
+        "sw": "Wasiliana nasi kwa WhatsApp"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "WhatsApp",
+            "zh": "WhatsApp",
+            "sw": "WhatsApp"
+          },
+          "href": "https://wa.me/255653486509",
+          "external": true,
+          "id": "ann-link-https-wa-me-255653486509"
+        },
+        {
+          "label": {
+            "en": "About",
+            "zh": "关于我们",
+            "sw": "Kuhusu"
+          },
+          "href": "/about",
+          "id": "ann-link-about"
+        },
+        {
+          "label": {
+            "en": "Contact",
+            "zh": "联系我们",
+            "sw": "Wasiliana"
+          },
+          "href": "/contact",
+          "id": "ann-link-contact"
+        }
+      ]
+    }
+  ],
+  "header": [
+    {
+      "id": "header-b0",
+      "title": {
+        "en": "Toggle menu",
+        "zh": "切换菜单",
+        "sw": "Fungua menyu"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Destinations",
+            "zh": "目的地",
+            "sw": "Marudio"
+          },
+          "href": "/destinations",
+          "id": "nav-destinations"
+        },
+        {
+          "label": {
+            "en": "Packages",
+            "zh": "线路套餐",
+            "sw": "Vifurushi"
+          },
+          "href": "/packages",
+          "id": "nav-packages"
+        },
+        {
+          "label": {
+            "en": "About",
+            "zh": "关于我们",
+            "sw": "Kuhusu"
+          },
+          "href": "/about",
+          "id": "nav-about"
+        },
+        {
+          "label": {
+            "en": "Contact",
+            "zh": "联系我们",
+            "sw": "Wasiliana"
+          },
+          "href": "/contact",
+          "id": "nav-contact"
+        },
+        {
+          "label": {
+            "en": "Plan Your Safari",
+            "zh": "规划你的游猎",
+            "sw": "Panga Safari Yako"
+          },
+          "href": "/contact",
+          "id": "cta-plan"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "id": "footer-b0",
+      "body": {
+        "en": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa.",
+        "zh": "巴比游猎是一家由坦桑尼亚人经营、总部位于东非游猎之都阿鲁沙的旅行运营商。",
+        "sw": "Balbina Safari ni kampuni ya utalii inayomilikiwa na Watanzania yenye makao yake Arusha, mji mkuu wa safari Afrika Mashariki."
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Facebook",
+            "zh": "Facebook",
+            "sw": "Facebook"
+          },
+          "href": "https://web.facebook.com/balbinasafarilimited",
+          "external": true,
+          "id": "social-https-web-facebook-com-balbinasafarilimited"
+        },
+        {
+          "label": {
+            "en": "Instagram",
+            "zh": "Instagram",
+            "sw": "Instagram"
+          },
+          "href": "https://www.instagram.com/balbinasafariltd/",
+          "external": true,
+          "id": "social-https-www-instagram-com-balbinasafariltd"
+        },
+        {
+          "label": {
+            "en": "YouTube",
+            "zh": "YouTube",
+            "sw": "YouTube"
+          },
+          "href": "https://www.youtube.com/channel/UCPgI_4YYOrl7e1y1Or1A_ow",
+          "external": true,
+          "id": "social-https-www-youtube-com-channel-ucpgi-4yyorl7e1y1or1a-ow"
+        }
+      ]
     },
-    "links": [
-      {
-        "label": {
-          "en": "WhatsApp",
-          "zh": "WhatsApp",
-          "sw": "WhatsApp"
-        },
-        "href": "https://wa.me/255653486509",
-        "external": true,
-        "id": "ann-link-https-wa-me-255653486509"
+    {
+      "id": "footer-b1",
+      "title": {
+        "en": "Explore",
+        "zh": "探索",
+        "sw": "Chunguza"
       },
-      {
-        "label": {
-          "en": "About",
-          "zh": "关于我们",
-          "sw": "Kuhusu"
+      "links": [
+        {
+          "label": {
+            "en": "Destinations",
+            "zh": "目的地",
+            "sw": "Marudio"
+          },
+          "href": "/destinations",
+          "id": "link-col-explore-destinations"
         },
-        "href": "/about",
-        "id": "ann-link-about"
-      },
-      {
-        "label": {
-          "en": "Contact",
-          "zh": "联系我们",
-          "sw": "Wasiliana"
+        {
+          "label": {
+            "en": "Packages",
+            "zh": "线路套餐",
+            "sw": "Vifurushi"
+          },
+          "href": "/packages",
+          "id": "link-col-explore-packages"
         },
-        "href": "/contact",
-        "id": "ann-link-contact"
-      }
-    ]
-  },
-  "header": {
-    "title": {
-      "en": "Toggle menu",
-      "zh": "切换菜单",
-      "sw": "Fungua menyu"
+        {
+          "label": {
+            "en": "About",
+            "zh": "关于我们",
+            "sw": "Kuhusu"
+          },
+          "href": "/about",
+          "id": "link-col-explore-about"
+        },
+        {
+          "label": {
+            "en": "Contact",
+            "zh": "联系我们",
+            "sw": "Wasiliana"
+          },
+          "href": "/contact",
+          "id": "link-col-explore-contact"
+        }
+      ]
     },
-    "links": [
-      {
-        "label": {
-          "en": "Destinations",
-          "zh": "目的地",
-          "sw": "Marudio"
-        },
-        "href": "/destinations",
-        "id": "nav-destinations"
+    {
+      "id": "footer-b2",
+      "title": {
+        "en": "Destinations",
+        "zh": "目的地",
+        "sw": "Marudio"
       },
-      {
-        "label": {
-          "en": "Packages",
-          "zh": "线路套餐",
-          "sw": "Vifurushi"
+      "links": [
+        {
+          "label": {
+            "en": "Lake Manyara National Park",
+            "zh": "马亚拉湖国家公园",
+            "sw": "Hifadhi ya Taifa ya Lake Manyara"
+          },
+          "href": "/destinations/lake-manyara",
+          "id": "link-col-destinations-destinations-lake-manyara"
         },
-        "href": "/packages",
-        "id": "nav-packages"
-      },
-      {
-        "label": {
-          "en": "About",
-          "zh": "关于我们",
-          "sw": "Kuhusu"
+        {
+          "label": {
+            "en": "Ngorongoro Crater",
+            "zh": "恩戈罗恩戈罗火山口",
+            "sw": "Kasoko ya Ngorongoro"
+          },
+          "href": "/destinations/ngorongoro",
+          "id": "link-col-destinations-destinations-ngorongoro"
         },
-        "href": "/about",
-        "id": "nav-about"
-      },
-      {
-        "label": {
-          "en": "Contact",
-          "zh": "联系我们",
-          "sw": "Wasiliana"
+        {
+          "label": {
+            "en": "Serengeti National Park",
+            "zh": "塞伦盖蒂国家公园",
+            "sw": "Hifadhi ya Taifa ya Serengeti"
+          },
+          "href": "/destinations/serengeti",
+          "id": "link-col-destinations-destinations-serengeti"
         },
-        "href": "/contact",
-        "id": "nav-contact"
-      },
-      {
-        "label": {
-          "en": "Plan Your Safari",
-          "zh": "规划你的游猎",
-          "sw": "Panga Safari Yako"
-        },
-        "href": "/contact",
-        "id": "cta-plan"
-      }
-    ]
-  },
-  "footer": {
-    "body": {
-      "en": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa.",
-      "zh": "巴比游猎是一家由坦桑尼亚人经营、总部位于东非游猎之都阿鲁沙的旅行运营商。",
-      "sw": "Balbina Safari ni kampuni ya utalii inayomilikiwa na Watanzania yenye makao yake Arusha, mji mkuu wa safari Afrika Mashariki."
+        {
+          "label": {
+            "en": "Tarangire National Park",
+            "zh": "塔兰吉雷国家公园",
+            "sw": "Hifadhi ya Taifa ya Tarangire"
+          },
+          "href": "/destinations/tarangire",
+          "id": "link-col-destinations-destinations-tarangire"
+        }
+      ]
     },
-    "cards": [
-      {
-        "title": {
-          "en": "Explore",
-          "zh": "探索",
-          "sw": "Chunguza"
-        },
-        "links": [
-          {
-            "label": {
-              "en": "Destinations",
-              "zh": "目的地",
-              "sw": "Marudio"
-            },
-            "href": "/destinations",
-            "id": "link-col-explore-destinations"
-          },
-          {
-            "label": {
-              "en": "Packages",
-              "zh": "线路套餐",
-              "sw": "Vifurushi"
-            },
-            "href": "/packages",
-            "id": "link-col-explore-packages"
-          },
-          {
-            "label": {
-              "en": "About",
-              "zh": "关于我们",
-              "sw": "Kuhusu"
-            },
-            "href": "/about",
-            "id": "link-col-explore-about"
-          },
-          {
-            "label": {
-              "en": "Contact",
-              "zh": "联系我们",
-              "sw": "Wasiliana"
-            },
-            "href": "/contact",
-            "id": "link-col-explore-contact"
-          }
-        ],
-        "id": "col-explore"
+    {
+      "id": "footer-b3",
+      "title": {
+        "en": "Contact",
+        "zh": "联系我们",
+        "sw": "Wasiliana"
       },
-      {
-        "title": {
-          "en": "Destinations",
-          "zh": "目的地",
-          "sw": "Marudio"
+      "links": [
+        {
+          "label": "{{globals.whatsapp}}",
+          "href": "tel:{{globals.telephone}}",
+          "id": "link-col-contact-tel-globals-telephone"
         },
-        "links": [
-          {
-            "label": {
-              "en": "Lake Manyara National Park",
-              "zh": "马亚拉湖国家公园",
-              "sw": "Hifadhi ya Taifa ya Lake Manyara"
-            },
-            "href": "/destinations/lake-manyara",
-            "id": "link-col-destinations-destinations-lake-manyara"
+        {
+          "label": "{{globals.email}}",
+          "href": "mailto:{{globals.email}}",
+          "id": "link-col-contact-mailto-globals-email"
+        },
+        {
+          "label": "{{globals.registeredIn}}",
+          "href": "https://www.google.com/maps/search/?api=1&query={{globals.registeredIn}}",
+          "id": "link-col-contact-https-www-google-com-maps-search-api-1-query-globals-registeredin"
+        }
+      ]
+    }
+  ],
+  "copyright": [
+    {
+      "id": "copyright-b0",
+      "body": "{{globals.copyright}}",
+      "links": [
+        {
+          "label": {
+            "en": "Privacy",
+            "zh": "隐私政策",
+            "sw": "Faragha"
           },
-          {
-            "label": {
-              "en": "Ngorongoro Crater",
-              "zh": "恩戈罗恩戈罗火山口",
-              "sw": "Kasoko ya Ngorongoro"
-            },
-            "href": "/destinations/ngorongoro",
-            "id": "link-col-destinations-destinations-ngorongoro"
-          },
-          {
-            "label": {
-              "en": "Serengeti National Park",
-              "zh": "塞伦盖蒂国家公园",
-              "sw": "Hifadhi ya Taifa ya Serengeti"
-            },
-            "href": "/destinations/serengeti",
-            "id": "link-col-destinations-destinations-serengeti"
-          },
-          {
-            "label": {
-              "en": "Tarangire National Park",
-              "zh": "塔兰吉雷国家公园",
-              "sw": "Hifadhi ya Taifa ya Tarangire"
-            },
-            "href": "/destinations/tarangire",
-            "id": "link-col-destinations-destinations-tarangire"
-          }
-        ],
-        "id": "col-destinations"
-      },
-      {
-        "title": {
-          "en": "Contact",
-          "zh": "联系我们",
-          "sw": "Wasiliana"
-        },
-        "links": [
-          {
-            "label": "{{globals.whatsapp}}",
-            "href": "tel:{{globals.telephone}}",
-            "id": "link-col-contact-tel-globals-telephone"
-          },
-          {
-            "label": "{{globals.email}}",
-            "href": "mailto:{{globals.email}}",
-            "id": "link-col-contact-mailto-globals-email"
-          },
-          {
-            "label": "{{globals.registeredIn}}",
-            "href": "https://www.google.com/maps/search/?api=1&query={{globals.registeredIn}}",
-            "id": "link-col-contact-https-www-google-com-maps-search-api-1-query-globals-registeredin"
-          }
-        ],
-        "id": "col-contact"
-      }
-    ],
-    "links": [
-      {
-        "label": {
-          "en": "Facebook",
-          "zh": "Facebook",
-          "sw": "Facebook"
-        },
-        "href": "https://web.facebook.com/balbinasafarilimited",
-        "external": true,
-        "id": "social-https-web-facebook-com-balbinasafarilimited"
-      },
-      {
-        "label": {
-          "en": "Instagram",
-          "zh": "Instagram",
-          "sw": "Instagram"
-        },
-        "href": "https://www.instagram.com/balbinasafariltd/",
-        "external": true,
-        "id": "social-https-www-instagram-com-balbinasafariltd"
-      },
-      {
-        "label": {
-          "en": "YouTube",
-          "zh": "YouTube",
-          "sw": "YouTube"
-        },
-        "href": "https://www.youtube.com/channel/UCPgI_4YYOrl7e1y1Or1A_ow",
-        "external": true,
-        "id": "social-https-www-youtube-com-channel-ucpgi-4yyorl7e1y1or1a-ow"
-      }
-    ]
-  },
-  "copyright": {
-    "body": "{{globals.copyright}}",
-    "links": [
-      {
-        "label": {
-          "en": "Privacy",
-          "zh": "隐私政策",
-          "sw": "Faragha"
-        },
-        "href": "/privacy",
-        "id": "legal-link-privacy"
-      }
-    ]
-  }
+          "href": "/privacy",
+          "id": "legal-link-privacy"
+        }
+      ]
+    }
+  ]
 }

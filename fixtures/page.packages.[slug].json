@@ -1,17 +1,27 @@
 [
   {
     "code": "package",
-    "id": "sec_f92808df19"
+    "id": "sec_f92808df19",
+    "blocks": [
+      {
+        "id": "sec_f92808df19-b0"
+      }
+    ]
   },
   {
     "code": "cta",
-    "title": "Book this package",
-    "links": [
+    "id": "sec_4dac7cfdc0",
+    "blocks": [
       {
-        "label": "Enquire",
-        "href": "/contact"
+        "id": "sec_4dac7cfdc0-b0",
+        "title": "Book this package",
+        "links": [
+          {
+            "label": "Enquire",
+            "href": "/contact"
+          }
+        ]
       }
-    ],
-    "id": "sec_4dac7cfdc0"
+    ]
   }
 ]

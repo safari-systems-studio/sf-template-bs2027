@@ -4,6 +4,7 @@ import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
 
 interface Props {
+  prefix: string;
   links: { label: unknown; href?: string; id?: string }[];
   locale?: string;
   size?: "sm" | "md" | "lg";
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const {
+  prefix,
   links = [],
   locale = "en",
   size = "lg",
@@ -39,7 +41,7 @@ const secondaryClass = tone === "light"
       variant={i === 0 ? "primary" : "secondary"}
       size={size}
       class={i > 0 ? secondaryClass : ""}
-      data-field={link.id ? `links.${link.id}.label` : undefined}
+      data-field={link.id ? `${prefix}.links.${link.id}.label` : undefined}
     >
       {text(link.label, locale)}
     </Button>

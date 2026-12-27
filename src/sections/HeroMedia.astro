@@ -1,16 +1,20 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
 import Hero from './Hero.astro';
+import { blockFieldPrefix } from '../lib/field.ts';
 
-const { id, video } = Astro.props as Section;
+const { id, pageId, blocks } = Astro.props as Section & { pageId: string };
+const block = blocks[0];
+const prefix = blockFieldPrefix(pageId, id, block.id);
+const video = block.video;
 ---
 
-<section data-field={id} class="bg-brand-bg">
+<section data-section={id} class="bg-brand-bg">
   <div class="section-pad py-20 lg:py-28">
     <div class="grid gap-12 items-center lg:grid-cols-[5fr_4fr]">
       <div class="overflow-hidden rounded-card">
         <video
-          data-field="video.src"
+          data-field={`${prefix}.video.src`}
           src={video.src}
           poster={video.poster}
           autoplay={video.autoplay}

@@ -4,10 +4,14 @@ import { groupOfSectionCode, rowsForSection } from '@safari-systems-studio/templ
 import catalog from 'virtual:sf-catalog';
 import { GRID_CONFIG } from './grid-config.ts';
 import SectionHeader from '../primitives/SectionHeader.astro';
+import { blockFieldPrefix } from '../lib/field.ts';
 import { text } from '../lib/text.ts';
 import { hrefOf } from '../lib/href.ts';
 
-const { id, code, eyebrow, title, subtitle, links, itemIds, locale } = Astro.props as Section & { locale: string };
+const { id, pageId, code, blocks, itemIds, locale } = Astro.props as Section & { locale: string; pageId: string };
+const main = blocks[0];
+const prefix = blockFieldPrefix(pageId, id, main.id);
+const { eyebrow, title, subtitle, links } = main;
 const link = links?.[0];
 const collectionId = groupOfSectionCode(code);
 const shown = rowsForSection(catalog, code, itemIds);
@@ -21,9 +25,10 @@ const config = GRID_CONFIG[collectionId] ?? {
 const itemText = (item: Detail, field?: string) => field ? text(item[field], locale) : '';
 ---
 
-<section data-field={id} class="py-16 lg:py-24 bg-brand-bg">
+<section data-section={id} class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
+      prefix={prefix}
       label={text(eyebrow, locale)}
       title={text(title, locale)}
       description={text(subtitle, locale)}

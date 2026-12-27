@@ -64,7 +64,7 @@ const absoluteUrl = new URL(Astro.url.pathname, siteUrl).href;
 
     <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
-  <body data-field={props.pageId} class="font-sans text-brand-dark bg-white antialiased">
+  <body data-page={props.pageId} class="font-sans text-brand-dark bg-white antialiased">
     <TopBar {...site} locale={locale} />
     <Header {...site} locale={locale} />
     <main>

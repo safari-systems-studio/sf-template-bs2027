@@ -1,8 +1,9 @@
 ---
-// Shared presentational section heading；data-field 为相对段，由祖先 section.id 定上下文
+// Shared presentational section heading；data-field 为与 FieldDef.id 一致的全路径
 import { hrefOf } from "../lib/href.ts";
 
 interface Props {
+  prefix: string;
   label: string;
   title: string;         // supports HTML (e.g. <br>)
   description?: string;
@@ -12,27 +13,27 @@ interface Props {
   locale: string;
 }
 
-const { label, title, description, linkHref, linkLabel, linkId, locale } = Astro.props;
+const { prefix, label, title, description, linkHref, linkLabel, linkId, locale } = Astro.props;
 ---
 
 <div class="text-center">
   <div class="flex items-center justify-center gap-3 mb-3">
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
-    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" data-field="eyebrow">{label}</span>
+    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" data-field={`${prefix}.eyebrow`}>{label}</span>
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
   </div>
   <h2 class="font-serif text-3xl md:text-4xl xl:text-5xl text-brand-dark mt-2">
-    <span data-field="title"><Fragment set:html={title} /></span>
+    <span data-field={`${prefix}.title`}><Fragment set:html={title} /></span>
   </h2>
   {description && (
-    <p class="text-brand-gray mt-4 max-w-xl mx-auto text-base leading-relaxed" data-field="subtitle">
+    <p class="text-brand-gray mt-4 max-w-xl mx-auto text-base leading-relaxed" data-field={`${prefix}.subtitle`}>
       {description}
     </p>
   )}
   {linkHref && linkLabel && (
     <a
       href={hrefOf(linkHref, locale)}
-      data-field={linkId ? `${linkId}.label` : undefined}
+      data-field={linkId ? `${prefix}.links.${linkId}.label` : undefined}
       class="inline-flex items-center gap-1.5 text-brand-gold text-sm font-bold tracking-tight hover:text-brand-dark transition-colors mt-4 border-b border-brand-gold hover:border-brand-dark pb-0.5"
     >
       {linkLabel}

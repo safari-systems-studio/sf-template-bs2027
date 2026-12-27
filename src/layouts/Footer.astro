@@ -3,11 +3,14 @@ import type { SiteData } from "@safari-systems-studio/template-engine";
 import { iconOf } from "../icons/index.ts";
 import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
+import { layoutFieldPrefix } from "../lib/field.ts";
 
 const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
-const footer = layout.footer;
-const copyright = layout.copyright;
-const cards = footer.cards ?? [];
+const footer = layout.footer[0];
+const copyright = layout.copyright[0];
+const prefix = layoutFieldPrefix('footer', footer.id);
+const copyrightPrefix = layoutFieldPrefix('copyright', copyright.id);
+const cards = layout.footer.slice(1);
 const social = footer.links ?? [];
 const legalLinks = copyright.links ?? [];
 ---
@@ -21,7 +24,7 @@ const legalLinks = copyright.links ?? [];
           {text(globals.brandName, locale)}
         </a>
         {footer.body && (
-          <p data-field="layout.footer.body" class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+          <p data-field={`${prefix}.body`} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
             {text(footer.body, locale)}
           </p>
         )}
@@ -32,7 +35,7 @@ const legalLinks = copyright.links ?? [];
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
                aria-label={text(link.label, locale)}>
-              <span data-field={`layout.footer.${link.id}.label`} set:html={iconOf(text(link.label, locale).toLowerCase())} />
+              <span data-field={`${prefix}.links.${link.id}.label`} set:html={iconOf(text(link.label, locale).toLowerCase())} />
             </a>
           ))}
         </div>
@@ -42,13 +45,13 @@ const legalLinks = copyright.links ?? [];
         <div>
           {card.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span data-field={`layout.footer.${card.id}.title`}>{text(card.title, locale)}</span>
+              <span data-field={`layout.footer.blocks.${card.id}.title`}>{text(card.title, locale)}</span>
             </h4>
           )}
           <ul class="space-y-2.5">
             {(card.links ?? []).map((link) => (
               <li>
-                <a href={hrefOf(link.href, locale)} data-field={`layout.footer.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                <a href={hrefOf(link.href, locale)} data-field={`layout.footer.blocks.${card.id}.links.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
                   <span>{text(link.label, locale)}</span>
                 </a>
               </li>
@@ -60,7 +63,7 @@ const legalLinks = copyright.links ?? [];
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      {copyright.body && <p class="text-white/30 text-xs"><span data-field="layout.copyright.body">{text(copyright.body, locale)}</span></p>}
+      {copyright.body && <p class="text-white/30 text-xs"><span data-field={`${copyrightPrefix}.body`}>{text(copyright.body, locale)}</span></p>}
       <p class="text-white/30 text-xs">
         {legalLinks.map((link, i) => (
           <span>
@@ -69,7 +72,7 @@ const legalLinks = copyright.links ?? [];
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span data-field={`layout.copyright.${link.id}.label`}>{text(link.label, locale)}</span>
+              <span data-field={`${copyrightPrefix}.links.${link.id}.label`}>{text(link.label, locale)}</span>
             </a>
           </span>
         ))}

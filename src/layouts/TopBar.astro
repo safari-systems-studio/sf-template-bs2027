@@ -2,9 +2,11 @@
 import type { SiteData } from "@safari-systems-studio/template-engine";
 import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
+import { layoutFieldPrefix } from "../lib/field.ts";
 
 const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
-const bar = layout.topbar;
+const bar = layout.topbar[0];
+const prefix = layoutFieldPrefix('topbar', bar.id);
 const message = bar.body;
 const links = bar.links ?? [];
 const whatsapp = globals.whatsapp;
@@ -13,7 +15,7 @@ const registeredIn = text(globals.registeredIn, locale);
 
 <div class="bg-brand-dark border-b border-white/10">
   <div class="section-pad flex items-center justify-between gap-6 max-[479px]:gap-2 py-2 text-xs max-[479px]:text-[11px] text-white/50">
-    {message && <span class="max-[479px]:hidden" data-field="layout.topbar.body">{text(message, locale)}</span>}
+    {message && <span class="max-[479px]:hidden" data-field={`${prefix}.body`}>{text(message, locale)}</span>}
     <div class="flex items-center gap-6 max-[479px]:gap-2">
       {whatsapp && (
         <a href={`https://wa.me/${whatsapp.replace(/\s|\+/g, "")}`}
@@ -27,7 +29,7 @@ const registeredIn = text(globals.registeredIn, locale);
       {links.length > 0 && <span class="text-white/20">|</span>}
       {links.map((link, i) => (
         <a href={hrefOf(link.href, locale)}
-           data-field={`layout.topbar.${link.id}.label`}
+           data-field={`${prefix}.links.${link.id}.label`}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
            class={`hover:text-brand-gold transition-colors ${i === 0 ? 'max-[479px]:order-first' : ''}`}>

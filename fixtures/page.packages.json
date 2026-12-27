@@ -1,43 +1,58 @@
 [
   {
     "code": "heroText",
-    "eyebrow": "Experiences",
-    "title": "Safari Packages",
-    "body": "Tailor-made packages across Tanzania",
     "id": "sec_f6cf1a0763",
-    "links": [
+    "blocks": [
       {
-        "label": "Explore Packages",
-        "href": "/packages"
-      },
-      {
-        "label": "Plan Your Safari",
-        "href": "/contact"
+        "id": "sec_f6cf1a0763-b0",
+        "eyebrow": "Experiences",
+        "title": "Safari Packages",
+        "body": "Tailor-made packages across Tanzania",
+        "links": [
+          {
+            "label": "Explore Packages",
+            "href": "/packages"
+          },
+          {
+            "label": "Plan Your Safari",
+            "href": "/contact"
+          }
+        ]
       }
     ]
   },
   {
     "code": "packageGrid",
     "id": "sec_ba9701ecca",
-    "links": [
+    "blocks": [
       {
-        "label": "View All Packages",
-        "href": "/packages"
+        "id": "sec_ba9701ecca-b0",
+        "links": [
+          {
+            "label": "View All Packages",
+            "href": "/packages"
+          }
+        ],
+        "eyebrow": "Our Packages",
+        "title": "Safari Itineraries",
+        "subtitle": "Tailor-made packages across Tanzania"
       }
-    ],
-    "eyebrow": "Our Packages",
-    "title": "Safari Itineraries",
-    "subtitle": "Tailor-made packages across Tanzania"
+    ]
   },
   {
     "code": "cta",
-    "title": "Design your own package",
-    "links": [
+    "id": "sec_1a305e9ffa",
+    "blocks": [
       {
-        "label": "Contact us",
-        "href": "/contact"
+        "id": "sec_1a305e9ffa-b0",
+        "title": "Design your own package",
+        "links": [
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          }
+        ]
       }
-    ],
-    "id": "sec_1a305e9ffa"
+    ]
   }
 ]

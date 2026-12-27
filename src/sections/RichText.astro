@@ -1,14 +1,17 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
+import { blockFieldPrefix } from '../lib/field.ts';
 import { text } from '../lib/text.ts';
 
-const { id, eyebrow, title, body, locale } = Astro.props as Section & { locale: string };
+const { id, pageId, blocks, locale } = Astro.props as Section & { locale: string; pageId: string };
+const block = blocks[0];
+const prefix = blockFieldPrefix(pageId, id, block.id);
 ---
 
-<section data-field={id} class="py-16 lg:py-24 bg-white">
+<section data-section={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad max-w-3xl">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{text(eyebrow, locale)}</p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" data-field="title">{text(title, locale)}</h2>
-    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="body">{text(body, locale)}</div>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field={`${prefix}.eyebrow`}>{text(block.eyebrow, locale)}</p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" data-field={`${prefix}.title`}>{text(block.title, locale)}</h2>
+    <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field={`${prefix}.body`}>{text(block.body, locale)}</div>
   </div>
 </section>
