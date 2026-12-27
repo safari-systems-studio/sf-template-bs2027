@@ -9,7 +9,11 @@ import { readFixtures } from '@safari-systems-studio/template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'template.manifest.json'), 'utf8'));
-const fixtures = readFixtures(path.join(root, 'fixtures'));
+const fixtures = readFixtures(path.join(root, 'fixtures'), [
+  { id: 'destinations', kind: 'item' },
+  { id: 'packages', kind: 'package' },
+  { id: 'blogs', kind: 'blog' },
+]);
 const { site, collections, assets } = fixtures;
 const projected = projectForTemplate(siteDataSchema.parse(site), collections);
 

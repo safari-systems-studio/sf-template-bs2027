@@ -12,9 +12,15 @@ const MIME = { ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
 const fixtureDir = fileURLToPath(new URL("./fixtures/", import.meta.url));
+/** 模板兜底数据字典：集合 id ↔ 扁平文件前缀的映射归模板仓 */
+const FIXTURE_COLLECTIONS = [
+  { id: "destinations", kind: "item" },
+  { id: "packages", kind: "package" },
+  { id: "blogs", kind: "blog" },
+];
 /** 模板兜底集合（只读 fixtures）：workspace 投影到达前供 dev 预览，模板仓不直连 Supabase */
 async function loadCollections() {
-  return readFixtures(fixtureDir).collections;
+  return readFixtures(fixtureDir, FIXTURE_COLLECTIONS).collections;
 }
 const SITE_VIRTUAL_ID = "\0virtual:sf-site";
 const COLLECTIONS_VIRTUAL_ID = "\0virtual:sf-collections";
