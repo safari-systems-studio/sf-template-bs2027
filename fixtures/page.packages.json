@@ -10,10 +10,12 @@
         "body": "Tailor-made packages across Tanzania",
         "links": [
           {
+            "id": "sec_f6cf1a0763-b0-links-0",
             "label": "Explore Packages",
             "href": "/packages"
           },
           {
+            "id": "sec_f6cf1a0763-b0-links-1",
             "label": "Plan Your Safari",
             "href": "/contact"
           }
@@ -29,6 +31,7 @@
         "id": "sec_ba9701ecca-b0",
         "links": [
           {
+            "id": "sec_ba9701ecca-b0-links-0",
             "label": "View All Packages",
             "href": "/packages"
           }
@@ -48,6 +51,7 @@
         "title": "Design your own package",
         "links": [
           {
+            "id": "sec_1a305e9ffa-b0-links-0",
             "label": "Contact us",
             "href": "/contact"
           }

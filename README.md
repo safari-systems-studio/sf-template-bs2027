@@ -3,7 +3,7 @@
 SafariFlow 第一个可替换 Astro 模板实现。**仓根即标准 Astro 项目根**：给定 `SiteData` 与扁平 catalog 行（`Detail[]`，`input: Site@2`）输出静态 HTML；宿主固定按引擎契约调用（`pnpm exec astro build`、dist `static`、`data-field`、预览端点 `/__site`），不 import 本仓源码、不读模板清单。本文件是本仓唯一文档真源（工作原则见 `AGENTS.md`；产品终态与已锁定决策见 `../sf/_doc/ENDSTATE.md`、`../sf/_doc/DECISIONS.md`）。
 
 - 契约：`id` 为 GitHub repo 名、`name` / `version` 见本仓 `package.json`；`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: Site@2` 由引擎常量唯一提供，构建命令固定 `pnpm exec astro build`
-- 依赖：`@safari-systems-studio/template-engine@^11.0.0`（类型、投影、页面机器与 `fieldId` 的唯一真源）
+- 依赖：`@safari-systems-studio/template-engine@^11.0.0`（类型、投影、页面机器与对象 id 读写原语的唯一真源）
 
 ## 终态与边界
 
@@ -11,7 +11,7 @@ SafariFlow 第一个可替换 Astro 模板实现。**仓根即标准 Astro 项�
 
 - **职责**：标准 Astro 项目 + `virtual:sf-site` / `virtual:sf-catalog` 唯一数据入口；13 个 section 与 layout 四区域以 `blocks: Block[]`（`[0]` 主体、`[1..]` 子块）为唯一内容结构、直接渲染、不做 `undefined` 兜底；呈现文案（`xxxTitle` / `emptyState` / `ctaLabel` / `fallback`）归模板常量。
 - **禁区**：不引入编辑桥接、运行时 `PREVIEW` 判断、业务字段 schema、Zod 校验、i18n 回退链、bus / Supabase 直连；不重建 `astro/` 嵌套、宿主侧构建适配层或 `data-field` 重复剥离（归 `../sf/apps/builder/src/index.mjs`）。
-- **演进**：按引擎契约扩展页面/视觉；模板能力由 `fixtures/` 与引擎 `deriveFields` 推导，不设 `manifest` / `capabilities`；新字段先进 `sf-template-engine`，不在模板另立平行契约或 `*Props` 类型。
+- **演进**：按引擎契约扩展页面/视觉；模板能力由 `fixtures/` 与 `SiteData` 推导，不设 `manifest` / `capabilities`；新字段先进 `sf-template-engine`，不在模板另立平行契约或 `*Props` 类型。
 
 ## 目录与真源索引
 
@@ -67,8 +67,8 @@ const block = blocks[0];
 <section data-section={id}><h1 data-field={`${pageId}.${id}.blocks.${block.id}.title`}>{text(block.title, locale)}</h1></section>
 ```
 
-- **`data-field` 全路径**：直接等于引擎 `deriveFields` 的 `FieldDef.id`（`<pageId>.<sectionId>.blocks.<blockId>.<prop...>` / `layout.<part>.blocks.<blockId>.<prop...>`），不用数字下标；`<body data-page={pageId}>` 与 `<section data-section={section.id}>` 只作容器锚点。
-- dev 期 `PREVIEW=true`，由 workspace 投影驱动 `__site`（载荷 `{ site?, catalog? }`，`site` 为完整 `SiteData`，整体替换，无兜底合并）；可消费字段唯一真源为引擎 `deriveFields`。
+- **`data-field` 全路径**：与 workspace 从 `SiteData` 正向派生的字段 id 一致（`<pageId>.<sectionId>.blocks.<blockId>.<prop...>` / `layout.<part>.blocks.<blockId>.<prop...>`），不用数字下标；`<body data-page={pageId}>` 与 `<section data-section={section.id}>` 只作容器锚点。
+- dev 期 `PREVIEW=true`，由 workspace 投影驱动 `__site`（载荷 `{ site?, catalog? }`，`site` 为完整 `SiteData`，整体替换，无兜底合并）；可消费字段由 workspace 按 `blockSchema` 与 `SiteData` 正向派生。
 
 ## 构建与验证
 

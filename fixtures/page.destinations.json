@@ -10,10 +10,12 @@
         "body": "Tanzania's Northern Circuit",
         "links": [
           {
+            "id": "sec_181788f752-b0-links-0",
             "label": "Explore Packages",
             "href": "/packages"
           },
           {
+            "id": "sec_181788f752-b0-links-1",
             "label": "Plan Your Safari",
             "href": "/contact"
           }
@@ -29,6 +31,7 @@
         "id": "sec_bca39f0bd0-b0",
         "links": [
           {
+            "id": "sec_bca39f0bd0-b0-links-0",
             "label": "View All Destinations",
             "href": "/destinations"
           }
@@ -48,6 +51,7 @@
         "title": "Not sure where to start?",
         "links": [
           {
+            "id": "sec_767879f749-b0-links-0",
             "label": "Ask us",
             "href": "/contact"
           }

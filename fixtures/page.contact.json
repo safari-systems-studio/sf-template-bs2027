@@ -8,15 +8,18 @@
         "title": "Plan Your Safari",
         "eyebrow": "Get in Touch",
         "background": {
+          "id": "sec_45cfa990d1-b0-bg",
           "src": "/images/photos/contact-bg.jpg"
         },
         "body": "Call or WhatsApp us at +255 653 486 509",
         "links": [
           {
+            "id": "sec_45cfa990d1-b0-links-0",
             "label": "Explore Packages",
             "href": "/packages"
           },
           {
+            "id": "sec_45cfa990d1-b0-links-1",
             "label": "Plan Your Safari",
             "href": "/contact"
           }
@@ -34,11 +37,13 @@
         "body": "+255 653 486 509\ninfo@balbinasafari.com\nArusha, Tanzania",
         "links": [
           {
+            "id": "sec_3d8b9a0a74-b0-links-0",
             "label": "WhatsApp",
             "href": "https://wa.me/255653486509",
             "external": true
           },
           {
+            "id": "sec_3d8b9a0a74-b0-links-1",
             "label": "Facebook",
             "href": "https://web.facebook.com/balbinasafarilimited",
             "external": true

@@ -14,10 +14,12 @@
         },
         "links": [
           {
+            "id": "sec_f26c53fff8-b0-links-0",
             "label": "Explore Packages",
             "href": "/packages"
           },
           {
+            "id": "sec_f26c53fff8-b0-links-1",
             "label": "Plan Your Safari",
             "href": "/contact"
           }
@@ -77,6 +79,7 @@
         "subtitle": "Four iconic parks on Tanzania's legendary Northern Circuit",
         "links": [
           {
+            "id": "sec_26000a7a57-b0-links-0",
             "label": "View All Destinations",
             "href": "/destinations"
           }
@@ -94,6 +97,7 @@
         "title": "Signature Packages",
         "links": [
           {
+            "id": "sec_7d7c1b8a33-b0-links-0",
             "label": "View All Packages",
             "href": "/packages"
           }
@@ -112,24 +116,29 @@
         "title": "Trusted by travellers worldwide",
         "stats": [
           {
+            "id": "sec_fc70989c15-b0-stats-0",
             "value": "2019",
             "label": "Established"
           },
           {
+            "id": "sec_fc70989c15-b0-stats-1",
             "value": "500+",
             "label": "Safaris Delivered"
           },
           {
+            "id": "sec_fc70989c15-b0-stats-2",
             "value": "98%",
             "label": "Guest Satisfaction"
           },
           {
+            "id": "sec_fc70989c15-b0-stats-3",
             "value": "4",
             "label": "Core Destinations"
           }
         ],
         "links": [
           {
+            "id": "sec_fc70989c15-b0-links-0",
             "label": "Learn More About Us",
             "href": "/about"
           }
@@ -147,14 +156,17 @@
         "title": "The safari you have been dreaming of is one conversation away",
         "body": "Tell us what you are looking for. We will design a package around you.",
         "background": {
+          "id": "sec_4b6c6bfc04-b0-bg",
           "src": "/images/photos/hero.jpg"
         },
         "links": [
           {
+            "id": "sec_4b6c6bfc04-b0-links-0",
             "label": "Plan Your Safari",
             "href": "/contact"
           },
           {
+            "id": "sec_4b6c6bfc04-b0-links-1",
             "label": "Explore Packages",
             "href": "/packages"
           }
