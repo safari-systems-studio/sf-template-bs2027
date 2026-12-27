@@ -1,12 +1,15 @@
 ---
-import type { Site } from "@safari-systems-studio/template-engine";
+import type { SiteData } from "@safari-systems-studio/template-engine";
 import { iconOf } from "../icons/index.ts";
+import { text } from "../lib/text.ts";
+import { hrefOf } from "../lib/href.ts";
 
-const { globals, layout } = Astro.props as Site;
+const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
 const footer = layout.footer;
-const legal = layout.legal;
-const columns = footer?.columns ?? [];
-const social = footer?.social ?? [];
+const copyright = layout.copyright;
+const cards = footer.cards ?? [];
+const social = footer.links ?? [];
+const legalLinks = copyright.links ?? [];
 ---
 
 <footer class="bg-brand-dark text-white pt-16 pb-8">
@@ -14,39 +17,39 @@ const social = footer?.social ?? [];
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-12">
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
-          {globals.brandName}
+        <a href={hrefOf('/', locale)} class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
+          {text(globals.brandName, locale)}
         </a>
-        {footer?.description && (
-          <p data-field={`layout.footer.description`} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
-            {footer.description}
+        {footer.body && (
+          <p data-field="layout.footer.body" class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+            {text(footer.body, locale)}
           </p>
         )}
         <div class="flex gap-4 mt-5">
           {social.map((link) => (
-            <a href={link.href}
+            <a href={hrefOf(link.href, locale)}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
-               aria-label={link.label}>
-              <span data-field={`layout.footer.${link.id}.label`} set:html={iconOf(link.label.toLowerCase())} />
+               aria-label={text(link.label, locale)}>
+              <span data-field={`layout.footer.${link.id}.label`} set:html={iconOf(text(link.label, locale).toLowerCase())} />
             </a>
           ))}
         </div>
       </div>
 
-      {columns.map((column) => (
+      {cards.map((card) => (
         <div>
-          {column.title && (
+          {card.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span data-field={`layout.footer.${column.id}.title`}>{column.title}</span>
+              <span data-field={`layout.footer.${card.id}.title`}>{text(card.title, locale)}</span>
             </h4>
           )}
           <ul class="space-y-2.5">
-            {column.links.map((link) => (
+            {(card.links ?? []).map((link) => (
               <li>
-                <a href={link.href} data-field={`layout.footer.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                  <span>{link.label}</span>
+                <a href={hrefOf(link.href, locale)} data-field={`layout.footer.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                  <span>{text(link.label, locale)}</span>
                 </a>
               </li>
             ))}
@@ -57,27 +60,27 @@ const social = footer?.social ?? [];
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      {legal?.text && <p class="text-white/30 text-xs"><span data-field={`layout.legal.text`}>{legal.text}</span></p>}
+      {copyright.body && <p class="text-white/30 text-xs"><span data-field="layout.copyright.body">{text(copyright.body, locale)}</span></p>}
       <p class="text-white/30 text-xs">
-        {legal?.links?.map((link, i) => (
+        {legalLinks.map((link, i) => (
           <span>
             {i > 0 && <span class="mx-2">·</span>}
-            <a href={link.href}
+            <a href={hrefOf(link.href, locale)}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span data-field={`layout.legal.${link.id}.label`}>{link.label}</span>
+              <span data-field={`layout.copyright.${link.id}.label`}>{text(link.label, locale)}</span>
             </a>
           </span>
         ))}
         {social.map((link, i) => (
           <span>
-            {(i > 0 || legal?.links?.length) && <span class="mx-2">·</span>}
-            <a href={link.href}
+            {(i > 0 || legalLinks.length) && <span class="mx-2">·</span>}
+            <a href={hrefOf(link.href, locale)}
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span>{link.label}</span>
+              <span>{text(link.label, locale)}</span>
             </a>
           </span>
         ))}

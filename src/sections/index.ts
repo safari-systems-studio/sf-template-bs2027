@@ -25,9 +25,9 @@ export const sections = {
   testimonialStats: AboutTestimonial,
   cta: CTASection,
   richText: RichText,
-  packageDetail: PackageDetail,
-  destinationDetail: DestinationDetail,
-  blogDetail: BlogDetail,
+  package: PackageDetail,
+  destination: DestinationDetail,
+  blog: BlogDetail,
 } satisfies Record<Section['code'], unknown>;
 
 export default sections;

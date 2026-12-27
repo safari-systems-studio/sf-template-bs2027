@@ -1,0 +1,13 @@
+---
+import site from 'virtual:sf-site';
+import catalog from 'virtual:sf-catalog';
+import { buildStaticPaths } from '@safari-systems-studio/template-engine/astro';
+import SitePage from '@safari-systems-studio/template-engine/astro/SitePage.astro';
+import PageLayout from '../../PageLayout.astro';
+import { sections } from '../../sections/index.ts';
+
+export const getStaticPaths = () => buildStaticPaths(site, catalog);
+---
+<PageLayout {...Astro.props}>
+  <SitePage site={site} sections={sections} pageId={Astro.props.pageId} locale={Astro.props.locale} detail={Astro.props.detail} />
+</PageLayout>

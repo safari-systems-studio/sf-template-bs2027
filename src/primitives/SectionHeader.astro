@@ -1,5 +1,7 @@
 ---
 // Shared presentational section heading；data-field 为相对段，由祖先 section.id 定上下文
+import { hrefOf } from "../lib/href.ts";
+
 interface Props {
   label: string;
   title: string;         // supports HTML (e.g. <br>)
@@ -7,9 +9,10 @@ interface Props {
   linkHref?: string;
   linkLabel?: string;
   linkId?: string;
+  locale: string;
 }
 
-const { label, title, description, linkHref, linkLabel, linkId } = Astro.props;
+const { label, title, description, linkHref, linkLabel, linkId, locale } = Astro.props;
 ---
 
 <div class="text-center">
@@ -28,7 +31,7 @@ const { label, title, description, linkHref, linkLabel, linkId } = Astro.props;
   )}
   {linkHref && linkLabel && (
     <a
-      href={linkHref}
+      href={hrefOf(linkHref, locale)}
       data-field={linkId ? `${linkId}.label` : undefined}
       class="inline-flex items-center gap-1.5 text-brand-gold text-sm font-bold tracking-tight hover:text-brand-dark transition-colors mt-4 border-b border-brand-gold hover:border-brand-dark pb-0.5"
     >

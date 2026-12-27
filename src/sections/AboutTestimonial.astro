@@ -1,32 +1,36 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
 import Button from '../primitives/Button.astro';
+import { text } from '../lib/text.ts';
+import { hrefOf } from '../lib/href.ts';
 
-const { id, eyebrow, title, stats, links } = Astro.props as Section;
-const cta = links[0];
+const { id, eyebrow, title, stats, links, locale } = Astro.props as Section & { locale: string };
+const cta = links?.[0];
 ---
 
 <section data-field={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{eyebrow}</p>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{text(eyebrow, locale)}</p>
     <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" data-field="title">
-      {title}
+      {text(title, locale)}
     </h2>
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
-      {stats.map((s) => (
+      {(stats ?? []).map((s) => (
         <div>
           <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2"
-            data-field={`${s.id}.value`}>{s.value}</p>
+            data-field={`${s.id}.value`}>{text(s.value, locale)}</p>
           <p class="text-brand-gray/60 text-sm tracking-wider uppercase"
-            data-field={`${s.id}.label`}>{s.label}</p>
+            data-field={`${s.id}.label`}>{text(s.label, locale)}</p>
         </div>
       ))}
     </div>
 
-    <div class="mt-12">
-      <Button href={cta.href} variant="secondary" size="md" data-field={`${cta.id}.label`}>{cta.label}</Button>
-    </div>
+    {cta && (
+      <div class="mt-12">
+        <Button href={hrefOf(cta.href, locale)} variant="secondary" size="md" data-field={`${cta.id}.label`}>{text(cta.label, locale)}</Button>
+      </div>
+    )}
   </div>
 </section>

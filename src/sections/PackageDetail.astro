@@ -1,54 +1,55 @@
 ---
-import type { DetailSection } from '@safari-systems-studio/template-engine';
-import { resolveRefItem } from './ref-item.ts';
+import type { Section, Detail } from '@safari-systems-studio/template-engine';
+import { text } from '../lib/text.ts';
 
-const { id, ref } = Astro.props as DetailSection;
-const item = resolveRefItem(ref, Astro.params.page?.split('/').pop());
-const data = item.data;
-const eyebrow = data.duration;
-const title = data.title;
-const subtitle = data.tagline;
-const body = data.overview;
-const image = data.heroImage || data.cardImage;
-const duration = data.duration;
-const price = data.price;
-const accommodation = data.accommodation;
-const itinerary = data.itinerary;
-const highlights = data.highlights;
-const includes = data.includes;
-const excludes = data.excludes;
-const suitableFor = data.suitableFor;
-const destinations = data.destinations;
+const { id, locale, detail } = Astro.props as Section & { detail?: Detail; locale: string };
+const {
+  duration, title, tagline, overview, heroImage, cardImage, price, accommodation, imageAlt,
+  itinerary, highlights, includes, excludes, suitableFor, destinations,
+} = detail ?? {};
+const eyebrow = text(duration, locale);
+const heading = text(title, locale);
+const subtitle = text(tagline, locale);
+const body = text(overview, locale);
+const image = text(heroImage || cardImage, locale);
+const priceText = text(price, locale);
+const accommodationText = text(accommodation, locale);
+const days = (itinerary ?? []) as Record<string, unknown>[];
+const highlightItems = (highlights ?? []) as unknown[];
+const includeItems = (includes ?? []) as unknown[];
+const excludeItems = (excludes ?? []) as unknown[];
+const suitableItems = (suitableFor ?? []) as unknown[];
+const destinationItems = (destinations ?? []) as unknown[];
 ---
 
 <article data-field={id} class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
     <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.packages.duration">{eyebrow}</p>
-    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.packages.title">{title}</h1>
+    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.packages.title">{heading}</h1>
     <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.packages.tagline">{subtitle}</p>
 
     <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
       <div>
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Duration</dt>
-        <dd class="text-brand-dark mt-0.5" data-field="item.packages.duration">{duration}</dd>
+        <dd class="text-brand-dark mt-0.5" data-field="item.packages.duration">{eyebrow}</dd>
       </div>
       <div>
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Price</dt>
-        <dd class="text-brand-dark mt-0.5" data-field="item.packages.price">{price}</dd>
+        <dd class="text-brand-dark mt-0.5" data-field="item.packages.price">{priceText}</dd>
       </div>
     </dl>
 
-    <img src={image} alt={data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
+    <img src={image} alt={text(imageAlt, locale) || heading} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
 
     <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.packages.overview">{body}</div>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Itinerary</h2>
       <ol class="space-y-4 text-sm text-brand-gray/80">
-        {itinerary.map((day) => (
+        {days.map((day) => (
           <li>
-            <p class="font-semibold text-brand-dark">{day.title}</p>
-            <p class="mt-1 leading-relaxed">{day.description}</p>
+            <p class="font-semibold text-brand-dark">{text(day.title, locale)}</p>
+            <p class="mt-1 leading-relaxed">{text(day.description, locale)}</p>
           </li>
         ))}
       </ol>
@@ -57,37 +58,37 @@ const destinations = data.destinations;
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Highlights</h2>
       <ul class="space-y-2 text-brand-gray/80 text-sm">
-        {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+        {highlightItems.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{text(h, locale)}</li>)}
       </ul>
     </section>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">What's Included</h2>
       <ul class="space-y-2 text-brand-gray/80 text-sm">
-        {includes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">✓</span>{v}</li>)}
+        {includeItems.map((v) => <li class="flex gap-2"><span class="text-brand-gold">✓</span>{text(v, locale)}</li>)}
       </ul>
     </section>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">What's Not Included</h2>
       <ul class="space-y-2 text-brand-gray/80 text-sm">
-        {excludes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">—</span>{v}</li>)}
+        {excludeItems.map((v) => <li class="flex gap-2"><span class="text-brand-gold">—</span>{text(v, locale)}</li>)}
       </ul>
     </section>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Accommodation</h2>
-      <p class="text-brand-gray/80 text-sm leading-relaxed">{accommodation}</p>
+      <p class="text-brand-gray/80 text-sm leading-relaxed">{accommodationText}</p>
     </section>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Who It's For</h2>
-      <ul class="space-y-2 text-brand-gray/80 text-sm">{suitableFor.map((v) => <li>{v}</li>)}</ul>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">{suitableItems.map((v) => <li>{text(v, locale)}</li>)}</ul>
     </section>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Destinations Visited</h2>
-      <ul class="space-y-2 text-brand-gray/80 text-sm">{destinations.map((v) => <li>{v}</li>)}</ul>
+      <ul class="space-y-2 text-brand-gray/80 text-sm">{destinationItems.map((v) => <li>{text(v, locale)}</li>)}</ul>
     </section>
   </div>
 </article>

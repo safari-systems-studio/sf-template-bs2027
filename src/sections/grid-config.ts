@@ -9,16 +9,16 @@ export interface GridItemConfig {
   layout: 'overlay' | 'card';
 }
 export const GRID_CONFIG: Record<string, GridItemConfig> = {
-  destinations: {
+  destination: {
     hrefPrefix: '/destinations', imageField: 'cardImage', titleField: 'name',
     subtitleField: 'tagline', overlineField: 'location', layout: 'overlay',
   },
-  packages: {
+  package: {
     hrefPrefix: '/packages', imageField: 'cardImage', titleField: 'title',
     subtitleField: 'tagline', overlineField: 'duration',
     metaFields: [{ field: 'price', style: 'dark' }], layout: 'card',
   },
-  blogs: {
+  blog: {
     hrefPrefix: '/blog', imageField: 'coverImage', titleField: 'title',
     subtitleField: 'excerpt', layout: 'card',
   },

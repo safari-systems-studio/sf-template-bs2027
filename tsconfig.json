@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": true,
     "types": []
   },
-  "include": ["src", "test", "astro.config.mjs", "template.manifest.json"]
+  "include": ["src", "test", "astro.config.mjs"]
 }

@@ -1,102 +1,98 @@
-{
-  "path": "/about",
-  "title": "About Balbina Safari",
-  "sections": [
-    {
-      "code": "heroText",
-      "title": "About Balbina Safari",
-      "eyebrow": "Our Story",
-      "background": {
-        "src": "/images/photos/about-team.jpg"
+[
+  {
+    "code": "heroText",
+    "title": "About Balbina Safari",
+    "eyebrow": "Our Story",
+    "background": {
+      "src": "/images/photos/about-team.jpg"
+    },
+    "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
+    "id": "sec_c9ee6fd495",
+    "links": [
+      {
+        "label": "Explore Packages",
+        "href": "/packages"
       },
-      "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
-      "id": "sec_c9ee6fd495",
-      "links": [
-        {
-          "label": "Explore Packages",
-          "href": "/packages"
-        },
-        {
-          "label": "Plan Your Safari",
-          "href": "/contact"
-        }
-      ]
-    },
-    {
-      "code": "richText",
-      "title": "Who We Are",
-      "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
-      "id": "sec_b3cdefb5ee"
-    },
-    {
-      "code": "valueProps",
-      "title": "Our Values",
-      "cards": [
-        {
-          "code": "richText",
-          "title": "Local Knowledge, Global Standards",
-          "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
-          "image": "compass",
-          "id": "sec_21bdfeb851.card-local-knowledge-global-standards"
-        },
-        {
-          "code": "richText",
-          "title": "Tailor-Made, Not Off-the-Shelf",
-          "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
-          "image": "map",
-          "id": "sec_21bdfeb851.card-tailor-made-not-off-the-shelf"
-        },
-        {
-          "code": "richText",
-          "title": "Responsible Travel",
-          "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
-          "image": "heart",
-          "id": "sec_21bdfeb851.card-responsible-travel"
-        }
-      ],
-      "id": "sec_21bdfeb851",
-      "eyebrow": "Why Choose Us"
-    },
-    {
-      "code": "testimonialStats",
-      "eyebrow": "Why Balbina",
-      "title": "Trusted by travellers worldwide",
-      "stats": [
-        {
-          "value": "2019",
-          "label": "Established"
-        },
-        {
-          "value": "500+",
-          "label": "Safaris Delivered"
-        },
-        {
-          "value": "98%",
-          "label": "Guest Satisfaction"
-        },
-        {
-          "value": "4",
-          "label": "Core Destinations"
-        }
-      ],
-      "id": "sec_3ed6a35876",
-      "links": [
-        {
-          "label": "Learn More About Us",
-          "href": "/about"
-        }
-      ]
-    },
-    {
-      "code": "cta",
-      "title": "Come meet us in Tanzania",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact"
-        }
-      ],
-      "id": "sec_993da2b953"
-    }
-  ]
-}
+      {
+        "label": "Plan Your Safari",
+        "href": "/contact"
+      }
+    ]
+  },
+  {
+    "code": "richText",
+    "title": "Who We Are",
+    "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
+    "id": "sec_b3cdefb5ee"
+  },
+  {
+    "code": "valueProps",
+    "title": "Our Values",
+    "cards": [
+      {
+        "code": "richText",
+        "title": "Local Knowledge, Global Standards",
+        "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
+        "image": "compass",
+        "id": "sec_21bdfeb851.card-local-knowledge-global-standards"
+      },
+      {
+        "code": "richText",
+        "title": "Tailor-Made, Not Off-the-Shelf",
+        "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
+        "image": "map",
+        "id": "sec_21bdfeb851.card-tailor-made-not-off-the-shelf"
+      },
+      {
+        "code": "richText",
+        "title": "Responsible Travel",
+        "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
+        "image": "heart",
+        "id": "sec_21bdfeb851.card-responsible-travel"
+      }
+    ],
+    "id": "sec_21bdfeb851",
+    "eyebrow": "Why Choose Us"
+  },
+  {
+    "code": "testimonialStats",
+    "eyebrow": "Why Balbina",
+    "title": "Trusted by travellers worldwide",
+    "stats": [
+      {
+        "value": "2019",
+        "label": "Established"
+      },
+      {
+        "value": "500+",
+        "label": "Safaris Delivered"
+      },
+      {
+        "value": "98%",
+        "label": "Guest Satisfaction"
+      },
+      {
+        "value": "4",
+        "label": "Core Destinations"
+      }
+    ],
+    "id": "sec_3ed6a35876",
+    "links": [
+      {
+        "label": "Learn More About Us",
+        "href": "/about"
+      }
+    ]
+  },
+  {
+    "code": "cta",
+    "title": "Come meet us in Tanzania",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "id": "sec_993da2b953"
+  }
+]

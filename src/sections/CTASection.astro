@@ -1,21 +1,22 @@
 ---
 import type { Section } from '@safari-systems-studio/template-engine';
 import ButtonGroup from '../primitives/ButtonGroup.astro';
+import { text } from '../lib/text.ts';
 
-const { id, eyebrow, title, body, links, background } = Astro.props as Section;
+const { id, eyebrow, title, body, links, background, locale } = Astro.props as Section & { locale: string };
 const style = background ? `background-image: url('${background.src}');` : undefined;
 ---
 
 <section data-field={id} class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed" style={style}>
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{eyebrow}</p>
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" data-field="eyebrow">{text(eyebrow, locale)}</p>
     <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" data-field="title">
-      {title}
+      {text(title, locale)}
     </h2>
     <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" data-field="body">
-      {body}
+      {text(body, locale)}
     </p>
-    <ButtonGroup links={links} size="lg" align="center" tone="light" />
+    <ButtonGroup links={links ?? []} locale={locale} size="lg" align="center" tone="light" />
   </div>
 </section>

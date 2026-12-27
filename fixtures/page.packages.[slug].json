@@ -1,0 +1,17 @@
+[
+  {
+    "code": "package",
+    "id": "sec_f92808df19"
+  },
+  {
+    "code": "cta",
+    "title": "Book this package",
+    "links": [
+      {
+        "label": "Enquire",
+        "href": "/contact"
+      }
+    ],
+    "id": "sec_4dac7cfdc0"
+  }
+]

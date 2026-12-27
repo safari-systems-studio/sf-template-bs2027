@@ -1,0 +1,43 @@
+[
+  {
+    "code": "heroText",
+    "eyebrow": "Experiences",
+    "title": "Safari Packages",
+    "body": "Tailor-made packages across Tanzania",
+    "id": "sec_f6cf1a0763",
+    "links": [
+      {
+        "label": "Explore Packages",
+        "href": "/packages"
+      },
+      {
+        "label": "Plan Your Safari",
+        "href": "/contact"
+      }
+    ]
+  },
+  {
+    "code": "packageGrid",
+    "id": "sec_ba9701ecca",
+    "links": [
+      {
+        "label": "View All Packages",
+        "href": "/packages"
+      }
+    ],
+    "eyebrow": "Our Packages",
+    "title": "Safari Itineraries",
+    "subtitle": "Tailor-made packages across Tanzania"
+  },
+  {
+    "code": "cta",
+    "title": "Design your own package",
+    "links": [
+      {
+        "label": "Contact us",
+        "href": "/contact"
+      }
+    ],
+    "id": "sec_1a305e9ffa"
+  }
+]

@@ -2,25 +2,26 @@
 import type { Section } from '@safari-systems-studio/template-engine';
 import SectionHeader from '../primitives/SectionHeader.astro';
 import { iconOf } from '../icons/index.ts';
+import { text } from '../lib/text.ts';
 
-const { id, eyebrow, title, cards } = Astro.props as Section;
+const { id, eyebrow, title, cards, locale } = Astro.props as Section & { locale: string };
 ---
 
 <section data-field={id} class="py-16 lg:py-24 bg-white">
   <div class="section-pad">
     <SectionHeader
-      label={eyebrow}
-      title={title}
+      label={text(eyebrow, locale)}
+      title={text(title, locale)}
     />
     <div class="grid gap-8 md:grid-cols-3 mt-12">
-      {cards.map((card) => (
+      {(cards ?? []).map((card) => (
         <div class="text-center px-4">
           <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center"
-            data-field={`${card.id}.image`} set:html={iconOf(card.image)} />
+            data-field={`${card.id}.image`} set:html={iconOf(String(card.image ?? ''))} />
           <h3 class="font-serif text-xl text-brand-dark mb-3"
-            data-field={`${card.id}.title`}>{card.title}</h3>
+            data-field={`${card.id}.title`}>{text(card.title, locale)}</h3>
           <p class="text-brand-gray/80 text-sm leading-relaxed"
-            data-field={`${card.id}.body`}>{card.body}</p>
+            data-field={`${card.id}.body`}>{text(card.body, locale)}</p>
         </div>
       ))}
     </div>

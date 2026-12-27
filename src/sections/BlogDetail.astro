@@ -1,42 +1,43 @@
 ---
-import type { DetailSection } from '@safari-systems-studio/template-engine';
-import { resolveRefItem } from './ref-item.ts';
+import type { Section, Detail } from '@safari-systems-studio/template-engine';
+import { text } from '../lib/text.ts';
 
-const { id, ref } = Astro.props as DetailSection;
-const item = resolveRefItem(ref, Astro.params.page?.split('/').pop());
-const data = item.data;
-const eyebrow = data.name;
-const title = data.title;
-const subtitle = data.excerpt;
-const body = data.content;
-const image = data.coverImage;
-const author = data.author;
-const publishedAt = data.publishedAt;
-const tags = data.tags;
+const { id, locale, detail } = Astro.props as Section & { detail?: Detail; locale: string };
+const {
+  name, title, excerpt, content, coverImage, author, publishedAt, tags,
+} = detail ?? {};
+const eyebrow = text(name, locale);
+const heading = text(title, locale);
+const subtitle = text(excerpt, locale);
+const body = text(content, locale);
+const image = text(coverImage, locale);
+const authorText = text(author, locale);
+const publishedText = text(publishedAt, locale);
+const tagItems = (tags ?? []) as unknown[];
 ---
 
 <article data-field={id} class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
     <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" data-field="item.blogs.name">{eyebrow}</p>
-    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.blogs.title">{title}</h1>
+    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" data-field="item.blogs.title">{heading}</h1>
     <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" data-field="item.blogs.excerpt">{subtitle}</p>
 
     <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
       <div>
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Author</dt>
-        <dd class="text-brand-dark mt-0.5" data-field="item.blogs.author">{author}</dd>
+        <dd class="text-brand-dark mt-0.5" data-field="item.blogs.author">{authorText}</dd>
       </div>
       <div>
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Published</dt>
-        <dd class="text-brand-dark mt-0.5" data-field="item.blogs.publishedAt">{publishedAt}</dd>
+        <dd class="text-brand-dark mt-0.5" data-field="item.blogs.publishedAt">{publishedText}</dd>
       </div>
       <div>
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Tags</dt>
-        <dd class="text-brand-dark mt-0.5">{tags.join(', ')}</dd>
+        <dd class="text-brand-dark mt-0.5">{tagItems.map((v) => text(v, locale)).join(', ')}</dd>
       </div>
     </dl>
 
-    <img src={image} alt={title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
+    <img src={image} alt={heading} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
 
     <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.blogs.content">{body}</div>
   </div>

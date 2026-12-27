@@ -1,29 +1,28 @@
 ---
 import site from "virtual:sf-site";
-import { resolvePageProps } from "@safari-systems-studio/template-engine/astro";
-import type { CollectionItem } from "@safari-systems-studio/template-engine";
 import TopBar from "./layouts/TopBar.astro";
 import Header from "./layouts/Header.astro";
 import Footer from "./layouts/Footer.astro";
+import { text } from "./lib/text.ts";
 import "./styles/global.css";
 
 const globals = site.globals;
+const props = Astro.props as { pageId?: string; locale?: string };
+const locale = props.locale ?? globals.locale;
+const brandName = text(globals.brandName, locale);
+const siteDescription = text(globals.description, locale);
+const registeredIn = text(globals.registeredIn, locale);
 const siteUrl = globals.domain;
-const props = Astro.props as {
-  title?: string; description?: string; image?: string; url?: string;
-  pageId?: string; item?: CollectionItem;
-};
-const resolved = props.pageId ? resolvePageProps(site, { pageId: props.pageId, item: props.item }) : null;
-const title = props.title ?? resolved?.resolvedTitle ?? `${globals.brandName} — ${globals.tagline}`;
-const description = props.description ?? resolved?.description ?? globals.description;
-const image = props.image ?? resolved?.image ?? globals.defaultImage ?? "/images/photos/hero.jpg";
+const title = `${brandName} — ${text(globals.tagline, locale)}`;
+const description = siteDescription;
+const image = globals.defaultImage ?? "/images/photos/hero.jpg";
 // 社交平台要求 og:image / og:url 为绝对 URL；canonical 按当前页路径
 const absoluteImage = new URL(image, siteUrl).href;
-const absoluteUrl = new URL(props.url ?? Astro.url.pathname, siteUrl).href;
+const absoluteUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
 <!doctype html>
-<html lang={globals.locale}>
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,7 +35,7 @@ const absoluteUrl = new URL(props.url ?? Astro.url.pathname, siteUrl).href;
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:url" content={absoluteUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={globals.brandName} />
+    <meta property="og:site_name" content={brandName} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,13 +49,13 @@ const absoluteUrl = new URL(props.url ?? Astro.url.pathname, siteUrl).href;
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "TravelAgency",
-      "name": globals.brandName,
+      "name": brandName,
       "description": description,
       "url": absoluteUrl,
       "telephone": globals.telephone,
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": globals.registeredIn,
+        "addressLocality": registeredIn,
       },
       "sameAs": globals.sameAs ?? [],
     })} />
@@ -66,11 +65,11 @@ const absoluteUrl = new URL(props.url ?? Astro.url.pathname, siteUrl).href;
     <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
   <body data-field={props.pageId} class="font-sans text-brand-dark bg-white antialiased">
-    <TopBar {...site} />
-    <Header {...site} />
+    <TopBar {...site} locale={locale} />
+    <Header {...site} locale={locale} />
     <main>
       <slot />
     </main>
-    <Footer {...site} />
+    <Footer {...site} locale={locale} />
   </body>
 </html>

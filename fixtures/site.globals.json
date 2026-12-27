@@ -5,6 +5,7 @@
     "sw": "Balbina Safari"
   },
   "locale": "en",
+  "locales": ["en", "zh", "sw"],
   "domain": "https://balbinasafari.com",
   "description": {
     "en": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
@@ -32,8 +33,8 @@
   ],
   "defaultImage": "/images/photos/hero.jpg",
   "copyright": {
-    "en": "© {year} Balbina Safari. All rights reserved.",
-    "zh": "© {year} 巴比游猎。保留所有权利。",
-    "sw": "© {year} Balbina Safari. Haki zote zimehifadhiwa."
+    "en": "© {{site.year}} Balbina Safari. All rights reserved.",
+    "zh": "© {{site.year}} 巴比游猎。保留所有权利。",
+    "sw": "© {{site.year}} Balbina Safari. Haki zote zimehifadhiwa."
   }
 }

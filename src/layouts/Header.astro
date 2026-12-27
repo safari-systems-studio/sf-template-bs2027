@@ -1,33 +1,36 @@
 ---
-import type { Site } from "@safari-systems-studio/template-engine";
+import type { SiteData } from "@safari-systems-studio/template-engine";
 import Button from "../primitives/Button.astro";
+import { text } from "../lib/text.ts";
+import { hrefOf } from "../lib/href.ts";
 
-const { globals, layout } = Astro.props as Site;
+const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
 const header = layout.header;
 const brandName = globals.brandName;
-const menuLabel = header.menuLabel;
-const nav = header.nav;
-const cta = header.cta;
+const links = header.links ?? [];
+const menuLabel = header.title;
+const nav = links.slice(0, -1);
+const cta = links[links.length - 1];
 ---
 
 <header class="bg-brand-dark">
   <div class="section-pad flex items-center justify-between py-4">
     <!-- Logo -->
-    <a href="/" data-field={`globals.brandName`} class="flex items-center gap-3 group">
+    <a href={hrefOf('/', locale)} data-field="globals.brandName" class="flex items-center gap-3 group">
       <span class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
-        {brandName}
+        {text(brandName, locale)}
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item) => (
-        <a href={item.href} data-field={`layout.header.${item.id}.label`} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-          <span>{item.label}</span>
+        <a href={hrefOf(item.href, locale)} data-field={`layout.header.${item.id}.label`} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+          <span>{text(item.label, locale)}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="sm" data-field={`layout.header.${cta.id}.label`}><span>{cta.label}</span></Button>
+        <Button href={hrefOf(cta.href, locale)} variant="gold" size="sm" data-field={`layout.header.${cta.id}.label`}><span>{text(cta.label, locale)}</span></Button>
       )}
     </nav>
 
@@ -35,7 +38,7 @@ const cta = header.cta;
     <button
       id="mobile-toggle"
       class="lg:hidden flex flex-col gap-1.5 p-2"
-      aria-label={menuLabel}
+      aria-label={text(menuLabel, locale)}
     >
       <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
       <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
@@ -50,12 +53,12 @@ const cta = header.cta;
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
       {nav.map((item) => (
-        <a href={item.href} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-          <span>{item.label}</span>
+        <a href={hrefOf(item.href, locale)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+          <span>{text(item.label, locale)}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span>{cta.label}</span></Button>
+        <Button href={hrefOf(cta.href, locale)} variant="gold" size="md" class="mt-2"><span>{text(cta.label, locale)}</span></Button>
       )}
     </nav>
   </div>
@@ -69,9 +72,9 @@ const cta = header.cta;
       menu.classList.toggle("hidden");
       const spans = toggle.querySelectorAll("span");
       if (!menu.classList.contains("hidden")) {
-        spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
+        spans[0].style.transform = "rotate(45deg)";
         spans[1].style.opacity = "0";
-        spans[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
+        spans[2].style.transform = "rotate(-45deg)";
       } else {
         spans[0].style.transform = "";
         spans[1].style.opacity = "";

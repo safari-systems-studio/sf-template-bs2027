@@ -1,8 +1,11 @@
 ---
 import Button from "./Button.astro";
+import { text } from "../lib/text.ts";
+import { hrefOf } from "../lib/href.ts";
 
 interface Props {
-  links: { label: string; href?: string }[];
+  links: { label: unknown; href?: string; id?: string }[];
+  locale?: string;
   size?: "sm" | "md" | "lg";
   align?: "start" | "center" | "end";
   tone?: "default" | "light";
@@ -11,6 +14,7 @@ interface Props {
 
 const {
   links = [],
+  locale = "en",
   size = "lg",
   align = "start",
   tone = "default",
@@ -31,13 +35,13 @@ const secondaryClass = tone === "light"
 <div class:list={["flex flex-wrap gap-4", alignClass, extraClass]}>
   {links.map((link, i) => (
     <Button
-      href={link.href}
+      href={hrefOf(link.href, locale)}
       variant={i === 0 ? "primary" : "secondary"}
       size={size}
       class={i > 0 ? secondaryClass : ""}
       data-field={link.id ? `links.${link.id}.label` : undefined}
     >
-      {link.label}
+      {text(link.label, locale)}
     </Button>
   ))}
 </div>

@@ -11,11 +11,8 @@
     "test": "node --test test/*.test.mjs",
     "dev": "PREVIEW=true astro dev --host localhost --port 8789"
   },
-  "exports": {
-    "./manifest.json": "./template.manifest.json"
-  },
   "dependencies": {
-    "@safari-systems-studio/template-engine": "^9.0.0",
+    "@safari-systems-studio/template-engine": "^10.0.0",
     "@astrojs/tailwind": "^5.1.5",
     "astro": "^5.7.13",
     "tailwindcss": "^3.4.17",

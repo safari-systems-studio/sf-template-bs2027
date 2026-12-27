@@ -1,13 +1,13 @@
 /// <reference types="astro/client" />
 
 declare module 'virtual:sf-site' {
-  const site: import('@safari-systems-studio/template-engine').Site;
+  const site: import('@safari-systems-studio/template-engine').SiteData;
   export default site;
 }
 
-declare module 'virtual:sf-collections' {
-  const collections: import('@safari-systems-studio/template-engine').Collection[];
-  export default collections;
+declare module 'virtual:sf-catalog' {
+  const catalog: import('@safari-systems-studio/template-engine').Detail[];
+  export default catalog;
 }
 
 declare module '*.astro' {

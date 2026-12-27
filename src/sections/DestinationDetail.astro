@@ -1,17 +1,18 @@
 ---
-import type { DetailSection } from '@safari-systems-studio/template-engine';
-import { resolveRefItem } from './ref-item.ts';
+import type { Section, Detail } from '@safari-systems-studio/template-engine';
+import { text } from '../lib/text.ts';
 
-const { id, ref } = Astro.props as DetailSection;
-const item = resolveRefItem(ref, Astro.params.page?.split('/').pop());
-const data = item.data;
-const eyebrow = data.location;
-const title = data.name;
-const subtitle = data.tagline;
-const body = data.description;
-const image = data.heroImage || data.cardImage;
-const bestSeason = data.bestSeason;
-const highlights = data.highlights;
+const { id, locale, detail } = Astro.props as Section & { detail?: Detail; locale: string };
+const {
+  location, name, tagline, description, heroImage, cardImage, bestSeason, imageAlt, highlights,
+} = detail ?? {};
+const eyebrow = text(location, locale);
+const title = text(name, locale);
+const subtitle = text(tagline, locale);
+const body = text(description, locale);
+const image = text(heroImage || cardImage, locale);
+const season = text(bestSeason, locale);
+const items = (highlights ?? []) as unknown[];
 ---
 
 <article data-field={id} class="py-12 lg:py-16 bg-white">
@@ -22,17 +23,17 @@ const highlights = data.highlights;
 
     <dl class="mb-8 pt-5 border-t border-brand-lightGray text-sm">
       <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">Best Season</dt>
-      <dd class="text-brand-dark mt-0.5" data-field="item.destinations.bestSeason">{bestSeason}</dd>
+      <dd class="text-brand-dark mt-0.5" data-field="item.destinations.bestSeason">{season}</dd>
     </dl>
 
-    <img src={image} alt={data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
+    <img src={image} alt={text(imageAlt, locale) || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />
 
     <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" data-field="item.destinations.description">{body}</div>
 
     <section class="mt-10 pt-8 border-t border-brand-lightGray">
       <h2 class="font-serif text-xl text-brand-dark mb-4">Highlights</h2>
       <ul class="space-y-2 text-brand-gray/80 text-sm">
-        {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+        {items.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{text(h, locale)}</li>)}
       </ul>
     </section>
   </div>

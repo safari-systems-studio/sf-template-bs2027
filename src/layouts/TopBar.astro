@@ -1,35 +1,37 @@
 ---
-import type { Site } from "@safari-systems-studio/template-engine";
+import type { SiteData } from "@safari-systems-studio/template-engine";
+import { text } from "../lib/text.ts";
+import { hrefOf } from "../lib/href.ts";
 
-const { globals, layout } = Astro.props as Site;
-const bar = layout.announcementBar;
-const message = bar?.message;
+const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
+const bar = layout.topbar;
+const message = bar.body;
+const links = bar.links ?? [];
 const whatsapp = globals.whatsapp;
-const registeredIn = globals.registeredIn;
-const links = bar?.links;
+const registeredIn = text(globals.registeredIn, locale);
 ---
 
 <div class="bg-brand-dark border-b border-white/10">
   <div class="section-pad flex items-center justify-between gap-6 max-[479px]:gap-2 py-2 text-xs max-[479px]:text-[11px] text-white/50">
-    {message && <span class="max-[479px]:hidden" data-field={`layout.announcementBar.message`}>{message}</span>}
+    {message && <span class="max-[479px]:hidden" data-field="layout.topbar.body">{text(message, locale)}</span>}
     <div class="flex items-center gap-6 max-[479px]:gap-2">
       {whatsapp && (
         <a href={`https://wa.me/${whatsapp.replace(/\s|\+/g, "")}`}
            target="_blank" rel="noopener noreferrer"
            class="hover:text-brand-gold transition-colors">
-          <span data-field={`globals.whatsapp`}>{whatsapp}</span>
+          <span data-field="globals.whatsapp">{whatsapp}</span>
         </a>
       )}
       {registeredIn && <span class="text-white/20">|</span>}
-      {registeredIn && <span data-field={`globals.registeredIn`}>{registeredIn}</span>}
-      {links && links.length > 0 && <span class="text-white/20">|</span>}
-      {links?.map((link, i) => (
-        <a href={link.href}
-           data-field={`layout.announcementBar.${link.id}.label`}
+      {registeredIn && <span data-field="globals.registeredIn">{registeredIn}</span>}
+      {links.length > 0 && <span class="text-white/20">|</span>}
+      {links.map((link, i) => (
+        <a href={hrefOf(link.href, locale)}
+           data-field={`layout.topbar.${link.id}.label`}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
            class={`hover:text-brand-gold transition-colors ${i === 0 ? 'max-[479px]:order-first' : ''}`}>
-          <span>{link.label}</span>
+          <span>{text(link.label, locale)}</span>
         </a>
       ))}
     </div>
