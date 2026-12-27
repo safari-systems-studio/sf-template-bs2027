@@ -1,7 +1,7 @@
 # AGENTS.md — sf-template-bs2027 工作原则（固定前缀）
 
-> 本段为最高原则，不写技术细节。本文件按 `../sf/AGENTS.md.sample` 唯一模板生成，只填写路由槽位；技术细节一律索引到 `README.md`，不写进本文件。
-> 事实以代码、测试、`package.json`、`template.manifest.json` 为准。
+> 本段为最高原则，不写技术细节。新项目 / 新包复制本文件为 `AGENTS.md`，只填写下方路由槽位；技术细节一律索引到各自技术文档，不写进本文件。
+> 事实以代码、测试、`package.json` 为准。
 
 ## 三个基点
 
@@ -12,14 +12,14 @@
 ## 不可协商的工作原则
 
 - 只做根治，不做止血式补丁；同类问题第二次出现即抽象共用实现，宁可删掉平行文件也不层层加覆盖。
-- 每一步接近终态：能删不改、能改不增；不保留旧 id、兼容字段、旧目录层或宿主侧适配壳。
+- 每一步接近终态：能删不改、能改不增；不保留旧 id 与兼容字段。
 - 先读契约与测试，再读实现；命中包只读该包 `src` 与测试，一次一个切片。
-- 三处验证：局部 typecheck/test → `pnpm typecheck && pnpm test` → 宿主主仓 `pnpm verify`（含按 manifest 调用本模板真实构建）；UI 行为变化做浏览器 smoke。
+- 三处验证：局部 typecheck/test → `pnpm typecheck && pnpm test` 与命中独立仓各自 `pnpm typecheck && pnpm test` → UI 行为变化做浏览器 smoke。
 - 不确定就当场问，不猜、不奉承；不可逆操作（删除 / 清空 / 覆盖）必须先警告并确认。
 
 ## 人类独占
 
-部署、发包、推送、数据库写、删/覆盖文件、装依赖、改本文件（`AGENTS.md`）、改主仓 `AGENTS.md` 与 `AGENTS.md.sample`、改契约版本（`contractVersion` / `input` / `template.manifest.json`）。
+部署、推送、数据库写、删/覆盖文件、装依赖、改本文件（`AGENTS.md`）与模板 `AGENTS.md.sample`、改模板仓源码。
 
 ## 路由（只填位置，不复制技术正文）
 
