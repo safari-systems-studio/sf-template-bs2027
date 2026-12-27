@@ -47,7 +47,7 @@ async function readTemplateData() {
 
 /** 发布构建用静态 JSON；dev 用 Proxy 指向 globalThis 上的可变引用，override 更新后所有读取方即时可见。 */
 const virtualModule = (key) => preview
-  ? `export default new Proxy({}, { get(_t, prop) { return globalThis.__SF_TEMPLATE_DATA?.${key}?.[prop]; } });`
+  ? `export default globalThis.__SF_TEMPLATE_DATA.${key};`
   : null; // build 走 SF_RENDER_DATA_FILE，在 load() 中读取
 
 /**

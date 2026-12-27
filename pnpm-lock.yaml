@@ -18,8 +18,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.1
       '@safari-systems-studio/template-engine':
-        specifier: ^11.0.0
-        version: 11.0.0
+        specifier: ^12.0.0
+        version: 12.0.0
       astro:
         specifier: ^5.7.13
         version: 5.18.2(jiti@1.21.7)(rollup@4.70.2)(typescript@5.9.3)(yaml@2.9.1)
@@ -709,8 +709,8 @@ packages:
   '@safari-systems-studio/i18n@0.1.0':
     resolution: {integrity: sha512-pHssyu2aP0/uXIB2OlYhRwetNel2J9l0cX7Eg6SaIvmH37is2kciYFZ+S2HPDSm7/NaM0FfLVzEdjwaUzji68Q==, tarball: https://npm.pkg.github.com/download/@safari-systems-studio/i18n/0.1.0/b25077c22f8dc1e248692aeb2740fce24e56d610}
 
-  '@safari-systems-studio/template-engine@11.0.0':
-    resolution: {integrity: sha512-VbLX/LEFliOoc3dy2s0soQ7f5eJeXvZb6Y66+fisbIkf0TvPOHXI8Av/HBy6nJpTGuFj2dxE8Y770kWKM8zLQA==, tarball: https://npm.pkg.github.com/download/@safari-systems-studio/template-engine/11.0.0/1f5d691e619479f8fff9b21231f738fde0775133}
+  '@safari-systems-studio/template-engine@12.0.0':
+    resolution: {integrity: sha512-ny+IbJzPqJePVlUbzn8wjS0a1xc2BBT4dDxjnB/YzJJK3WDBcJLsmAy/Pp77hGA1e+z25Yse5hWDYFUQrDpqkg==, tarball: https://npm.pkg.github.com/download/@safari-systems-studio/template-engine/12.0.0/2b2cba57d104632bca518bde8ccea60a2976c505}
 
   '@shikijs/core@3.23.0':
     resolution: {integrity: sha512-NSWQz0riNb67xthdm5br6lAkvpDJRTgB36fxlo37ZzM2yq0PQFFzbd8psqC2XMPgCzo1fW6cVi18+ArJ44wqgA==}
@@ -2440,7 +2440,7 @@ snapshots:
 
   '@safari-systems-studio/i18n@0.1.0': {}
 
-  '@safari-systems-studio/template-engine@11.0.0':
+  '@safari-systems-studio/template-engine@12.0.0':
     dependencies:
       '@safari-systems-studio/i18n': 0.1.0
       zod: 4.6.7
