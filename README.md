@@ -1,6 +1,6 @@
 # sf-template-bs2027
 
-> 本仓现况文档（能力 → 对外接口与用法 → CODE_MAP）。工作原则见工作区根 `../AGENTS.md`；边界、SSOT 与硬规则见 `../docs/BOUNDARIES.md`；产品终态见工作区根 `../AGENTS.md`，技术设计与决策见 `../docs/ENDSTATE.md`、`../docs/DECISIONS.md`。
+> 本仓现况文档（能力 → 对外接口与用法 → CODE_MAP）。工作原则见工作区根 `../AGENTS.md`；边界、SSOT 与硬规则见 `../spec/BOUNDARIES.md`；产品终态见工作区根 `../AGENTS.md`，技术设计与决策见 `../spec/ENDSTATE.md`、`../spec/DECISIONS.md`。
 
 ## 一、本仓能力
 
