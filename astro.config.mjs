@@ -1,3 +1,6 @@
+// SafariFlow 模板仓 Astro 项目入口（L1）：给定 SiteData 与扁平 catalog 行输出静态站点，不导出 JS API。
+// 唯一数据入口 virtual:sf-site / virtual:sf-catalog：构建态由 SF_RENDER_DATA_FILE 注入，dev 由 fixtures/ 兜底与 POST /__site 内存覆盖。
+// 模板组件零编辑桥接、零环境判断；PREVIEW 只控制本配置的 dev 注入与虚拟模块代理。
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";

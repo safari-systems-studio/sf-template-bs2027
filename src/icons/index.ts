@@ -1,4 +1,4 @@
-/** 唯一 SVG 图标字典：供 pattern 组合，按 name 查表；未知图标直接报错暴露 */
+// 唯一 SVG 图标字典：按 name 查表供 pattern 组合；未知图标直接抛错。
 export const icons: Record<string, string> = {
   compass: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-dark" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-2.12 2.12-2.12-6.36L7.76 7.76l6.36 2.12 2.12-2.12z"/></svg>',
   map: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-dark" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',

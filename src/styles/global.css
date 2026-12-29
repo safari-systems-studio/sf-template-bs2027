@@ -1,4 +1,4 @@
-/* 自托管字体 (替代 Google Fonts CDN) */
+/* 全局样式：@fontsource 自托管字体与 Tailwind 基础层；品牌色与字体由 tailwind.config.mjs 从 tokens 派生 */
 @import "@fontsource/playfair-display/400.css";
 @import "@fontsource/playfair-display/400-italic.css";
 @import "@fontsource/playfair-display/700.css";
@@ -11,9 +11,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========================================
-   全局基础
-   ======================================== */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -30,9 +27,6 @@
   }
 }
 
-/* ========================================
-   通用工具类
-   ======================================== */
 .section-pad {
   max-width: 80rem;
   margin-left: auto;

@@ -1,4 +1,5 @@
 ---
+// 集合网格通用实现：按 section code 取同组 catalog 行，按 GRID_CONFIG 映射字段；未知分组用通用 card 兜底。
 import type { Detail, Section } from '@safari-systems-studio/sf-data-model';
 import { groupOfSectionCode, rowsForSection } from '@safari-systems-studio/template-engine/astro';
 import catalog from 'virtual:sf-catalog';
@@ -18,7 +19,6 @@ const shown = rowsForSection(catalog, code, itemIds);
 const CTA_LABEL = 'View Details';
 const EMPTY_STATE = 'No items found.';
 
-// 按实际实体组名选配置；未知分组用通用 card 配置兜底
 const config = GRID_CONFIG[collectionId] ?? {
   hrefPrefix: '', imageField: '', titleField: 'name', layout: 'card' as const,
 };

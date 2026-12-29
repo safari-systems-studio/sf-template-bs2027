@@ -1,4 +1,6 @@
 ---
+// 站点级 HTML 外壳：按当前 locale 渲染 <head> SEO 并把 SiteData 与 locale 注入 layouts。
+// 标题与描述站点级统一、无逐页覆盖；canonical 跟随当前 URL；body 以 data-page 锚定 pageId。
 import site from "virtual:sf-site";
 import TopBar from "./layouts/TopBar.astro";
 import Header from "./layouts/Header.astro";
@@ -16,7 +18,6 @@ const siteUrl = globals.domain;
 const title = `${brandName} — ${text(globals.tagline, locale)}`;
 const description = siteDescription;
 const image = globals.defaultImage ?? "/images/photos/hero.jpg";
-// 社交平台要求 og:image / og:url 为绝对 URL；canonical 按当前页路径
 const absoluteImage = new URL(image, siteUrl).href;
 const absoluteUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
@@ -62,7 +63,6 @@ const absoluteUrl = new URL(Astro.url.pathname, siteUrl).href;
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
   <body data-page={props.pageId} class="font-sans text-brand-dark bg-white antialiased">
     <TopBar {...site} locale={locale} />

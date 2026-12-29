@@ -1,4 +1,5 @@
 ---
+// 根路由：重定向到 site.globals.locale 对应的语言首页。
 import site from 'virtual:sf-site';
 
 return Astro.redirect(`/${site.globals.locale}/`);

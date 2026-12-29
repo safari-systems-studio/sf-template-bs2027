@@ -1,3 +1,4 @@
+// 13 个 section code → 组件唯一映射；satisfies Record<Section['code'], unknown> 强制覆盖全部 code。
 import type { Section } from '@safari-systems-studio/sf-data-model';
 import HeroMedia from './HeroMedia.astro';
 import HeroText from './HeroText.astro';
@@ -13,7 +14,6 @@ import PackageDetail from './PackageDetail.astro';
 import DestinationDetail from './DestinationDetail.astro';
 import BlogDetail from './BlogDetail.astro';
 
-/** 模板唯一真源：13 个 section code → 组件；门禁由 Section['code'] 强制 */
 export const sections = {
   heroMedia: HeroMedia,
   heroText: HeroText,

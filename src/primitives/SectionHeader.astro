@@ -1,11 +1,11 @@
 ---
-// Shared presentational section heading；data-field 为与 FieldDef.id 一致的全路径
+// 区块标题原语：eyebrow / title / subtitle / CTA 的 data-field 走传入前缀；title 支持 HTML。
 import { hrefOf } from "../lib/href.ts";
 
 interface Props {
   prefix: string;
   label: string;
-  title: string;         // supports HTML (e.g. <br>)
+  title: string;
   description?: string;
   linkHref?: string;
   linkLabel?: string;

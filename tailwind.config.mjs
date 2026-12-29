@@ -1,3 +1,5 @@
+// Tailwind 主题映射：颜色与字体从 fixtures/site.tokens.json 的 W3C $value 派生，不在此重复色板。
+// 语义别名与 brand 同值，改品牌只需改 tokens。
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
