@@ -1,4 +1,4 @@
-import type { Section } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/sf-data-model';
 import HeroMedia from './HeroMedia.astro';
 import HeroText from './HeroText.astro';
 import RatingStats from './RatingStats.astro';

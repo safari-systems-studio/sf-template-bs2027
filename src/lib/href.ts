@@ -1,5 +1,5 @@
 /** 站内逻辑路径 → 当前 BCP-47 语言前置路径；外部链接、锚点与静态资源原样 */
-import { localeKeySchema } from '@safari-systems-studio/template-engine';
+import { localeKeySchema } from '@safari-systems-studio/sf-data-model';
 
 const STATIC_EXT = /\.(?:jpg|jpeg|png|svg|gif|webp|mp4|css|js|txt|ico|json)$/i;
 

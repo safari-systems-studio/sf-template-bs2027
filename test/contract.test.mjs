@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { siteDataSchema, projectForTemplate, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/template-engine';
+import { siteDataSchema, projectForTemplate, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/sf-data-model';
 import { readFixtures } from '@safari-systems-studio/template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');

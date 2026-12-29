@@ -6,7 +6,7 @@
 SafariFlow 第一个可替换 Astro 模板实现。**仓根即标准 Astro 项目根**：给定 `SiteData` 与扁平 catalog 行（`Detail[]`，`input: Site@2`）输出静态 HTML；宿主固定按引擎契约调用（`pnpm exec astro build`、dist `static`、`data-field`、预览端点 `/__site`）。
 
 - 契约：`id` 为 GitHub repo 名、`name` / `version` 见本仓 `package.json`；`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: Site@2` 由引擎常量唯一提供
-- 依赖：`@safari-systems-studio/template-engine@^12.0.0`（类型、投影、页面机器与对象 id 读写原语的唯一真源）
+- 依赖：`@safari-systems-studio/sf-data-model@^0.3.0`（`SiteData` / `Section` / `Detail` / 契约常量与投影唯一真源）+ `@safari-systems-studio/template-engine@^13.0.0`（`/astro` 页面机器与 `/fixtures` 加载器）
 
 ## 二、对外接口与用法
 
@@ -40,7 +40,7 @@ export const getStaticPaths = () => buildStaticPaths(site, catalog);
 
 ```astro
 ---
-import type { Section } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/sf-data-model';
 const { id, pageId, blocks, locale } = Astro.props as Section & { pageId: string; locale: string };
 const block = blocks[0];
 ---
