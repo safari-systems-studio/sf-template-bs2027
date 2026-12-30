@@ -22,5 +22,11 @@
   },
   "devDependencies": {
     "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@safari-systems-studio/sf-data-model": "link:../sf-data-model",
+      "@safari-systems-studio/template-engine": "link:../sf-template-engine"
+    }
   }
 }

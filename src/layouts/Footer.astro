@@ -16,7 +16,7 @@ const social = footer.links ?? [];
 const legalLinks = copyright.links ?? [];
 ---
 
-<footer class="bg-brand-dark text-white pt-16 pb-8">
+<footer data-section="footer" class="bg-brand-dark text-white pt-16 pb-8">
   <div class="section-pad">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-12">
       <!-- Brand -->
@@ -63,7 +63,7 @@ const legalLinks = copyright.links ?? [];
     </div>
 
     <!-- Bottom Bar -->
-    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div data-section="copyright" class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
       {copyright.body && <p class="text-white/30 text-xs"><span data-field={`${copyrightPrefix}.body`}>{text(copyright.body, locale)}</span></p>}
       <p class="text-white/30 text-xs">
         {legalLinks.map((link, i) => (

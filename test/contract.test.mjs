@@ -49,9 +49,9 @@ describe('template contract (Astro)', () => {
   it('identifies itself via package.json and targets the engine contract constants', () => {
     assert.equal(pkg.name, '@safari-systems-studio/template-bs2027');
     assert.ok(pkg.version);
-    assert.equal(CONTRACT_VERSION, '2.0');
+    assert.equal(CONTRACT_VERSION, '3.0');
     assert.equal(PROTOCOL_VERSION, 'edit-bridge@1');
-    assert.equal(INPUT_FORMAT, 'Site@2');
+    assert.equal(INPUT_FORMAT, 'Site@3');
   });
 
   it('consumes generic Collection shape only, no business field schemas (D12)', () => {
@@ -98,7 +98,7 @@ describe('template contract (Astro)', () => {
     assert.match(home, /<body data-page="\/"/, 'body anchors page via data-page');
     assert.match(home, /<section data-section="[^"]+"/, 'section anchors its stable id');
     assert.match(home, /data-field="\/\.[^"]+\.blocks\.[^"]+\.title"/, 'leaf data-field equals FieldDef.id');
-    const sections = site.pages['/'];
+    const sections = site.pages.find((p) => p.id === '/').sections;
     assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').blocks[1].body), 'valueProps child blocks should render from SiteData');
     assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').blocks[0].stats[0].value), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
