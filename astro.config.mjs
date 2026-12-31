@@ -5,8 +5,8 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { z, siteDataSchema, projectForTemplate } from "@safari-systems-studio/sf-data-model";
-import { readFixtures } from "@safari-systems-studio/template-engine/fixtures";
+import { z, siteDataSchema, projectForTemplate } from "@safari-systems-studio/sf-template-engine";
+import { readFixtures } from "@safari-systems-studio/sf-template-engine/fixtures";
 import { readFileSync } from "node:fs";
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));

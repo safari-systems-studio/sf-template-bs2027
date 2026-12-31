@@ -1,5 +1,5 @@
 // 13 个 section code → 组件唯一映射；satisfies Record<Section['code'], unknown> 强制覆盖全部 code。
-import type { Section } from '@safari-systems-studio/sf-data-model';
+import type { Section } from '@safari-systems-studio/sf-template-engine';
 import HeroMedia from './HeroMedia.astro';
 import HeroText from './HeroText.astro';
 import RatingStats from './RatingStats.astro';

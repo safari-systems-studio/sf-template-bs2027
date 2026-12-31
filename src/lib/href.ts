@@ -1,5 +1,5 @@
 // 站内逻辑路径加当前 BCP-47 语言前置；外链、锚点、静态资源与已带语言前缀的路径原样返回。
-import { localeKeySchema } from '@safari-systems-studio/sf-data-model';
+import { localeKeySchema } from '@safari-systems-studio/sf-template-engine';
 
 const STATIC_EXT = /\.(?:jpg|jpeg|png|svg|gif|webp|mp4|css|js|txt|ico|json)$/i;
 

@@ -4,8 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { siteDataSchema, projectForTemplate, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/sf-data-model';
-import { readFixtures } from '@safari-systems-studio/template-engine/fixtures';
+import { siteDataSchema, projectForTemplate, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/sf-template-engine';
+import { readFixtures } from '@safari-systems-studio/sf-template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -47,7 +47,7 @@ describe('template contract (Astro)', () => {
   });
 
   it('identifies itself via package.json and targets the engine contract constants', () => {
-    assert.equal(pkg.name, '@safari-systems-studio/template-bs2027');
+    assert.equal(pkg.name, '@safari-systems-studio/sf-template-bs2027');
     assert.ok(pkg.version);
     assert.equal(CONTRACT_VERSION, '3.0');
     assert.equal(PROTOCOL_VERSION, 'edit-bridge@1');

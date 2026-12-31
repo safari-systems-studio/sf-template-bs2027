@@ -1,6 +1,6 @@
 {
-  "name": "@safari-systems-studio/template-bs2027",
-  "version": "0.2.0",
+  "name": "@safari-systems-studio/sf-template-bs2027",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,8 +12,7 @@
     "dev": "PREVIEW=true astro dev --host localhost --port 8789"
   },
   "dependencies": {
-    "@safari-systems-studio/sf-data-model": "^0.4.0",
-    "@safari-systems-studio/template-engine": "^13.0.0",
+    "@safari-systems-studio/sf-template-engine": "link:../sf-template-engine",
     "@astrojs/tailwind": "^5.1.5",
     "astro": "^5.7.13",
     "tailwindcss": "^3.4.17",
@@ -22,11 +21,5 @@
   },
   "devDependencies": {
     "typescript": "^5.7.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "@safari-systems-studio/sf-data-model": "link:../sf-data-model",
-      "@safari-systems-studio/template-engine": "link:../sf-template-engine"
-    }
   }
 }

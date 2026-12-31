@@ -1,8 +1,8 @@
-# @safari-systems-studio/template-bs2027
+# @safari-systems-studio/sf-template-bs2027
 
 ## 一、定位
 
-`@safari-systems-studio/template-bs2027@0.2.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-catalog` 与 dev 端点 `/__site`。共享核：`sf-data-model`（`SiteData` / `Section` / `Detail` 契约与版本常量）+ `@safari-systems-studio/template-engine`（`/astro` 页面机器与 `/fixtures` 加载器）。
+`@safari-systems-studio/sf-template-bs2027@0.2.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-catalog` 与 dev 端点 `/__site`。共享核：`@safari-systems-studio/sf-template-engine`（`/astro` 页面机器、`/fixtures` 加载器与 `sf-data-model` 契约透传；模板不直连 `sf-data-model`）。
 
 ## 二、分层
 
@@ -15,7 +15,7 @@
 - `sections` 是 13 个 `code` → 组件唯一映射（`satisfies Record<Section['code'], unknown>`）；普通 section 收 `{ ...section, locale, pageId }`，detail section 注入 `{ ...section, detail, locale, pageId }`；Section 与 layout 四区域统一遍历 `blocks: Block[]`（`[0]` 主体、`[1..]` 子内容），无 `cards`。
 - 站点级 `<head>` 仅按当前 `locale` 取 `site.globals` 生成，标题与描述站点级统一、canonical 跟随当前 URL；渲染点按语言调用 `text(value, locale)`，站内链接走 `hrefOf(href, locale)`（外链、锚点、静态资源与已带语言前缀原样）。
 - Tailwind 品牌色与字体从 `fixtures/site.tokens.json` 的 W3C `$value` 派生；`@fontsource` 自托管字体，不请求 CDN。
-- 扁平 `fixtures/` 无子目录、`.` 分隔锚点段，JSON 内容即行 `data`；唯一加载器为 `@safari-systems-studio/template-engine/fixtures` 的 `readFixtures` / `emitReferencedAssets`。
+- 扁平 `fixtures/` 无子目录、`.` 分隔锚点段，JSON 内容即行 `data`；唯一加载器为 `@safari-systems-studio/sf-template-engine/fixtures` 的 `readFixtures` / `emitReferencedAssets`。
 
 ## 四、接口
 
