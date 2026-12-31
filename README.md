@@ -2,11 +2,11 @@
 
 ## 一、定位
 
-`@safari-systems-studio/sf-template-bs2027@0.2.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-catalog` 与 dev 端点 `/__site`。共享核：`@safari-systems-studio/sf-template-engine`（`/astro` 页面机器、`/fixtures` 加载器与 `sf-data-model` 契约透传；模板不直连 `sf-data-model`）。
+`@safari-systems-studio/sf-template-bs2027@0.3.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-catalog` 与 dev 端点 `/__site`。共享核：`@safari-systems-studio/sf-template-engine`（`/astro` 页面机器、`/fixtures` 加载器与 `sf-data-model` 契约透传；模板不直连 `sf-data-model`）。
 
 ## 二、分层
 
-模板实现层：给定投影后的 `SiteData` 与扁平 catalog 行输出静态 HTML；宿主按引擎契约调用（`pnpm exec astro build`、dist `static`、`data-field`、预览端点 `/__site`）。模板源码零编辑桥接、零环境判断、零业务字段 schema；`contractVersion: 2.0` / `protocolVersion: edit-bridge@1` / `input: Site@2` 由引擎常量提供。
+模板实现层：给定投影后的 `SiteData` 与扁平 catalog 行输出静态 HTML；宿主按引擎契约调用（`pnpm exec astro build`、dist `static`、`data-field`、预览端点 `/__site`）。模板源码零编辑桥接、零环境判断、零业务字段 schema；`contractVersion: 3.0` / `protocolVersion: edit-bridge@1` / `input: Site@3` 由引擎常量提供。
 
 ## 三、不变量
 
@@ -26,7 +26,7 @@
 
 ## 五、门禁
 
-`pnpm typecheck && pnpm test`：`test/contract.test.mjs` 守源码零编辑桥接/零下标 `data-field`/零业务字段 schema，并调 `pnpm exec astro build --outDir <tmp>` 做构建 smoke（路由、SEO、`data-field`、fixtures JSON 不泄漏）。
+`pnpm verify`：`test/contract.test.mjs` 守源码零编辑桥接/零下标 `data-field`/零业务字段 schema，并调 `pnpm exec astro build --outDir <tmp>` 做构建 smoke（路由、SEO、`data-field`、fixtures JSON 不泄漏）。
 
 ## 六、CODE_MAP
 

@@ -9,7 +9,8 @@
     "build": "pnpm astro:build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test test/*.test.mjs",
-    "dev": "PREVIEW=true astro dev --host localhost --port 8789"
+    "dev": "PREVIEW=true astro dev --host localhost --port 8789",
+    "verify": "pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@safari-systems-studio/sf-template-engine": "link:../sf-template-engine",

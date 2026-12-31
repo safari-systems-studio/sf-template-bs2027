@@ -3,10 +3,10 @@
 import type { Section, Detail } from '@safari-systems-studio/sf-template-engine';
 import { text } from '../lib/text.ts';
 
-const { id, locale, detail } = Astro.props as Section & { detail?: Detail; locale: string };
+const { id, locale, detail } = Astro.props as Section & { detail: Detail; locale: string };
 const {
   name, title, excerpt, content, coverImage, author, publishedAt, tags,
-} = detail ?? {};
+} = detail;
 const eyebrow = text(name, locale);
 const heading = text(title, locale);
 const subtitle = text(excerpt, locale);

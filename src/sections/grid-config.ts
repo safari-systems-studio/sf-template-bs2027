@@ -1,4 +1,4 @@
-// 本模板展示配置：实体组名 → 卡片字段映射；未知分组由 CollectionGrid 用通用 card 兜底。
+// 本模板展示配置：实体组名 → 卡片字段映射；未知分组直接报错。
 export interface GridItemConfig {
   hrefPrefix: string;
   imageField: string;
