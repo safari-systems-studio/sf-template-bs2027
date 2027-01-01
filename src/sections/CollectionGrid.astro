@@ -13,13 +13,13 @@ const main = blocks[0];
 const prefix = blockFieldPrefix(pageId, id, main.id);
 const { eyebrow, title, subtitle, links } = main;
 const link = links?.[0];
-const collectionId = groupOfSectionCode(code);
+const rowKind = groupOfSectionCode(code);
 const shown = rowsForSection(rows, code, itemIds);
 const CTA_LABEL = 'View Details';
 const EMPTY_STATE = 'No items found.';
 
-const config = GRID_CONFIG[collectionId];
-if (!config) throw new Error(`未知分组: ${collectionId}`);
+const config = GRID_CONFIG[rowKind];
+if (!config) throw new Error(`未知分组: ${rowKind}`);
 const itemText = (item: Row, field?: string) => field ? text(item[field], locale) : '';
 ---
 
