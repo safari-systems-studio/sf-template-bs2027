@@ -2,7 +2,7 @@
 
 ## 一、定位
 
-`@safari-systems-studio/sf-template-bs2027@0.5.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-rows` 与 dev 端点 `/__site`。共享核：`@safari-systems-studio/sf-template-engine`（`/astro` 页面机器、`/fixtures` 加载器与 `sf-data-model` 契约透传；模板不直连 `sf-data-model`）。
+`@safari-systems-studio/sf-template-bs2027@0.5.0`，SafariFlow 第一个可替换 Astro 模板实现（私有），仓根即标准 Astro 项目根，不导出 JS API。对外契约：Astro 构建命令、两个虚拟模块 `virtual:sf-site` / `virtual:sf-rows` 与 dev 端点 `/__site`。共享核：`@safari-systems-studio/sf-template-engine`（`/astro` 页面机器、`/fixtures` 加载器与 `sf-core` 契约透传；模板不直连 `sf-core`）。
 
 ## 二、分层
 
@@ -22,7 +22,7 @@
 - 构建与 dev 命令：`pnpm exec astro build --outDir <outDir>`（须 `SF_RENDER_DATA_FILE`，产物保留标准 `data-field`）、`pnpm dev`（`PREVIEW=true`，端口 8789）、`pnpm typecheck`、`pnpm test`
 - `virtual:sf-site` / `virtual:sf-rows`：默认导出 `SiteData` / `Row[]`（类型见 `src/env.d.ts`）
 - `/__site`：`GET` 返回只读 `fixtures/` 兜底 `SiteData`、`POST` 收 `{ site?, rows? }` 全量载荷（Zod 校验失败 400，成功原地更新内存态并触发 HMR）、`OPTIONS` 204、其余 405
-- `src/sections/index.ts`：`sections`（13 个 code → 组件，供 `SitePage` 分发）；`src/lib/*`：`text` / `hrefOf`（模板内部原语）；`data-field` 前缀函数由引擎 `/astro` 契约提供，路径语法真源在 `sf-data-model`
+- `src/sections/index.ts`：`sections`（13 个 code → 组件，供 `SitePage` 分发）；`src/lib/*`：`text` / `hrefOf`（模板内部原语）；`data-field` 前缀函数由引擎 `/astro` 契约提供，路径语法真源在 `sf-core`
 
 ## 五、门禁
 
