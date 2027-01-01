@@ -14,11 +14,15 @@
     "blocks": [
       {
         "id": "sec_58ac50f130-b0",
-        "title": "Visit this destination",
+        "title": {
+          "en": "Visit this destination"
+        },
         "links": [
           {
             "id": "sec_58ac50f130-b0-links-0",
-            "label": "Plan your trip",
+            "label": {
+              "en": "Plan your trip"
+            },
             "href": "/contact"
           }
         ]

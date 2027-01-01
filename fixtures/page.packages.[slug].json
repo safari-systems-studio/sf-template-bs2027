@@ -14,11 +14,15 @@
     "blocks": [
       {
         "id": "sec_4dac7cfdc0-b0",
-        "title": "Book this package",
+        "title": {
+          "en": "Book this package"
+        },
         "links": [
           {
             "id": "sec_4dac7cfdc0-b0-links-0",
-            "label": "Enquire",
+            "label": {
+              "en": "Enquire"
+            },
             "href": "/contact"
           }
         ]

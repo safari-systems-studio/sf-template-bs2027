@@ -2,7 +2,7 @@
 // cta 区块：可选背景图 + 标题正文 + ButtonGroup，data-field 走 blockFieldPrefix 全路径。
 import type { Section } from '@safari-systems-studio/sf-template-engine';
 import ButtonGroup from '../primitives/ButtonGroup.astro';
-import { blockFieldPrefix } from '../lib/field.ts';
+import { blockFieldPrefix } from '@safari-systems-studio/sf-template-engine/astro';
 import { text } from '../lib/text.ts';
 
 const { id, pageId, blocks, locale } = Astro.props as Section & { locale: string; pageId: string };

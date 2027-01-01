@@ -5,18 +5,28 @@
     "blocks": [
       {
         "id": "sec_f6cf1a0763-b0",
-        "eyebrow": "Experiences",
-        "title": "Safari Packages",
-        "body": "Tailor-made packages across Tanzania",
+        "eyebrow": {
+          "en": "Experiences"
+        },
+        "title": {
+          "en": "Safari Packages"
+        },
+        "body": {
+          "en": "Tailor-made packages across Tanzania"
+        },
         "links": [
           {
             "id": "sec_f6cf1a0763-b0-links-0",
-            "label": "Explore Packages",
+            "label": {
+              "en": "Explore Packages"
+            },
             "href": "/packages"
           },
           {
             "id": "sec_f6cf1a0763-b0-links-1",
-            "label": "Plan Your Safari",
+            "label": {
+              "en": "Plan Your Safari"
+            },
             "href": "/contact"
           }
         ]
@@ -32,13 +42,21 @@
         "links": [
           {
             "id": "sec_ba9701ecca-b0-links-0",
-            "label": "View All Packages",
+            "label": {
+              "en": "View All Packages"
+            },
             "href": "/packages"
           }
         ],
-        "eyebrow": "Our Packages",
-        "title": "Safari Itineraries",
-        "subtitle": "Tailor-made packages across Tanzania"
+        "eyebrow": {
+          "en": "Our Packages"
+        },
+        "title": {
+          "en": "Safari Itineraries"
+        },
+        "subtitle": {
+          "en": "Tailor-made packages across Tanzania"
+        }
       }
     ]
   },
@@ -48,11 +66,15 @@
     "blocks": [
       {
         "id": "sec_1a305e9ffa-b0",
-        "title": "Design your own package",
+        "title": {
+          "en": "Design your own package"
+        },
         "links": [
           {
             "id": "sec_1a305e9ffa-b0-links-0",
-            "label": "Contact us",
+            "label": {
+              "en": "Contact us"
+            },
             "href": "/contact"
           }
         ]

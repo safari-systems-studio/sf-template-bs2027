@@ -11,7 +11,7 @@
 ## 三、不变量
 
 - 唯一数据入口 `virtual:sf-site: SiteData` / `virtual:sf-catalog: Detail[]`；构建态须注入 `SF_RENDER_DATA_FILE`（缺失抛错），dev 由 `fixtures/` 兜底经 `projectForTemplate` 投影一次，`POST /__site` 只更新内存态不写 `fixtures/`。
-- 模板源码禁编辑桥接词、环境判断与业务字段 schema；`data-field` 是对象 id 全路径（无数字下标），与 `FieldDef.id` 一一对应；`<body data-page={pageId}>` 与 `<section data-section={section.id}>` 只作容器锚点；缺值直接报错暴露。
+- 模板源码禁编辑桥接词、环境判断与业务字段 schema；`data-field` 是 `FieldPath` 字符串形态（对象 id 全路径、无虚拟 `blocks` 段与数字下标，含 `globals.*` / `item.*` 根），与 `EditableField.id` 一一对应；`<body data-page={pageId}>` 与 `<section data-section={section.id}>` 只作容器锚点；缺值直接报错暴露。
 - `sections` 是 13 个 `code` → 组件唯一映射（`satisfies Record<Section['code'], unknown>`）；普通 section 收 `{ ...section, locale, pageId }`，detail section 注入 `{ ...section, detail, locale, pageId }`；Section 与 layout 四区域统一遍历 `blocks: Block[]`（`[0]` 主体、`[1..]` 子内容），无 `cards`。
 - 站点级 `<head>` 仅按当前 `locale` 取 `site.globals` 生成，标题与描述站点级统一、canonical 跟随当前 URL；渲染点按语言调用 `text(value, locale)`，站内链接走 `hrefOf(href, locale)`（外链、锚点、静态资源与已带语言前缀原样）。
 - Tailwind 品牌色与字体从 `fixtures/site.tokens.json` 的 W3C `$value` 派生；`@fontsource` 自托管字体，不请求 CDN。
@@ -22,7 +22,7 @@
 - 构建与 dev 命令：`pnpm exec astro build --outDir <outDir>`（须 `SF_RENDER_DATA_FILE`，产物保留标准 `data-field`）、`pnpm dev`（`PREVIEW=true`，端口 8789）、`pnpm typecheck`、`pnpm test`
 - `virtual:sf-site` / `virtual:sf-catalog`：默认导出 `SiteData` / `Detail[]`（类型见 `src/env.d.ts`）
 - `/__site`：`GET` 返回只读 `fixtures/` 兜底 `SiteData`、`POST` 收 `{ site?, catalog? }` 全量载荷（Zod 校验失败 400，成功原地更新内存态并触发 HMR）、`OPTIONS` 204、其余 405
-- `src/sections/index.ts`：`sections`（13 个 code → 组件，供 `SitePage` 分发）；`src/lib/*`：`text` / `hrefOf` / `blockFieldPrefix` / `layoutFieldPrefix`（模板内部原语）
+- `src/sections/index.ts`：`sections`（13 个 code → 组件，供 `SitePage` 分发）；`src/lib/*`：`text` / `hrefOf`（模板内部原语）；`data-field` 前缀函数由引擎 `/astro` 契约提供，路径语法真源在 `sf-data-model`
 
 ## 五、门禁
 
@@ -43,7 +43,6 @@ src/                           //模板源码根目录
 │   ├── Header.astro             主导航与末项 CTA
 │   └── TopBar.astro             顶部公告、WhatsApp 与快捷链接
 ├── lib/                       //模板公共取值原语
-│   ├── field.ts                 data-field 全路径前缀生成
 │   ├── href.ts                  站内链接语言前置 hrefOf
 │   └── text.ts                  locale map 取值 text
 ├── pages/                     //Astro 路由入口

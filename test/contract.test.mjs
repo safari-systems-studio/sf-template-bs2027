@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { siteDataSchema, projectForTemplate, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/sf-template-engine';
+import { siteDataSchema, projectForTemplate, i18nStringOf, CONTRACT_VERSION, PROTOCOL_VERSION, INPUT_FORMAT } from '@safari-systems-studio/sf-template-engine';
 import { readFixtures } from '@safari-systems-studio/sf-template-engine/fixtures';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -97,10 +97,10 @@ describe('template contract (Astro)', () => {
     assert.match(home, /<video[^>]*src="\/images\/photos\/hero\.mp4"/);
     assert.match(home, /<body data-page="\/"/, 'body anchors page via data-page');
     assert.match(home, /<section data-section="[^"]+"/, 'section anchors its stable id');
-    assert.match(home, /data-field="\/\.[^"]+\.blocks\.[^"]+\.title"/, 'leaf data-field equals FieldDef.id');
+    assert.match(home, /data-field="\/\.[^"]+\.[^"]+\.title"/, 'leaf data-field equals FieldDef.id');
     const sections = site.pages.find((p) => p.id === '/').sections;
-    assert.ok(home.includes(sections.find((s) => s.code === 'valueProps').blocks[1].body), 'valueProps child blocks should render from SiteData');
-    assert.ok(home.includes(sections.find((s) => s.code === 'testimonialStats').blocks[0].stats[0].value), 'stats should render from SiteData');
+    assert.ok(home.includes(i18nStringOf(sections.find((s) => s.code === 'valueProps').blocks[1].body, 'en')), 'valueProps child blocks should render from SiteData');
+    assert.ok(home.includes(i18nStringOf(sections.find((s) => s.code === 'testimonialStats').blocks[0].stats[0].value, 'en')), 'stats should render from SiteData');
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
     assert.match(home, /<html lang="en">/);

@@ -3,7 +3,7 @@
 import type { SiteData } from "@safari-systems-studio/sf-template-engine";
 import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
-import { layoutFieldPrefix } from "../lib/field.ts";
+import { layoutFieldPrefix } from '@safari-systems-studio/sf-template-engine/astro';
 
 const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
 const bar = layout.topbar[0];

@@ -4,7 +4,7 @@ import type { SiteData } from "@safari-systems-studio/sf-template-engine";
 import { iconOf } from "../icons/index.ts";
 import { text } from "../lib/text.ts";
 import { hrefOf } from "../lib/href.ts";
-import { layoutFieldPrefix } from "../lib/field.ts";
+import { layoutFieldPrefix } from '@safari-systems-studio/sf-template-engine/astro';
 
 const { globals, layout, locale } = Astro.props as SiteData & { locale: string };
 const footer = layout.footer[0];
@@ -46,13 +46,13 @@ const legalLinks = copyright.links ?? [];
         <div>
           {card.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span data-field={`layout.footer.blocks.${card.id}.title`}>{text(card.title, locale)}</span>
+              <span data-field={`layout.footer.${card.id}.title`}>{text(card.title, locale)}</span>
             </h4>
           )}
           <ul class="space-y-2.5">
             {(card.links ?? []).map((link) => (
               <li>
-                <a href={hrefOf(link.href, locale)} data-field={`layout.footer.blocks.${card.id}.links.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                <a href={hrefOf(link.href, locale)} data-field={`layout.footer.${card.id}.links.${link.id}.label`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
                   <span>{text(link.label, locale)}</span>
                 </a>
               </li>

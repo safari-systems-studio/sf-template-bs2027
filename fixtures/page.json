@@ -5,9 +5,15 @@
     "blocks": [
       {
         "id": "sec_f26c53fff8-b0",
-        "eyebrow": "Balbina Safari",
-        "title": "The Safari of Your Dreams",
-        "body": "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.",
+        "eyebrow": {
+          "en": "Balbina Safari"
+        },
+        "title": {
+          "en": "The Safari of Your Dreams"
+        },
+        "body": {
+          "en": "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home."
+        },
         "video": {
           "src": "/images/photos/hero.mp4",
           "poster": "/images/photos/hero.jpg"
@@ -15,12 +21,16 @@
         "links": [
           {
             "id": "sec_f26c53fff8-b0-links-0",
-            "label": "Explore Packages",
+            "label": {
+              "en": "Explore Packages"
+            },
             "href": "/packages"
           },
           {
             "id": "sec_f26c53fff8-b0-links-1",
-            "label": "Plan Your Safari",
+            "label": {
+              "en": "Plan Your Safari"
+            },
             "href": "/contact"
           }
         ]
@@ -33,8 +43,12 @@
     "blocks": [
       {
         "id": "sec_b290c041e3-b0",
-        "title": "4.9 / 5",
-        "body": "Trusted by travellers worldwide",
+        "title": {
+          "en": "4.9 / 5"
+        },
+        "body": {
+          "en": "Trusted by travellers worldwide"
+        },
         "stars": 5
       }
     ]
@@ -45,25 +59,41 @@
     "blocks": [
       {
         "id": "sec_5191c8a074-b0",
-        "eyebrow": "Why Choose Us",
-        "title": "The Balbina Difference"
+        "eyebrow": {
+          "en": "Why Choose Us"
+        },
+        "title": {
+          "en": "The Balbina Difference"
+        }
       },
       {
         "id": "sec_5191c8a074-b1",
-        "title": "Local Knowledge, Global Standards",
-        "body": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards.",
+        "title": {
+          "en": "Local Knowledge, Global Standards"
+        },
+        "body": {
+          "en": "As an Arusha-based company, we know the parks, the seasons, and the hidden corners no guidebook covers. We run our operations to international safety and service standards."
+        },
         "image": "compass"
       },
       {
         "id": "sec_5191c8a074-b2",
-        "title": "Tailor-Made, Not Off-the-Shelf",
-        "body": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges.",
+        "title": {
+          "en": "Tailor-Made, Not Off-the-Shelf"
+        },
+        "body": {
+          "en": "No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, budget, and travel style — from camping to luxury lodges."
+        },
         "image": "map"
       },
       {
         "id": "sec_5191c8a074-b3",
-        "title": "Responsible Travel",
-        "body": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics.",
+        "title": {
+          "en": "Responsible Travel"
+        },
+        "body": {
+          "en": "We believe tourism should benefit the places it visits. We partner with community-run camps, employ local guides from the regions we operate in, and follow strict wildlife viewing ethics."
+        },
         "image": "heart"
       }
     ]
@@ -74,13 +104,21 @@
     "blocks": [
       {
         "id": "sec_26000a7a57-b0",
-        "eyebrow": "Where We Go",
-        "title": "Our Destinations",
-        "subtitle": "Four iconic parks on Tanzania's legendary Northern Circuit",
+        "eyebrow": {
+          "en": "Where We Go"
+        },
+        "title": {
+          "en": "Our Destinations"
+        },
+        "subtitle": {
+          "en": "Four iconic parks on Tanzania's legendary Northern Circuit"
+        },
         "links": [
           {
             "id": "sec_26000a7a57-b0-links-0",
-            "label": "View All Destinations",
+            "label": {
+              "en": "View All Destinations"
+            },
             "href": "/destinations"
           }
         ]
@@ -93,16 +131,24 @@
     "blocks": [
       {
         "id": "sec_7d7c1b8a33-b0",
-        "eyebrow": "Our Packages",
-        "title": "Signature Packages",
+        "eyebrow": {
+          "en": "Our Packages"
+        },
+        "title": {
+          "en": "Signature Packages"
+        },
         "links": [
           {
             "id": "sec_7d7c1b8a33-b0-links-0",
-            "label": "View All Packages",
+            "label": {
+              "en": "View All Packages"
+            },
             "href": "/packages"
           }
         ],
-        "subtitle": "Each itinerary is a starting point"
+        "subtitle": {
+          "en": "Each itinerary is a starting point"
+        }
       }
     ]
   },
@@ -112,34 +158,56 @@
     "blocks": [
       {
         "id": "sec_fc70989c15-b0",
-        "eyebrow": "Why Balbina",
-        "title": "Trusted by travellers worldwide",
+        "eyebrow": {
+          "en": "Why Balbina"
+        },
+        "title": {
+          "en": "Trusted by travellers worldwide"
+        },
         "stats": [
           {
             "id": "sec_fc70989c15-b0-stats-0",
-            "value": "2019",
-            "label": "Established"
+            "value": {
+              "en": "2019"
+            },
+            "label": {
+              "en": "Established"
+            }
           },
           {
             "id": "sec_fc70989c15-b0-stats-1",
-            "value": "500+",
-            "label": "Safaris Delivered"
+            "value": {
+              "en": "500+"
+            },
+            "label": {
+              "en": "Safaris Delivered"
+            }
           },
           {
             "id": "sec_fc70989c15-b0-stats-2",
-            "value": "98%",
-            "label": "Guest Satisfaction"
+            "value": {
+              "en": "98%"
+            },
+            "label": {
+              "en": "Guest Satisfaction"
+            }
           },
           {
             "id": "sec_fc70989c15-b0-stats-3",
-            "value": "4",
-            "label": "Core Destinations"
+            "value": {
+              "en": "4"
+            },
+            "label": {
+              "en": "Core Destinations"
+            }
           }
         ],
         "links": [
           {
             "id": "sec_fc70989c15-b0-links-0",
-            "label": "Learn More About Us",
+            "label": {
+              "en": "Learn More About Us"
+            },
             "href": "/about"
           }
         ]
@@ -152,9 +220,15 @@
     "blocks": [
       {
         "id": "sec_4b6c6bfc04-b0",
-        "eyebrow": "Your Adventure Awaits",
-        "title": "The safari you have been dreaming of is one conversation away",
-        "body": "Tell us what you are looking for. We will design a package around you.",
+        "eyebrow": {
+          "en": "Your Adventure Awaits"
+        },
+        "title": {
+          "en": "The safari you have been dreaming of is one conversation away"
+        },
+        "body": {
+          "en": "Tell us what you are looking for. We will design a package around you."
+        },
         "background": {
           "id": "sec_4b6c6bfc04-b0-bg",
           "src": "/images/photos/hero.jpg"
@@ -162,12 +236,16 @@
         "links": [
           {
             "id": "sec_4b6c6bfc04-b0-links-0",
-            "label": "Plan Your Safari",
+            "label": {
+              "en": "Plan Your Safari"
+            },
             "href": "/contact"
           },
           {
             "id": "sec_4b6c6bfc04-b0-links-1",
-            "label": "Explore Packages",
+            "label": {
+              "en": "Explore Packages"
+            },
             "href": "/packages"
           }
         ]

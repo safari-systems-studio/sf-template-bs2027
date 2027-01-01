@@ -5,18 +5,28 @@
     "blocks": [
       {
         "id": "sec_181788f752-b0",
-        "eyebrow": "Where We Go",
-        "title": "Destinations",
-        "body": "Tanzania's Northern Circuit",
+        "eyebrow": {
+          "en": "Where We Go"
+        },
+        "title": {
+          "en": "Destinations"
+        },
+        "body": {
+          "en": "Tanzania's Northern Circuit"
+        },
         "links": [
           {
             "id": "sec_181788f752-b0-links-0",
-            "label": "Explore Packages",
+            "label": {
+              "en": "Explore Packages"
+            },
             "href": "/packages"
           },
           {
             "id": "sec_181788f752-b0-links-1",
-            "label": "Plan Your Safari",
+            "label": {
+              "en": "Plan Your Safari"
+            },
             "href": "/contact"
           }
         ]
@@ -32,13 +42,21 @@
         "links": [
           {
             "id": "sec_bca39f0bd0-b0-links-0",
-            "label": "View All Destinations",
+            "label": {
+              "en": "View All Destinations"
+            },
             "href": "/destinations"
           }
         ],
-        "eyebrow": "Where We Go",
-        "title": "Explore Destinations",
-        "subtitle": "Tanzania's Northern Circuit"
+        "eyebrow": {
+          "en": "Where We Go"
+        },
+        "title": {
+          "en": "Explore Destinations"
+        },
+        "subtitle": {
+          "en": "Tanzania's Northern Circuit"
+        }
       }
     ]
   },
@@ -48,11 +66,15 @@
     "blocks": [
       {
         "id": "sec_767879f749-b0",
-        "title": "Not sure where to start?",
+        "title": {
+          "en": "Not sure where to start?"
+        },
         "links": [
           {
             "id": "sec_767879f749-b0-links-0",
-            "label": "Ask us",
+            "label": {
+              "en": "Ask us"
+            },
             "href": "/contact"
           }
         ]
