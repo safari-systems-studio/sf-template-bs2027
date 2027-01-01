@@ -17,7 +17,7 @@ const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.met
 const fixtureDir = fileURLToPath(new URL("./fixtures/", import.meta.url));
 /** 模板开发测试数据字典：行内 kind ↔ 扁平文件前缀的映射归模板仓 */
 const FIXTURE_ROWS = [
-  { kind: "destination", prefix: "item" },
+  { kind: "item", prefix: "item" },
   { kind: "package", prefix: "package" },
   { kind: "blog", prefix: "blog" },
 ];

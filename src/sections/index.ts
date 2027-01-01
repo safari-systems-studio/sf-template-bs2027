@@ -19,14 +19,14 @@ export const sections = {
   heroText: HeroText,
   ratingStats: RatingStats,
   valueProps: ValueProps,
-  destinationGrid: DestinationGrid,
+  itemGrid: DestinationGrid,
   packageGrid: PackageGrid,
   blogGrid: BlogGrid,
   testimonialStats: AboutTestimonial,
   cta: CTASection,
   richText: RichText,
   package: PackageDetail,
-  destination: DestinationDetail,
+  item: DestinationDetail,
   blog: BlogDetail,
 } satisfies Record<Section['code'], unknown>;
 

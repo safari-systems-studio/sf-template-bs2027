@@ -60,8 +60,8 @@ src/                           //模板源码根目录
 │   ├── BlogGrid.astro           blogGrid 区块，委托 CollectionGrid
 │   ├── CTASection.astro         cta 区块
 │   ├── CollectionGrid.astro     集合网格通用实现
-│   ├── DestinationDetail.astro  destination 详情区块（item.destinations.*）
-│   ├── DestinationGrid.astro    destinationGrid 区块，委托 CollectionGrid
+│   ├── DestinationDetail.astro  item 详情区块（item.destinations.*，模板自有目的地视图）
+│   ├── DestinationGrid.astro    itemGrid 区块，委托 CollectionGrid
 │   ├── Hero.astro               Hero 文案与按钮组，供 heroText / heroMedia 复用
 │   ├── HeroMedia.astro          heroMedia 区块（含视频）
 │   ├── HeroText.astro           heroText 区块

@@ -10,7 +10,7 @@ import { readFixtures } from '@safari-systems-studio/sf-template-engine/fixtures
 const root = path.resolve(import.meta.dirname, '..');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 const fixtures = readFixtures(path.join(root, 'fixtures'), [
-  { kind: 'destination', prefix: 'item' },
+  { kind: 'item', prefix: 'item' },
   { kind: 'package', prefix: 'package' },
   { kind: 'blog', prefix: 'blog' },
 ]);

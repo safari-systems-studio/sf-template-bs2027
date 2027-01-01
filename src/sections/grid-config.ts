@@ -9,7 +9,7 @@ export interface GridItemConfig {
   layout: 'overlay' | 'card';
 }
 export const GRID_CONFIG: Record<string, GridItemConfig> = {
-  destination: {
+  item: {
     hrefPrefix: '/destinations', imageField: 'cardImage', titleField: 'name',
     subtitleField: 'tagline', overlineField: 'location', layout: 'overlay',
   },
