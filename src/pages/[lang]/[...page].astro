@@ -1,14 +1,14 @@
 ---
 // 语言前置入口：由 buildStaticPaths 生成静态路径，SitePage 按 sections 映射分发页面组件。
 import site from 'virtual:sf-site';
-import catalog from 'virtual:sf-catalog';
+import rows from 'virtual:sf-rows';
 import { buildStaticPaths } from '@safari-systems-studio/sf-template-engine/astro';
 import SitePage from '@safari-systems-studio/sf-template-engine/astro/SitePage.astro';
 import PageLayout from '../../PageLayout.astro';
 import { sections } from '../../sections/index.ts';
 
-export const getStaticPaths = () => buildStaticPaths(site, catalog);
+export const getStaticPaths = () => buildStaticPaths(site, rows);
 ---
 <PageLayout {...Astro.props}>
-  <SitePage site={site} sections={sections} pageId={Astro.props.pageId} locale={Astro.props.locale} detail={Astro.props.detail} />
+  <SitePage site={site} sections={sections} pageId={Astro.props.pageId} locale={Astro.props.locale} row={Astro.props.row} />
 </PageLayout>

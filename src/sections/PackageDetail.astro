@@ -1,13 +1,13 @@
 ---
-// package 详情区块：从 detail 渲染行程、价格与包含/不含项，data-field 用 item.packages.* 只读锚点。
-import type { Section, Detail } from '@safari-systems-studio/sf-template-engine';
+// package 详情区块：从 row 渲染行程、价格与包含/不含项，data-field 用 item.packages.* 只读锚点。
+import type { Section, Row } from '@safari-systems-studio/sf-template-engine';
 import { text } from '../lib/text.ts';
 
-const { id, locale, detail } = Astro.props as Section & { detail: Detail; locale: string };
+const { id, locale, row } = Astro.props as Section & { row: Row; locale: string };
 const {
   duration, title, tagline, overview, heroImage, cardImage, price, accommodation, imageAlt,
   itinerary, highlights, includes, excludes, suitableFor, destinations,
-} = detail;
+} = row;
 const eyebrow = text(duration, locale);
 const heading = text(title, locale);
 const subtitle = text(tagline, locale);

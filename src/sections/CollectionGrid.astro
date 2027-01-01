@@ -1,8 +1,8 @@
 ---
-// 集合网格通用实现：按 section code 取同组 catalog 行，按 GRID_CONFIG 映射字段；未知分组直接报错。
-import type { Detail, Section } from '@safari-systems-studio/sf-template-engine';
+// 集合网格通用实现：按 section code 取同组 Row，按 GRID_CONFIG 映射字段；未知分组直接报错。
+import type { Row, Section } from '@safari-systems-studio/sf-template-engine';
 import { blockFieldPrefix, groupOfSectionCode, rowsForSection } from '@safari-systems-studio/sf-template-engine/astro';
-import catalog from 'virtual:sf-catalog';
+import rows from 'virtual:sf-rows';
 import { GRID_CONFIG } from './grid-config.ts';
 import SectionHeader from '../primitives/SectionHeader.astro';
 import { text } from '../lib/text.ts';
@@ -14,13 +14,13 @@ const prefix = blockFieldPrefix(pageId, id, main.id);
 const { eyebrow, title, subtitle, links } = main;
 const link = links?.[0];
 const collectionId = groupOfSectionCode(code);
-const shown = rowsForSection(catalog, code, itemIds);
+const shown = rowsForSection(rows, code, itemIds);
 const CTA_LABEL = 'View Details';
 const EMPTY_STATE = 'No items found.';
 
 const config = GRID_CONFIG[collectionId];
 if (!config) throw new Error(`未知分组: ${collectionId}`);
-const itemText = (item: Detail, field?: string) => field ? text(item[field], locale) : '';
+const itemText = (item: Row, field?: string) => field ? text(item[field], locale) : '';
 ---
 
 <section data-section={id} class="py-16 lg:py-24 bg-brand-bg">

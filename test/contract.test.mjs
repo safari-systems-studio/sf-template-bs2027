@@ -14,8 +14,8 @@ const fixtures = readFixtures(path.join(root, 'fixtures'), [
   { kind: 'package', prefix: 'package' },
   { kind: 'blog', prefix: 'blog' },
 ]);
-const { site, catalog, assets } = fixtures;
-const projected = projectForTemplate(siteDataSchema.parse(site), catalog);
+const { site, rows, assets } = fixtures;
+const projected = projectForTemplate(siteDataSchema.parse(site), rows);
 
 function sourceFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -49,9 +49,9 @@ describe('template contract (Astro)', () => {
   it('identifies itself via package.json and targets the engine contract constants', () => {
     assert.equal(pkg.name, '@safari-systems-studio/sf-template-bs2027');
     assert.ok(pkg.version);
-    assert.equal(CONTRACT_VERSION, '3.0');
-    assert.equal(PROTOCOL_VERSION, 'edit-bridge@1');
-    assert.equal(INPUT_FORMAT, 'Site@3');
+    assert.equal(CONTRACT_VERSION, '4.0');
+    assert.equal(PROTOCOL_VERSION, 'edit-bridge@2');
+    assert.equal(INPUT_FORMAT, 'Site@4');
   });
 
   it('consumes generic Collection shape only, no business field schemas (D12)', () => {
@@ -61,7 +61,7 @@ describe('template contract (Astro)', () => {
     assert.deepEqual(hits, []);
   });
 
-  it('standard Astro build renders projected Site and catalog rows and emits data-field for host to strip', () => {
+  it('standard Astro build renders projected Site and Row and emits data-field for host to strip', () => {
     const input = structuredClone(projected);
     input.site.globals.brandName = 'Contract Test Tours';
     const work = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
@@ -111,7 +111,7 @@ describe('template contract (Astro)', () => {
     assert.match(zhHome, /href="\/zh\/about"/, 'internal links follow current locale');
     const detail = readFileSync(path.join(out, 'en/destinations/serengeti/index.html'), 'utf8');
     assert.match(detail, /data-field="item\.destinations\.name"[^>]*>Serengeti National Park</,
-      'detail page renders the catalog data row (Section.detail)');
+      'detail page renders the Row data row (Section.row)');
     const other = readFileSync(path.join(out, 'en/destinations/ngorongoro/index.html'), 'utf8');
     assert.equal(detail.match(/<title>[^<]*<\/title>/)[0], other.match(/<title>[^<]*<\/title>/)[0],
       'head SEO is site-wide, no per-page override');

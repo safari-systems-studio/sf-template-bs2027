@@ -1,5 +1,5 @@
-// SafariFlow 模板仓 Astro 项目入口（L1）：给定 SiteData 与扁平 catalog 行输出静态站点，不导出 JS API。
-// 唯一数据入口 virtual:sf-site / virtual:sf-catalog：构建态由 SF_RENDER_DATA_FILE 注入，dev 由 fixtures/ 兜底与 POST /__site 内存覆盖。
+// SafariFlow 模板仓 Astro 项目入口（L1）：给定 SiteData 与扁平 Row输出静态站点，不导出 JS API。
+// 唯一数据入口 virtual:sf-site / virtual:sf-rows：构建态由 SF_RENDER_DATA_FILE 注入，dev 由 fixtures/ 兜底与 POST /__site 内存覆盖。
 // 模板组件零编辑桥接、零环境判断；PREVIEW 只控制本配置的 dev 注入与虚拟模块代理。
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
@@ -21,30 +21,30 @@ const FIXTURE_ROWS = [
   { kind: "package", prefix: "package" },
   { kind: "blog", prefix: "blog" },
 ];
-/** 模板开发测试 catalog 行（只读 fixtures）：workspace 投影到达前供 dev 预览，模板仓不直连 Supabase */
-async function loadCatalog() {
-  return readFixtures(fixtureDir, FIXTURE_ROWS).catalog;
+/** 模板开发测试 Row（只读 fixtures）：workspace 投影到达前供 dev 预览，模板仓不直连 Supabase */
+async function loadRows() {
+  return readFixtures(fixtureDir, FIXTURE_ROWS).rows;
 }
 const SITE_VIRTUAL_ID = "\0virtual:sf-site";
-const CATALOG_VIRTUAL_ID = "\0virtual:sf-catalog";
+const ROWS_VIRTUAL_ID = "\0virtual:sf-rows";
 
 /** 模板开发测试 SiteData：fixtures 只读，workspace 永不写入 */
 function readSite() {
   return readFixtures(fixtureDir).site;
 }
 
-/** workspace 投影的完整 SiteData 与 catalog 行（内存态，仅 dev 预览；不落盘到 fixtures） */
+/** workspace 投影的完整 SiteData 与 Row（内存态，仅 dev 预览；不落盘到 fixtures） */
 let currentSite = null;
-let currentCatalog = null;
+let currentRows = null;
 
 async function readTemplateData() {
   const file = process.env.SF_RENDER_DATA_FILE;
   if (file) return readJson(file);
-  if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses catalog projection');
+  if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses rows projection');
   // 边界校验一次，之后纯投影给模板，模板渲染点按语言取值
   return projectForTemplate(
     siteDataSchema.parse(currentSite ?? readSite()),
-    currentCatalog ?? await loadCatalog(),
+    currentRows ?? await loadRows(),
   );
 }
 
@@ -54,8 +54,8 @@ const virtualModule = (key) => preview
   : null; // build 走 SF_RENDER_DATA_FILE，在 load() 中读取
 
 /**
- * Site 与 catalog 两个虚拟模块 + override 注入端点。
- * 模板只从 virtual:sf-site / virtual:sf-catalog 取数据，不关心来自兜底还是 override。
+ * Site 与 rows 两个虚拟模块 + override 注入端点。
+ * 模板只从 virtual:sf-site / virtual:sf-rows 取数据，不关心来自兜底还是 override。
  * GET /__site 返回兜底（只读）；POST /__site 接收 override（存内存，不写 fixtures）。
  */
 function siteDataPlugin() {
@@ -63,12 +63,12 @@ function siteDataPlugin() {
     name: "sf-site-data",
     resolveId(id) {
       if (id === "virtual:sf-site") return SITE_VIRTUAL_ID;
-      if (id === "virtual:sf-catalog") return CATALOG_VIRTUAL_ID;
+      if (id === "virtual:sf-rows") return ROWS_VIRTUAL_ID;
     },
     async load(id) {
-      if (id !== SITE_VIRTUAL_ID && id !== CATALOG_VIRTUAL_ID) return;
+      if (id !== SITE_VIRTUAL_ID && id !== ROWS_VIRTUAL_ID) return;
       const data = await readTemplateData();
-      const key = id === SITE_VIRTUAL_ID ? "site" : "catalog";
+      const key = id === SITE_VIRTUAL_ID ? "site" : "rows";
       if (preview) {
         if (!globalThis.__SF_TEMPLATE_DATA) globalThis.__SF_TEMPLATE_DATA = data;
         return virtualModule(key);
@@ -133,18 +133,18 @@ function siteDataPlugin() {
           req.on("data", (c) => { body += c; });
           req.on("end", async () => {
             try {
-              // 唯一载荷：{ site?, catalog? }（由 workspace preview-bridge 投影；site 为完整 SiteData）
+              // 唯一载荷：{ site?, rows? }（由 workspace preview-bridge 投影；site 为完整 SiteData）
               const raw = JSON.parse(body);
               currentSite = raw?.site !== undefined ? siteDataSchema.parse(raw.site) : null;
-              if (raw?.catalog !== undefined) {
-                currentCatalog = z.array(z.record(z.string(), z.unknown())).parse(raw.catalog);
+              if (raw?.rows !== undefined) {
+                currentRows = z.array(z.record(z.string(), z.unknown())).parse(raw.rows);
               }
-              // 原地更新 site 与 catalog：虚拟模块持有的引用即时可见，触发 HMR
+              // 原地更新 site 与 rows：虚拟模块持有的引用即时可见，触发 HMR
               const fresh = await readTemplateData();
               if (globalThis.__SF_TEMPLATE_DATA) {
                 Object.assign(globalThis.__SF_TEMPLATE_DATA.site, fresh.site);
-                globalThis.__SF_TEMPLATE_DATA.catalog.length = 0;
-                globalThis.__SF_TEMPLATE_DATA.catalog.push(...fresh.catalog);
+                globalThis.__SF_TEMPLATE_DATA.rows.length = 0;
+                globalThis.__SF_TEMPLATE_DATA.rows.push(...fresh.rows);
               } else {
                 globalThis.__SF_TEMPLATE_DATA = fresh;
               }
